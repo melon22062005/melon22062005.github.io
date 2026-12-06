@@ -303,7 +303,8 @@
 	       style="webvr_button_style"
 	       html="Enter VR"
 	       align="top" y="24"
-	       autoalpha="true" alpha="0.0"
+	       autoalpha="false" alpha="0.0"
+	       visible="false" enabled="false" scale="0"
 	       onclick="webvr.enterVR();"
 	       />
 
