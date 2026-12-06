@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml"> 
+<head>
+    <title>Панорама музея</title>
+	<!--
+    <meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, minimal-ui" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <style>
+        @-ms-viewport { width:device-width; }
+        @media only screen and (min-device-width:800px) { html { overflow:hidden; } }
+        html { height:100%; }
+        body { height:100%; overflow:hidden; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#FFFFFF; background-color:#000000; }
+    </style>
+    -->
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C5F5BHWQ5G"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C5F5BHWQ5G');
+    </script>
+	<meta name ="keywords" content=""/>
+	<meta name="description" content=""/>
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	<meta http-equiv="x-ua-compatible" content="IE=edge" />
+     
+    <link rel="icon" href="/favicon/favicon.ico"><!-- 32×32 -->
+    <link rel="icon" href="/favicon/icon.svg" type="image/svg+xml"> 
+     
+	<style>
+		@-ms-viewport { width:device-width; }
+		@media only screen and (min-device-width:800px) { html { overflow:hidden; } }
+		html { height:100%; }
+		body { height:100%; overflow:hidden; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#FFFFFF; background-color:#000000; }
+	</style>	
+	
+    <meta property="og:image" content="" />
+    <meta property="og:title" content="Виртуальная панорама Дома-Музея Марины Цветаевой в Болшеве" />
+        
+    <script type="text/javascript" src="../system117/js/jquery-1.7.2.min.js"></script>
+    <link rel="stylesheet" href="../system117/js/colorbox/colorbox.css" type="text/css" />
+<!--
+    <script type="text/javascript" src="../system117/js/jquery.colorbox-min.js"></script>
+	
+	<script type="text/javascript" src="../system117/js/jquery.colorbox-1.6.4.js"></script>   
+
+<script type="text/javascript" src="../system117/js/jquery.colorbox-min-modified.js"></script>  	
+-->	
+	
+	
+    
+    <link rel="stylesheet" href="../system117/css/style.css" type="text/css" />
+    
+    <script src="../system117/showpano.js"></script>
+    <!--script src="../system117/plugins/radar.js"></script-->
+    <!--script src="../system117/plugins/combobox.js"></script-->
+    
+    <script src="../system117/js/sm2/script/soundmanager2.js"></script>
+    <script src="../system117/js/sm2/script/bar-ui.js"></script>
+    <link rel="stylesheet" href="../system117/js/sm2/css/bar-ui.css" />
+    
+	<script>
+		var default_lang ='ru';
+		var sound_id = '31';
+	</script>
+	
+	<script src="../system117/js/mainpano.js"></script>
+	<script src="../system117/js/sm_functions.js"></script>
+
+    <!--script src="../system117/plugins/coord_finder/double_click.js"></script-->
+    <script type="text/javascript">
+        // function krpano1() {
+            // //return document.getElementById("pano");
+            // return document.getElementById("krpanoSWFObject");
+            // }    
+            
+        // function krpanodbclick(arg) {
+            // setTimeout("numclick = 0",300);
+            // numclick = numclick + 1;
+            // if (numclick == 2) {
+                // eval(arg);
+                // }
+            // }
+
+        // function movetoscreentosphere() {
+
+            // var mousex = krpano1().get("mouse.x");
+            // var mousey = krpano1().get("mouse.y");
+            // var hvs = krpano1().get("screentosphere("+mousex +","+mousey +")");
+            // var hva = hvs.split(",");
+
+            // var ath = Number( hva[0] );
+            // var atv = Number( hva[1] );
+
+            // krpano1().call("moveto("+ ath +","+ atv +")");
+
+            // }    
+    </script>
+    
+    <script type="text/javascript">
+        soundManager.setup({
+          url: '../system117/js/sm2/swf/',
+          debugMode:false,
+          onready: function() {
+            //all is ok
+            // var mySound = soundManager.createSound({
+              // id: 'aSound',
+              // url: '/path/to/an.mp3'
+            // });
+            // mySound.play();
+          },
+          ontimeout: function() {
+            // Hrmm, SM2 could not start. Missing SWF? Flash blocked? Show an error, etc.?
+          }
+        });
+        
+        // var scene_sound_id = "";
+        
+
+        
+    </script>
+    
+    <script type="text/javascript">
+        var enableCBChanging = true;
+        var urlBackToArea = "";
+        var urlNextItem = "";
+        var urlPrevItem = "";
+        var enableLookAtTheItem = true;
+        var enableHistoryAPI = 0; //0 не определено, 1 поддерживается, 2 не поддерживается
+        var curPanoUrl = "";
+        var enableMicroMeta = true;
+        var receivedIframeMicroMeta = false;
+        var page_og_title = "";
+        var page_og_image = "";
+        var panelShareState = "closed";
+        var panelAudioState = "closed";
+        var pauseRoomTrack = false;
+        var lastPlayedTrackID = "";
+        var lastPlayedTrackPOI = "";
+        //var haveSoundBeenPlayedAlready = false;
+        
+
+		var pagetitle = new Array();
+		var pagelangs = new Array();
+		var cb_titl = new Array();
+		var cbtitles = new Array();
+		var page_keywords = new Array();
+		var page_description = new Array();
+		 pagetitle[0] = "Виртуальная панорама Дома-Музея Марины Цветаевой в Болшеве"; pagelangs[0] = "ru";  pagetitle[1] = "Виртуальная панорама Дома-Музея Марины Цветаевой в Болшеве"; pagelangs[1] = "en";     
+		 cb_titl[0] = "#share_h4";  cb_titl[1] = "#share_link_h5";  cbtitles[0,0] = "Поделиться"; cbtitles[1,0] = "Ссылка"; cbtitles[0,1] = "Share"; cbtitles[1,1] = "Url";    
+		 var stsnds = new Array();     
+		 page_keywords[0] = "";  page_keywords[1] = ""; 		 page_description[0] = "";  page_description[1] = ""; 		
+		var lang_param_exist, langChanged = 0, ln, ln_key, lp="null", obj="null", info="null", vr="null", coordcross="null", hideallpoi="null", isCboxOpened = 0, showcase_item = 0;
+		// alert(location.hash);
+		// alert(location.search);
+		//embedpano({swf:"../system/showpano.swf", xml:"1_1 Panorama.xml", target:"pano"});
+	
+	// global krpano interface (will be set in the onready callback)
+		var viewer = null;		
+		
+		// callback function that will be called when krpano is embedded and ready for using
+		function krpano_onready_callback(krpano_interface)
+		{
+			//krpano = krpano_interface;
+			viewer = krpano_interface;
+			
+			
+			// var layer = krpano_interface.get("control.layer");
+			// var layer = krpano_interface.get("display.viewerlayer");
+			// var my_custom_div = $("#pano_share").html();
+			// layer.appendChild(my_custom_div);
+
+		}		
+		
+    $(document).ready(function(){
+    
+        isHhistoryApiAvailable();
+        if(window.self.enableHistoryAPI == 1) {
+            //reload point when navigate by "false" history (browser back button)
+            $(window).bind('popstate', function() {
+                if(window.self.isCboxOpened==1) {
+                    $.colorbox.close();
+                }
+                window.self.langChanged = 0;
+//              console.log('1 inside popstate. pano'+window.self.lp);      
+                initPano();
+//                console.log('2 inside popstate. pano'+window.self.lp);        
+                var krpano = document.getElementById("krpanoSWFObject");
+                var scene_id = 'pano'+window.self.lp;
+				
+				//var krpano = document.getElementById("krpanoSWFObject");
+				//console.log($("#pano_share").html());
+				//krpano.appendChild( $("#pano_share").html() );
+                
+//              console.log('ln = '+window.self.ln);
+                //if(!!krpano) {
+                    krpano.call("switch_lang('"+window.self.ln+"')");
+                    krpano.set("fhp",'1');
+                    
+//                  console.log('3 inside popstate '+scene_id);
+
+                    if(scene_id!='panonull') {
+                       // krpano.call("loadscene('"+scene_id+"');");  
+                        krpano.call("loadpanoscene('%CURRENTXML%/point"+window.self.lp+".xml','"+scene_id+"',null,MERGE,BLEND(1));");  
+//loadpanoscene(%CURRENTXML%/point',get(area_pano),'.xml,','pano',get(area_pano),',null,MERGE,BLEND(1))						
+                    }
+                    
+                                
+                //}
+                
+                window.self.langChanged = 2;    
+            });             
+        }
+                
+        $("#cboxBackToArea").live("click",backToArea);
+        $("#cboxBackToArea").live("mouseover",function(e){if($(this).hasClass('hover')==false) {$(this).addClass('hover');} });
+        $("#cboxBackToArea").live("mouseout",function(e){if($(this).hasClass('hover')==true) {$(this).removeClass('hover');} });
+
+        $("#cboxPrevItem").live("click",loadPrevItem);
+        $("#cboxPrevItem").live("mouseover",function(e){if($(this).hasClass('hover')==false) {$(this).addClass('hover');} });
+        $("#cboxPrevItem").live("mouseout",function(e){if($(this).hasClass('hover')==true) {$(this).removeClass('hover');} });
+        
+        $("#cboxNextItem").live("click",loadNextItem);
+        $("#cboxNextItem").live("mouseover",function(e){if($(this).hasClass('hover')==false) {$(this).addClass('hover');} });
+        $("#cboxNextItem").live("mouseout",function(e){if($(this).hasClass('hover')==true) {$(this).removeClass('hover');} });
+        
+        $(".share_url").live("click",function(e) {$(this).select();});
+        
+//      console.log('2. pano'+lp);      
+        initPano();     
+        //console.log("lio "+window.self.showcase_item);
+        // setup share first link
+        // window.self.curPanoUrl = composeURL(); //make real url to this point
+        // $("#pano_share .yashare-auto-init").attr("data-yashareLink",window.self.curPanoUrl); //update share-link
+        
+        if(!window.self.lang_param_exist) { 
+            changeLanguage('ru'); 
+                                //console.log('dont find lang');
+        }
+
+        window.self.langChanged = 2;
+        
+        // console.log("2 window.self.lp "+window.self.lp);                     
+                
+//      console.log('3. pano'+lp);      
+        
+        // // viewer.addVariable("lang",window.self.ln);         
+        // // viewer.addVariable("lp",window.self.lp);         
+        // // viewer.addVariable("oo_poi",window.self.obj);         
+        // // viewer.addVariable("sa_info",window.self.info);         
+        // // viewer.addVariable("vr",window.self.vr);         
+        // // viewer.addVariable("coordcross",window.self.coordcross);         
+                    
+//      console.log('4. pano'+lp);
+        // console.log("ln= "+ln);
+     //   viewer.embed();
+		// embed the krpano viewer into the 'pano' div element
+		embedpano({
+			swf : "../system117/showpano.swf", 		// path to flash viewer (use null if no flash fallback will be requiered)
+			id : "krpanoSWFObject", 
+			xml : "main117.xml", 
+			target : "pano", 
+			html5:"fallback",
+			consolelog : true,					// trace krpano messages also to the browser console
+			//passQueryParameters : true, 		// pass query parameters of the url to krpano
+			passQueryParameters:false,
+			onready : krpano_onready_callback,
+			wmode:"transparent",
+			initvars:{
+				lang:window.self.ln,
+				lp:window.self.lp,
+				oo_poi:window.self.obj,
+				sa_info:window.self.info,
+				vr:window.self.vr,
+				coordcross:window.self.coordcross,
+				hideallpoi:window.self.hideallpoi,
+			}
+		});
+		
+		
+		var krpano = document.getElementById("krpanoSWFObject");
+
+		var div = document.createElement('div');
+		div.className = "panel_share";
+		div.id = "pano_share";
+		div.innerHTML = $("#pano_share2").html();
+		krpano.appendChild( div );
+		
+		var div2 = document.createElement('div');
+		div2.className = "panel_audio";
+		div2.id = "pano_audio";
+		div2.innerHTML = $("#pano_audio2").html();
+		krpano.appendChild( div2 );
+		
+        
+    });
+
+</script>   
+    
+</head>
+
+<body>
+    <div id="pano" style="width:100%; height:100%;background-color:#000000;background-image:url('/data/vtours/system117/interface/grayskin/first_preloader.gif');background-repeat:no-repeat;background-position:center center;">
+        <noscript><table style="width:100%;height:100%;"><tr style="valign:middle;"><td><div style="text-align:center;">ERROR:<br/><br/>Javascript not activated<br/><br/></div></td></tr></table></noscript>
+        
+    </div>
+
+
+
+    <div class="panel_share" id="pano_share2">
+        <h4 id="share_h4">Поделиться</h4>
+        <script type="text/javascript" src="//yastatic.net/share/share.js" charset="utf-8"></script>
+        <div class="yashare-auto-init" 
+                data-yashareL10n="ru" 
+                data-yashareType="none" 
+                data-yashareImage="" 
+                data-yashareLink="https://tsvetaevamok.ru/data/vtours/tsvetaevamok/index.html?lang=ru" 
+                data-yashareTitle="Виртуальная панорама Дома-Музея Марины Цветаевой в Болшеве"
+                data-yashareQuickServices="vkontakte,facebook,twitter,odnoklassniki,moimir,lj,friendfeed,moikrug,gplus,surfingbird,pinterest"></div>            
+                
+        <h5 id="share_link_h5">Ссылка</h5>
+        <INPUT name="share_url" class="share_url" type="text" value="https://tsvetaevamok.ru/data/vtours/tsvetaevamok/index.html?lang=ru" />
+    </div>
+
+
+    <div class="panel_audio" id="pano_audio2">
+        
+        <div class="sm2-bar-ui compact full-width flat">
+         <div class="bd sm2-main-controls">
+          <div class="sm2-inline-texture"></div>
+          <div class="sm2-inline-gradient"></div>
+          <div class="sm2-inline-element sm2-button-element">
+           <div class="sm2-button-bd">
+            <a href="#play" class="sm2-inline-button play-pause">Play / pause</a>
+           </div>
+          </div>
+          <div class="sm2-inline-element sm2-inline-status">
+           <div class="sm2-playlist">
+            <div class="sm2-playlist-target">
+             <!-- playlist <ul> + <li> markup will be injected here -->
+             <!-- if you want default / non-JS content, you can put that here. -->
+             <noscript><p>JavaScript is required.</p></noscript>
+            </div>
+           </div>
+           <div class="sm2-progress">
+            <div class="sm2-row">
+            <div class="sm2-inline-time">0:00</div>
+             <div class="sm2-progress-bd">
+              <div class="sm2-progress-track">
+               <div class="sm2-progress-bar"></div>
+               <div class="sm2-progress-ball"><div class="icon-overlay"></div></div>
+              </div>
+             </div>
+             <div class="sm2-inline-duration">0:00</div>
+            </div>
+           </div>
+          </div>
+          <div class="sm2-inline-element sm2-button-element sm2-volume">
+           <div class="sm2-button-bd">
+            <span class="sm2-inline-button sm2-volume-control volume-shade"></span>
+            <a href="#volume" class="sm2-inline-button sm2-volume-control">volume</a>
+           </div>
+          </div>
+         </div>
+
+         <div class="bd sm2-playlist-drawer sm2-element">
+          <div class="sm2-inline-texture">
+           <div class="sm2-box-shadow"></div>
+          </div>
+          <!-- playlist content is mirrored here -->
+          <div class="sm2-playlist-wrapper">
+            <ul class="sm2-playlist-bd" id="pano_pllst">
+
+            </ul>
+          </div>
+         </div>
+        </div>
+    
+    </div>
+	
+    <script type="text/javascript" src="../system117/js/jquery.colorbox-min-modified.js"></script>  
+	
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(89337926, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/89337926" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter --></body>
+</html>

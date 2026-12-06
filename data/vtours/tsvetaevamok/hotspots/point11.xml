@@ -1,0 +1,59 @@
+<krpano version="1.20.6">
+    <scene name="pano11" onstart="startscene(1,point11);">
+        <view hlookat="0" vlookat="0" maxpixelzoom="1.0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_cvetaeva_p11.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p11.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p11.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1536" tiledimageheight="1536">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p11.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p11.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_cvetaeva_p11.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point11</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/tsvetaevamok/levels/floor_1/kalitka/index.php</data>
+    <data name="scene_sndid_ru"></data>                   
+    <data name="scene_sound_ru"></data>
+    <data name="scene_sndname_ru"></data>
+    <data name="scene_sndid_en"></data>                   
+    <data name="scene_sound_en"></data>
+    <data name="scene_sndname_en"></data>
+    <data name="scene_name_ru">Калитка</data>
+    <data name="scene_name_en">Wicket gate</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot12" ath="2" atv="12.2" onclick="set(prev_point_look_ath,95.4);loadpanoscene('%CURRENTXML%/point12.xml', pano12,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot12_hint_ru"></data>
+    <data name="spot12_hint_en"></data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <data name="tmb_cnt">0</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano10</data>
+        <data name="next_pano">pano12</data>    
+    </scene>
+</krpano>

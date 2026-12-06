@@ -1,0 +1,3039 @@
+<krpano version="1.20.6">
+
+		<!-- new combobox -->
+		<include url="%SWFPATH%/plugins/combobox.xml" />
+
+	<!-- interface/grayskin -->
+		<!--data name="skin_id">grayskin</data-->
+		<skin_settings skin_folder="grayskin" />
+		<!--
+		<set var="skin_path" val="%VIEWER%/interface/grayskin/" />
+		-->
+		
+		<set var="skin_path" val="calc(%VIEWER%+'/interface/' + skin_settings.skin_folder + '/');" />
+		
+		
+		<action name="onskincomplete">
+		    //showlog();
+		   //trace('-- skin_path ---');
+		   //trace(get(skin_path));
+		   
+		    //trace("onskincomplete");
+			set(bld,get(data[bld_id].content));
+			//set(skin,get(data[skin_id].content));       
+			//txtadd(skin_path,'%SWFPATH%/interface/',get(skin_settings.skin_folder),'/');  
+			//trace("skin_settings.skin_folder=",get(skin_settings.skin_folder));
+			//trace("skin_path=",get(skin_path));
+			qtvrcursor();
+			lang_check();
+			language_setup();
+			title_setup();  
+			
+			//trace("onskincomplete");
+			//trace(get(layer[cb_levels].item.count));
+			//cb_levels_fill(); //only one time!	
+				
+			set(contextmenu.item[coord_finder].enabled,false);
+			set(contextmenu.item[coord_finder].visible,false);      
+			
+			if(coordcross == show,
+				show_coordcross();
+			)
+						
+	<!--        trace('on skin complete');-->
+		</action>
+
+		<!--progress showload="bar(center,300,4,0,30,shaded,0xDDDDDD,0x702124,0x000000,0x111111,0,0x111111,8)" showwait="none" /-->
+		
+		
+		<!-- loading animation events -->
+		<events name="loadinganimation" keep="true"
+				onxmlcomplete="loadinganimation_startloading();"
+				onloadcomplete="delayedcall(0.25, loadinganimation_stoploading() );"
+				/>
+
+
+		<!-- loading animation graphic -->
+		<layer name="loadinganimation"
+			   keep="true"
+			   visible="false"
+			   url="loadinganimation.png"
+			   crop="0|0|64|64"
+			   align="top" y="50%" oy="-32"
+			   frame="0" frames="8"
+			   />
+
+
+		<!-- loading percent actions -->    
+		<action name="loadinganimation_startloading">
+			set(loadinganimation_isloading, true);
+			set(layer[loadinganimation].visible, true);
+			loadinganimation_animate();
+		</action>
+		
+		<action name="loadinganimation_stoploading">
+			set(loadinganimation_isloading, false); 
+			set(layer[loadinganimation].visible, false);
+		</action>
+		
+		<action name="loadinganimation_animate">
+			mul(xcrop, layer[loadinganimation].frame, 64);
+			txtadd(layer[loadinganimation].crop, get(xcrop), '|0|64|64');
+			
+			if(loadinganimation_isloading,
+				inc(layer[loadinganimation].frame);
+				if(layer[loadinganimation].frame GE layer[loadinganimation].frames, set(layer[loadinganimation].frame,0));
+				delayedcall(0.05, loadinganimation_animate() );
+			  );
+		</action>
+		
+		
+	<!-- ENVIRONMENT -->
+		
+		<!-- WebVR experimental -->
+		<include url="%SWFPATH%/plugins/showtext.xml" />
+		
+		<include url="%SWFPATH%/plugins/webvr.xml" />
+		<!-- include url="calc:get(skin_path)+'interface_vr.xml'" /-->
+		<include url="interface_vr.xml" />
+		
+		
+		
+		
+
+		<!-- Textstyle STYLE7 -->   
+		<!--textstyle name="STYLE7"
+				   font="Arial" fontsize="14" padding="4"              
+				   border="false" background="true" backgroundcolor="0x000000" backgroundalpha="0.75"
+				   textcolor="0xFFFFFF"
+				   origin="center" edge="center" xoffset="-350" yoffset="0"            
+				   showtime="3" fadeintime="0.25" fadetime="0.25"
+				   /--> 
+				   
+				   
+		<!-- end WebVR experimental -->
+		
+		<include url="%SWFPATH%/plugins/coord_finder/coord_finder.xml"/>
+		<!--plugin name="options" url="%SWFPATH%/plugins/options.swf" keep="true"/-->
+		<!--plugin name="editor" url="%SWFPATH%/plugins/editor.swf" keep="true"/-->      
+		
+
+		<action name="lang_check">
+			set(lang_exist,false);
+			//trace('lang is set to');
+			//trace(get(lang));
+			for(set(i, 0), i LT langs.count, inc(i),
+				//trace("lang_name = ", get(langs[get(i)].name));
+				if(lang == langs[get(i)].name,					
+					set(lang_exist,true);
+					,
+				//	trace("lang_name = ", get(langs[get(i)].name));
+				);
+			);
+			//trace("lang_exist=",get(lang_exist));
+			//trace('main settings - default lang');
+			//trace(get(main_settings.default_lang));
+			if(lang_exist !== true,
+				//trace("lang not exist");
+				set(lang,get(main_settings.default_lang));
+				,
+				//trace("lang exists!");
+			);
+		//	trace("lang=",get(lang));
+			
+		</action>
+		
+		<action name="language_setup">
+			//trace(language_setup action);
+			//trace(get(lang));
+			
+			for(set(i, 0), i LT langs.count, inc(i),
+				//trace("lang_name = ", get(langs[get(i)].name));
+				if(lang == langs[get(i)].name,					
+				//	set(lang_exist,true);
+					//trace('active lang is');
+					//trace(get(lang));
+					if(lang == 'ru',
+						txtadd(intro_path,get(skin_path),intro_ru.png);
+					,	
+						txtadd(intro_path,get(skin_path),intro_en.png);
+					);
+					set(contextmenu.item[get(langs[get(i)].cxmenuid)].enabled,false);
+				,	
+					//trace('lang is not active');
+					//trace(get(langs[get(i)].name));
+					set(contextmenu.item[get(langs[get(i)].cxmenuid)].enabled,true);
+				//	trace("lang_name = ", get(langs[get(i)].name));
+				);
+			);
+			//if(lang==ru,
+				//set(contextmenu.item[in_russian].enabled,false);
+				//set(contextmenu.item[in_english].enabled,true); 
+				
+				//set(plugin[cb_levels_ru].enabled,true);
+				//set(plugin[cb_levels_ru].visible,true);         
+				
+				//set(plugin[cb_levels_en].enabled,false);
+				//set(plugin[cb_levels_en].visible,false);            
+				
+				//set(plugin[cb_areas_ru].enabled,true);
+				//set(plugin[cb_areas_ru].visible,true);         
+				
+				//set(plugin[cb_areas_en].enabled,false);
+				//set(plugin[cb_areas_en].visible,false);
+				
+				//txtadd(intro_path,get(skin_path),intro_ru.png);
+			//);
+			//if(lang==en,
+				//set(contextmenu.item[in_russian].enabled,true);
+				//set(contextmenu.item[in_english].enabled,false);
+				
+				//set(plugin[cb_levels_en].enabled,true);
+				//set(plugin[cb_levels_en].visible,true);         
+				
+				//set(plugin[cb_levels_ru].enabled,false);
+				//set(plugin[cb_levels_ru].visible,false);
+
+				//set(plugin[cb_areas_en].enabled,true);
+				//set(plugin[cb_areas_en].visible,true);         
+				
+				//set(plugin[cb_areas_ru].enabled,false);
+				//set(plugin[cb_areas_ru].visible,false);            
+				
+			//	txtadd(intro_path,get(skin_path),intro_en.png);
+			//);      
+			
+			set(plugin[intro].url,get(intro_path));         
+		</action>
+		
+		<action name="switch_lang">             
+			if(lang != %1,
+				set(lang,%1);           
+				language_setup();
+				title_setup();       
+				getscenelabels();
+				checkSceneSound();
+				js(changeLanguage(%1));
+				cb_levels_lang();
+				add_listscenes_items();
+			);      
+		</action>
+			
+		<action name="qtvrcursor">
+			set(plugin[dragmode].visible, true);
+			set(plugin[movemode].visible, false);
+			set(control.mousetype, moveto);
+			set(cursors.url, %$skin_path%qtvr-cursors.png);
+			set(cursors.type, 8way);
+			set(cursors.move,       0|0|16|16);
+			set(cursors.drag,      16|0|16|16);
+			set(cursors.arrow_u,   32|0|16|16);
+			set(cursors.arrow_d,   48|0|16|16);
+			set(cursors.arrow_l,   64|0|16|16);
+			set(cursors.arrow_r,   80|0|16|16);
+			set(cursors.arrow_lu,  96|0|16|16);
+			set(cursors.arrow_ru, 112|0|16|16);
+			set(cursors.arrow_rd, 128|0|16|16);
+			set(cursors.arrow_ld, 144|0|16|16);
+		</action>
+		
+		<action name="keypressed">
+			if(%1==82,
+				togglerotate();
+				);      
+			if(%1==73,
+				toggleinfo();
+				);
+			if(%1==70,
+				togglefullscreen();
+				);
+			if(%1==83,
+				togglesound();
+				);
+				
+			if(%1==109,
+				set(fov_moveforce,+1);  
+				);
+			if(%1==189,
+				set(fov_moveforce,+1);  
+				);          
+			if(%1==107,
+				set(fov_moveforce,-1);                          
+				);      
+		</action>
+
+		<action name="keyrelised">
+			if(%1==109,
+				set(fov_moveforce,0);
+				);
+			if(%1==189,
+				set(fov_moveforce,0);
+				);
+			if(%1==107,
+				set(fov_moveforce,0);
+				);
+		</action>
+
+		
+		<autorotate enabled="true" waittime="5" speed="0.5"/>
+		<progress showload="bar(center,300,4,0,30,shaded,0xDDDDDD,0x702124,0x000000,0x111111,0,0x111111,8)" showwait="none" />
+		
+		<action name="startup">
+			
+			//trace("startup");
+			//trace(get(layer[cb_levels].item.count));
+			//cb_levels_fill(); //only one time!	
+		
+		
+			//trace('cur level num');
+			//trace(get(cur_level_num));
+			//txtadd(levimg_name,'level',get(cur_level_num));
+			//trace(get(levimg_name));
+			//layer[cb_levels].selectItemByName(levimg_name);
+		
+			//trace('cur point id');
+			//trace(get(cur_point_id));
+		
+			//trace('cur area num');
+			//trace(get(cur_area_num));
+		
+			if(q == 1,     
+				if(cur_level_num != 'null',
+					//trace('q == 1! (startup) ~~~~~~~');
+					//map_level_toggle(get(cur_level_num));
+					//trace('cur level num');
+					//trace(get(cur_level_num));
+					
+					//trace('selected item number');
+					set(item_n,get(layer[cb_levels].selecteditemindex));
+					//trace(get(item_n));
+					//trace(get(layer[cb_levels].item[get(item_n)].name));
+					//set(cur_sel_lvl,get(layer[cb_levels].item[get(item_n)].name));
+					
+					if(cur_level_num != 'null',
+						txtadd(lev_name,'level',get(cur_level_num));
+						//trace('SET LEVEL FOR THE SCENE --- second, third, etc');
+						//trace('level name');
+						//trace(get(lev_name));
+						////layer[cb_levels].selectItemByName(get(lev_name));
+						if(layer[cb_levels].item[get(item_n)].name == lev_name,
+							//trace('numbers EQUAL');
+							//cb_levels_toggle();
+						,
+							//trace('numbers NOT EQUAL');							
+							layer[cb_levels].selectItemByName(get(lev_name));
+							//cb_levels_toggle();
+						);
+						
+					);	
+					
+				);
+				
+				if(cur_point_id != 'null',
+					area_toggle(get(cur_point_id));
+				);
+			,
+				//trace('q != 1! (startup) ~~~~~~~');
+			
+				if(main_settings.autorotate==false,
+					//trace('autorotate is off');
+					togglerotate();
+				);
+				
+				
+				<!--
+				trace(get(vr));
+				trace(get(WebVR.isavailable));      
+				if(WebVR.isavailable == true,
+					if(vr==on,          
+						//WebVR.enterVR();
+					);
+				);
+			-->
+				
+				
+			);
+			set(q,1);
+			if(fhp == 2,
+				js(changeHistory());
+			);
+			set(fhp,2);
+			
+		</action>
+			
+		<action name="show_hotspot_hint">
+			txtadd(hs_hint_name,%1,'_hint_',get(lang));
+			set(hs_hint_txt,get(data[get(hs_hint_name)].content));
+			
+			if(hs_hint_txt != "null",
+				showtext(get(hs_hint_txt), hs_hint);
+			);
+		</action>
+
+		<action name="show_poi_hint_vr">
+			txtadd(hs_hint_name,%1,'_hint_',get(lang));
+			set(hs_hint_txt,get(data[get(hs_hint_name)].content));
+			
+			if(hs_hint_txt != "null",
+				showtext(get(hs_hint_txt), hs_poihint_vr);
+			);
+		</action>
+
+		<action name="play_poi_sound_vr">
+			txtadd(hs_sndid_name,%1,'_sndid_',get(lang));
+			set(hs_sndid,get(data[get(hs_sndid_name)].content));
+			txtadd(hs_snd_name,%1,'_snd_',get(lang));
+			set(hs_snd,get(data[get(hs_snd_name)].content));
+			txtadd(hs_sndn_name,%1,'_sndn_',get(lang));
+			set(hs_sndn,get(data[get(hs_sndn_name)].content));
+			<!--
+			trace(get(hs_sndid));
+			trace(get(hs_snd));
+			trace(get(hs_sndn));
+			-->
+			if(hs_snd != "null",        
+				set(hotspot[%1].crop,get(hotspot[%1].onovercrop));
+				js(playPoiSound(get(hs_sndid),get(hs_snd),get(hs_sndn),%1));
+
+			,
+				vr_finish_poi_sound(%1);
+			);
+		</action>
+		
+		<action name="vr_finish_poi_sound">
+		<!--
+			trace('vr_finish_poi_sound');
+			trace(%1);      -->
+			set(hotspot[%1].crop,get(hotspot[%1].crop2));         
+		<!--    trace(get(hotspot[%1].crop));-->
+		</action>
+		
+		
+		<action name="getscenelabels">      
+			set(lb_hall,'');
+			set(lb_hall_title,'');
+			set(show_hint_text,'');
+			set(point_id,get(data[point_id].content));      
+			set(url_out,'');
+			set(list_url,'');
+
+			txtadd(scene_name,'scene_name_',get(lang));             
+			txtadd(scene_hall,'scene_hall_',get(lang));             
+			txtadd(scene_hall_title,'scene_hall_title_',get(lang));
+			txtadd(url_out_tag,'url_out_',get(lang));
+			txtadd(list_url_tag,'list_url_',get(lang));
+			
+		<!--    trace(cur_point_id);-->
+			
+			if(cur_point_id == point_id,            
+				set(show_hint_text,get(data[get(scene_name)].content));
+				set(lb_hall,get(data[get(scene_hall)].content));
+				set(lb_hall_title,get(data[get(scene_hall_title)].content));            
+				set(url_out,get(data[get(url_out_tag)].content));
+				set(list_url,get(data[get(list_url_tag)].content));
+				
+			<!--    trace(show_hint_text);-->
+				
+			<!--    
+				if(url_out != null,
+					set(plugin[panel_left_longbtn3].mypage,get(url_out));
+					,
+					set(plugin[panel_left_longbtn3].mypage,"");
+				);
+
+				if(list_url != null,
+					set(plugin[panel_left_longbtn2].mypage,get(list_url));
+					,
+					set(plugin[panel_left_longbtn2].mypage,"");
+				);
+	-->
+			);
+			
+			if(show_hint_text != null,
+			
+				set(layer[pnl_top_lb_hall].html,get(show_hint_text));
+				set(layer[pnl_top_lb_hall].visible,"true");
+				set(layer[pnl_top_lb_hall].enabled,"true");
+			<!--    set(layer[panel_left_lb_point].html,get(lb_hall_title));
+				set(layer[panel_left_lb_point].visible,"true");
+				set(layer[panel_left_lb_point].enabled,"true");         
+				set(layer[panel_left_longbtn2].visible,"false");
+				set(layer[panel_left_longbtn2].enabled,"false");
+	-->            
+				,
+				set(layer[pnl_top_lb_hall].html,"");
+				set(layer[pnl_top_lb_hall].visible,"false");
+				set(layer[pnl_top_lb_hall].enabled,"false");         
+			<!--    set(layer[panel_left_lb_point].html,"");
+				set(layer[panel_left_lb_point].visible,"false");
+				set(layer[panel_left_lb_point].enabled,"false");            
+				set(layer[panel_left_longbtn2].visible,"true");
+				set(layer[panel_left_longbtn2].enabled,"true");
+				-->
+			);  
+
+			<!--
+			if(show_hint_text != null,
+				set(layer[lb_entrance_hint].html,get(show_hint_text));          
+				,
+				set(layer[lb_entrance_hint].html,"");           
+			);
+			-->
+		
+		</action>   
+		  
+		<action name="title_setup">
+			<!-- navigation panel settings language depend -->
+			//trace('*** TITLE SETUP ***');
+			set(bld_text,'');
+			
+			txtadd(bld_name,'bld_title_',get(lang));
+			set(bld_text,get(data[get(bld_name)].content));
+			if(bld_text != '',
+				set(layer[pnl_navigate_head_lb_bld].html,get(bld_text));     
+				set(layer[pnl_navigate_head_lb_bld].visible,"true");
+				set(layer[pnl_navigate_head_lb_bld].enabled,"true");
+				,
+				set(layer[pnl_navigate_head_lb_bld].html,'');        
+				set(layer[pnl_navigate_head_lb_bld].visible,"false");
+				set(layer[pnl_navigate_head_lb_bld].enabled,"false");         
+			);      
+			
+			<!-- navigation panel settings -->
+			nav_panel_setup();
+			
+			<!-- top panel logo settings -->
+			top_panel_setup();
+			<!--
+			set(top_pnl_logo_url,'');
+			set(top_pnl_logo_url,get(data[pnl_top_logo_mainlogo].content));
+			if(top_pnl_logo_url != '',
+				< ! - - txtadd(top_pnl_logo_url1,%SWFPATH%,'/../',get(top_pnl_logo_url));- - >
+				set(plugin[pnl_top_logo].url,get(top_pnl_logo_url));
+				set(plugin[pnl_top_logo].alturl,get(top_pnl_logo_url));
+							
+				set(top_pnl_logo_link,'');
+				set(top_pnl_logo_link,get(data[pnl_top_logo_linklogo].content));
+				if(top_pnl_logo_link != '',
+					set(plugin[pnl_top_logo].handcursor,'true');
+					set(plugin[pnl_top_exit].handcursor,'true');
+					txtadd(top_pnl_logo_link_escape,get(top_pnl_logo_link),"?lang=",get(lang));
+					escape(top_pnl_logo_link_escape);
+					txtadd(top_pnl_logo_action,"unescape(gotoexitlink,'",get(top_pnl_logo_link_escape),"');openurl(get(gotoexitlink),_top);");
+					set(plugin[pnl_top_logo].onclick,get(top_pnl_logo_action));
+					set(plugin[pnl_top_exit].onclick,get(top_pnl_logo_action));             
+				,
+					set(plugin[pnl_top_logo].handcursor,'false');
+					set(plugin[pnl_top_exit].handcursor,'false');
+					set(plugin[pnl_top_logo].onclick,'');
+					set(plugin[pnl_top_exit].onclick,'');
+				);
+				
+				set(top_pnl_logo_width,88);
+				set(top_pnl_logo_width,get(data[pnl_top_logo_width].content));
+				set(plugin[pnl_top_logo].width,get(top_pnl_logo_width));
+				
+				set(top_pnl_logo_height,30);
+				set(top_pnl_logo_height,get(data[pnl_top_logo_height].content));
+				set(plugin[pnl_top_logo].height,get(top_pnl_logo_height));
+				
+				set(top_pnl_logo_x,25);
+				set(top_pnl_logo_x,get(data[pnl_top_logo_x].content));
+				set(plugin[pnl_top_logo].x,get(top_pnl_logo_x));
+				
+				set(top_pnl_logo_y,7);
+				set(top_pnl_logo_y,get(data[pnl_top_logo_y].content));
+				set(plugin[pnl_top_logo].y,get(top_pnl_logo_y));
+				
+				set(plugin[pnl_top_logo].enabled,'true');
+				set(plugin[pnl_top_logo].visible,'true');                
+				
+				set(plugin[pnl_top_exit].enabled,'true');
+				set(plugin[pnl_top_exit].visible,'true');           
+			,
+				set(plugin[pnl_top_logo].enabled,'false');
+				set(plugin[pnl_top_logo].visible,'false');
+				
+				set(top_pnl_logo_link,'');
+				set(top_pnl_logo_link,get(data[pnl_top_logo_linklogo].content));
+				if(top_pnl_logo_link != '',
+					set(plugin[pnl_top_exit].handcursor,'true');
+					txtadd(top_pnl_logo_link_escape,get(top_pnl_logo_link),"?lang=",get(lang));
+					escape(top_pnl_logo_link_escape);
+					txtadd(top_pnl_logo_action,"unescape(gotoexitlink,'",get(top_pnl_logo_link_escape),"');openurl(get(gotoexitlink),_top);");
+					set(plugin[pnl_top_exit].onclick,get(top_pnl_logo_action));                             
+					
+					set(plugin[pnl_top_exit].enabled,'true');
+					set(plugin[pnl_top_exit].visible,'true');           
+					
+				,
+					set(plugin[pnl_top_exit].handcursor,'false');
+					set(plugin[pnl_top_exit].onclick,'');
+					set(plugin[pnl_top_exit].enabled,'false');
+					set(plugin[pnl_top_exit].visible,'false');              
+				);
+				
+
+			);
+			-->
+		
+		</action>   
+		  
+		<action name="startscene">
+			//trace('---- START SCENE ----');
+			set(check_prev_point_look_ath,get(prev_point_look_ath));
+			if(check_prev_point_look_ath != "null",
+				lookat(get(prev_point_look_ath),0);
+				set(prev_point_look_ath,null);
+			);
+			
+			set(cur_point_id,%2);
+			set(cur_level_num,%1);
+			getscenelabels();  
+			<!--map_level_toggle(%1);-->        
+			set_radar(%1,%2);
+			
+			<!-- plug toggle -->
+			if(webvr.isenabled,
+				set(hide_plug,get(data['hide_plug'].content));
+				if(hide_plug == yes,
+					vr_change_plug_visibility(false);
+				,
+					vr_change_plug_visibility(true);
+				);
+
+				set(hide_plug2,get(data['hide_plug2'].content));
+				if(hide_plug2 == yes,
+					vr_change_plug2_visibility(false);
+				,
+					vr_change_plug2_visibility(true);
+				);          
+			);
+			<!-- prev - next pano -->
+			set(prev_pano_id,get(data['prev_pano'].content));
+			set(next_pano_id,get(data['next_pano'].content));
+			if(next_pano_id!=prev_pano_id,
+				set(prev_pano_xml,get(prev_pano_id));
+				txtreplace(prev_pano_xml,'pano','point');
+				<!--
+				txtadd(prev_pano_action,'loadscene(',get(prev_pano_id),');');
+				-->
+				txtadd(prev_pano_action,'loadpanoscene(%CURRENTXML%/',get(prev_pano_xml),'.xml,',get(prev_pano_id),',null,MERGE,BLEND(1));');
+				set(plugin[pnl_botcenter_btn_previous].visible,true);
+				set(plugin[pnl_botcenter_btn_previous].enabled,true);
+				set(plugin[pnl_botcenter_btn_previous].onclick,get(prev_pano_action));
+				set(next_pano_xml,get(next_pano_id));
+				txtreplace(next_pano_xml,'pano','point');
+				<!--
+				txtadd(next_pano_action,'loadscene(',get(next_pano_id),');');
+				-->
+				txtadd(next_pano_action,'loadpanoscene(%CURRENTXML%/',get(next_pano_xml),'.xml,',get(next_pano_id),',null,MERGE,BLEND(1));');
+				<!--
+				trace(get(next_pano_action));
+				-->
+				set(plugin[pnl_botcenter_btn_next].visible,true);
+				set(plugin[pnl_botcenter_btn_next].enabled,true);
+				set(plugin[pnl_botcenter_btn_next].onclick,get(next_pano_action));  
+			,
+				set(plugin[pnl_botcenter_btn_previous].visible,false);
+				set(plugin[pnl_botcenter_btn_previous].enabled,false);
+				set(plugin[pnl_botcenter_btn_previous].onclick,"");     
+				set(plugin[pnl_botcenter_btn_next].visible,false);
+				set(plugin[pnl_botcenter_btn_next].enabled,false);
+				set(plugin[pnl_botcenter_btn_next].onclick,"");
+			);
+			
+			<!-- thumbnails panel -->
+			set(cnt_tmbs,get(data[tmb_cnt].content));
+			
+			if(cnt_tmbs == 0,
+				set(plugin[pnl_botleft_btn_previews].visible,false);
+				set(plugin[pnl_botleft_btn_previews].enabled,false);
+				set(plugin[pnl_thumbnails].visible,false);
+				set(plugin[pnl_thumbnails].enabled,false);
+			,
+				set(plugin[pnl_botleft_btn_previews].visible,true);
+				set(plugin[pnl_botleft_btn_previews].enabled,true);         
+				<!--
+				pnl_thumbnails_showhide();
+				
+				set(pnl_yy,get(plugin[pnl_navigate].y));
+				-->
+				
+				if(plugin[pnl_thumbnails].state == "on",
+					set(plugin[pnl_thumbnails].visible,true);
+					set(plugin[pnl_thumbnails].enabled,true);  
+				,
+					set(plugin[pnl_thumbnails].visible,false);
+					set(plugin[pnl_thumbnails].enabled,false);
+				);
+				
+				
+			);
+			
+			<!-- extra menu combobox -->
+			if(get(scem) == 1,			
+				add_listscenes_items();
+			);
+			//trace('---- START SCENE before checkSound ----');
+			checkSceneSound();
+			
+			//trace('---- START SCENE before startup ----');
+			startup();     
+
+			//trace('---- START SCENE END ----');
+			
+			//showlog();
+			//trace('hideallpoi=');
+			//trace(get(hideallpoi));
+			
+			if(hideallpoi == hide,
+				hide_all_poi();
+				,
+				if(hideallpoi == hideall,
+					hide_all_poi();
+					hide_all_point();
+				);
+			);
+			
+		</action>  
+
+		
+		<action name="nav_panel_setup">
+			set(map_width,'');
+			set(map_height,'');
+			set(map_width,get(data[pnl_map_width].content));
+			set(map_height,get(data[pnl_map_height].content));
+			if(map_width == '',set(map_width,600););
+			if(map_height == '',set(map_height,400););
+			
+			set(plugin[pnl_navigate_map].height,get(map_height));
+			set(plugin[pnl_navigate].width,get(map_width));
+			
+			//trace('navi settings - hide combos');
+			//trace(get(navi_settings.hide_combos));
+			
+			if(navi_settings.hide_combos == 'true',
+				set(pnl_nav_height,50);
+				set(plugin[pnl_navigate_ctrls2].visible, false);
+				set(plugin[pnl_navigate_map].y,52);
+				//trace('hide combos');
+			,
+				//trace('show combos');
+				set(pnl_nav_height,90);
+				set(plugin[pnl_navigate_ctrls2].visible, true);
+				set(plugin[pnl_navigate_map].y,92);
+				
+				if(navi_settings.hide_layers == 'true',
+					set(layer[cb_levels].visible, false);
+					sub(cb_areas_w,get(map_width),40);
+					set(layer[cb_areas].width,get(cb_areas_w));
+					//trace('hide layers');
+				,
+					//trace('show layers');
+					
+					//set(cb_levels_w,get(navi_settings.width_layers));
+					set(layer[cb_levels].width,get(navi_settings.width_layers));
+					add(cb_levels_w,get(navi_settings.width_layers),60);
+										
+					set(layer[cb_levels].visible, true);
+					sub(cb_areas_w,get(map_width),get(cb_levels_w));
+					set(layer[cb_areas].width,get(cb_areas_w));
+				);
+				
+				layer[cb_levels].updatepos();
+				
+			);
+			
+			//trace('layer cb levels visible');
+			//trace(layer[cb_levels].visible);
+			
+			//set(pnl_nav_height,90);			
+			add(pnl_nav_height,get(map_height));
+			
+			set(plugin[pnl_navigate].height,get(pnl_nav_height));
+			sub(pnl_nav_head_w,get(map_width),54);
+			set(plugin[pnl_navigate_head_lb_bld].width,get(pnl_nav_head_w));
+			//sub(cb_areas_w,get(map_width),200);
+			//set(plugin[cb_areas_ru].width,get(cb_areas_w));
+			//set(plugin[cb_areas_en].width,get(cb_areas_w));
+			
+			plugin[pnl_navigate].updatepos();		
+		
+		</action>
+		
+		<action name="checkSceneSound">
+			<!--trace('check scene sound');-->
+			<!-- sounds -->
+			set(scn_snd_url,'');
+			set(scn_sndname,'');
+			set(scn_sndid,'');
+			txtadd(scn_snd_name,'scene_sound_',get(lang));
+			txtadd(scn_snd_name_n,'scene_sndname_',get(lang));
+			txtadd(scn_snd_name_i,'scene_sndid_',get(lang));                
+			set(scn_snd_url,get(data[get(scn_snd_name)].content));
+			set(scn_sndname,get(data[get(scn_snd_name_n)].content));
+	<!--        trace(get(scn_sndname));-->
+			set(scn_sndid,get(data[get(scn_snd_name_i)].content));
+	<!--        trace(get(scn_sndid));-->
+			<!--trace(get(scn_snd_url));-->
+			if(scn_snd_url != "",
+				js(addRoomTrack(get(scn_snd_url),get(scn_sndid),get(scn_sndname)));
+				set(layer[pnl_botright_btn_audio].visible,"true");
+				set(layer[pnl_botright_btn_audio].enabled,"true");
+				vr_set_room_sound_state("sound");
+			,
+				js(clearPlayList());
+				set(layer[pnl_botright_btn_audio].visible,"false");
+				set(layer[pnl_botright_btn_audio].enabled,"false");  
+				if(plugin[pnl_botright_btn_audio].state=='off',
+				,
+					set(plugin[pnl_botright_btn_audio].state,'off');
+					set(playing_scene_sound,"false");
+				);          
+				vr_set_room_sound_state("nosound");
+				
+			);      
+			
+			if(webvr.isenabled,
+			<!--
+				trace('change poi visibility, cur_point_id=');
+				trace(get(cur_point_id));
+				-->
+				set(hs_poi_vis,false);
+				<!--js(setVisibilityOfPoi(get(cur_point_id),get(hs_poi_vis)));-->
+				vr_set_poi_visibility(get(hs_poi_vis));
+			);
+		</action>
+		
+		<action name="toggleSceneSound">
+			<!--trace(plugin[pnl_botright_btn_audio].state);-->
+			if(plugin[pnl_botright_btn_audio].state=='off',
+				if(scn_snd_url != "",           
+					js(playSceneSound(get(scn_snd_url)));           
+					set(plugin[pnl_botright_btn_audio].state,'on');
+					set(playing_scene_sound,"true");
+				);
+			,
+				js(stopSceneSound());
+				set(plugin[pnl_botright_btn_audio].state,'off');
+				set(playing_scene_sound,"false");
+			);
+		</action>
+		
+		<action name="toggleAudioPlayer">
+			<!--trace(plugin[pnl_botright_btn_audio].state);-->
+			if(plugin[pnl_botright_btn_audio].state=='off',
+				js(togglePanelAudio());             
+				set(plugin[pnl_botright_btn_audio].state,'on');             
+			,
+				js(togglePanelAudio());
+				set(plugin[pnl_botright_btn_audio].state,'off');            
+			);
+		</action>
+		
+		<action name="finishSceneSound">
+			set(plugin[pnl_botright_btn_audio].state,'off');
+			set(playing_scene_sound,"false");       
+		</action>
+			
+		<action name="lookattheitem">       
+			set(oo_tgl_rot,false);
+			set(item_scene_id,'');
+			txtadd(item_scene_id,'point',%1);
+			if(item_scene_id != cur_point_id,
+				txtadd(item_scene_pano,'pano',%1);
+				<!--loadscene(get(item_scene_pano));-->
+				txtadd(item_scene_path,'%CURRENTXML%/',get(item_scene_id),'.xml');
+				loadpanoscene(get(item_scene_path), get(item_scene_pano) ,null, MERGE, BLEND(1));
+			);
+			<!-- lookat(78.7,5.7,90.0); -->         
+			if(plugin[pnl_botcenter_btn_toggle_rotate].state=='on',togglerotate());
+			lookto(%2,%3,%4,smooth());
+		</action>
+		
+		<action name="open_object">
+			if(webvr.isenabled,
+				<!--showintro();-->
+				<!--showtext("Воскресение Христа[br]Паоло Веронезе (автор и мастерская)[br]Около 1580[br]холст, масло[br]97х140 см.", STYLE7);-->
+				<!--show_poi_hint_vr(get(hotspot[%1].name));-->
+				play_poi_sound_vr(get(hotspot[%1].name));
+				<!--set(hotspot[%1].crop,"0|0|24|24");          -->
+			,
+				set(my_url, get(hotspot[%1].itpage));       
+				if(plugin[pnl_botcenter_btn_toggle_rotate].state=='on',togglerotate();set(oo_tgl_rot,true);,set(oo_tgl_rot,false););
+				js(openColorbox_page(get(my_url))); 
+			);
+		</action>
+		
+		<action name="show_area_info">
+			set(my_url, get(data[scene_url].content));
+			js(openColorbox_page(get(my_url)));                                     
+		</action>   
+		
+		<action name="open_descr">
+			
+			<!--
+			trace(111);
+			set(my_url,get(plugin[panel_left_longbtn2].mypage));
+			
+			trace(get(plugin[panel_left_longbtn2].mypage));
+			
+			trace(my_url);
+			trace(get(my_url));
+			
+			show_list(get(my_url));     
+			-->
+		</action>   
+		
+		<action name="open_extlink">
+			//trace('--== open extlink ==--');
+			//trace(%1);
+			
+			txtadd(hs_ext_link,%1,'_link_',get(lang));
+			set(hs_link_txt,get(data[get(hs_ext_link)].content));
+			
+			//set(hs_name,%1);
+			
+			if(hs_link_txt != "null",
+				
+				//trace(get(hs_link_txt));				
+				//unescape(hs_link_txt,gotoextlink);
+				//trace('lnk param');
+				//trace(get(hotspot[%1].lnkparam));
+				
+				openurl(get(hs_link_txt),get(hotspot[%1].lnkparam));
+				//unescape(hs_link_txt,get(gotoextlink));
+				//showtext(get(hs_hint_txt), hs_hint);
+			);
+		</action>
+		
+		
+		<action name="hide_all_poi">
+	<!--        trace('vr_set_poi_visibility');-->
+			for(set(i,0), i LT hotspot.count, inc(i),
+	<!--            trace(get(i));-->
+			//	trace(get(hotspot[get(i)].style));
+				if(hotspot[get(i)].style == 'hs_poi' OR hotspot[get(i)].style == 'hs_poi_3d' OR hotspot[get(i)].style == 'hs_poi_war' OR hotspot[get(i)].style == 'get(main_settings.poi_style)' OR hotspot[get(i)].style == 'hs_poi_snd' OR hotspot[get(i)].style == 'hs_poi_3d_snd' OR hotspot[get(i)].style == 'hs_poi_war_snd', 
+					set(hotspot[get(i)].visible, false);
+	<!--                trace('hs_poi visible');
+					trace(get(hotspot[get(i)].name));
+					trace(get(hotspot[get(i)].visible));
+					-->
+				          
+				);          
+			);
+			
+		</action>
+		
+
+		<action name="hide_all_point">
+	<!--        trace('vr_set_poi_visibility');-->
+			for(set(i,0), i LT hotspot.count, inc(i),
+	<!--            trace(get(i));-->
+			//	trace(get(hotspot[get(i)].style));
+				if(hotspot[get(i)].style == 'hs_point' OR hotspot[get(i)].style == 'hs_point_3d' OR hotspot[get(i)].style == 'get(main_settings.point_style)', 
+					set(hotspot[get(i)].visible, false);
+	<!--                trace('hs_poi visible');
+					trace(get(hotspot[get(i)].name));
+					trace(get(hotspot[get(i)].visible));
+					-->
+				          
+				);          
+			);
+			
+		</action>
+		
+	<!-- /ENVIRONMENT -->
+	<!-- GLOBAL EVENTS -->
+		<!--events onxmlcomplete="action(qtvrcursor);" 
+					onenterfullscreen="set(plugin[openfs].visible,false); set(plugin[closefs].visible,true);" 
+					onexitfullscreen ="set(plugin[openfs].visible,true);  set(plugin[closefs].visible,false);"/-->
+		<events onxmlcomplete="action(onskincomplete);" />
+			
+		<events onkeydown="keypressed(keycode);" /> 
+		<events onkeyup="keyrelised(keycode);" />   
+		
+		<events onresize="correct_panels_by_width();" />
+		
+		<action name="correct_panels_by_width">
+		<!--
+			showlog();
+			trace('stagewidth value');
+			trace(stagewidth);
+			trace('area.pixelwidth value');
+			trace(area.pixelwidth);
+			-->
+			
+			//trace('--== correct panels by width ==--');
+			//trace(get(vr));
+			//trace(get(WebVR.isavailable));  
+			
+			<!--
+			trace(get(plugin[pnl_thumbnails].state));
+			trace(get(plugin[pnl_thumbnails].visible));
+			if(plugin[pnl_thumbnails].state=="on",
+				trace("panel of state is ON");
+			,
+				trace("panel of state is OFF");
+			);
+			-->
+			if(plugin[pnl_thumbnails].visible=="true",
+				<!-- 
+					trace("panel of visible is TRUE");
+				-->
+				set(pnlyy_tmb,70);
+			,
+				set(pnlyy_tmb,0);
+				<!--
+					trace("panel of visible is FALSE");
+				-->
+			);
+			
+			if(area.pixelwidth GE 918,
+				<!-- big width trace('big width'); -->	
+				set(plugin[pnl_bottom].height,50);
+								
+				set(plugin[pnl_botleft].height,'100%');
+				set(plugin[pnl_botleft].y,0);								
+				set(plugin[pnl_botleft].x,0);								
+				
+				set(plugin[pnl_botcenter].height,'100%');
+				set(plugin[pnl_botcenter].y,0);
+				
+				set(plugin[pnl_botright].y,0);
+				set(plugin[pnl_botright].x,0);
+				set(plugin[pnl_botright].height,'100%');
+				
+				set(plugin[panel_bottom_btn_onoff].y,-34);
+				
+				set(pnlyy,75);
+				add(pnlyy,get(pnlyy_tmb));
+				set(plugin[btn_show_pnl_navigate].y,get(pnlyy));
+				set(plugin[pnl_navigate].y,get(pnlyy));
+				set(layer[cb_listscenes].y,get(pnlyy));
+				
+				set(plugin[pnl_thumbnails].y,50);
+				
+			,
+				<!-- small width  trace('small width'); -->
+				
+				set(plugin[pnl_bottom].height,90);		
+							
+				set(plugin[pnl_botleft].height,'50%');
+				set(plugin[pnl_botleft].y,41);	
+				//calc(new_x,area.pixelwidth/2 - 200);				
+				calc(new_x,area.pixelwidth/2 - 283);				
+				set(plugin[pnl_botleft].x,get(new_x));		
+				
+				set(plugin[pnl_botcenter].height,'50%');
+				set(plugin[pnl_botcenter].y,-22);
+				
+				set(plugin[pnl_botright].y,41);
+				set(plugin[pnl_botright].height,'50%');	
+				
+				if(device.desktop,
+					if(plugin[pnl_botright_btn_vr].visible==true,
+						calc(new_x,new_x-11);
+					,
+						calc(new_x,new_x+37);
+					);
+				,
+					if(plugin[pnl_botright_btn_vr].visible==true,
+						calc(new_x,new_x-14);
+					,
+						calc(new_x,new_x+84);
+					);
+				);
+			
+				
+				
+				set(plugin[pnl_botright].x,get(new_x));
+				
+				set(plugin[panel_bottom_btn_onoff].y,-54);
+				
+				set(pnlyy,115);
+				add(pnlyy,get(pnlyy_tmb));
+				set(plugin[btn_show_pnl_navigate].y,get(pnlyy));
+				set(plugin[pnl_navigate].y,get(pnlyy));
+				set(layer[cb_listscenes].y,get(pnlyy));
+				
+				set(plugin[pnl_thumbnails].y,90);
+			);
+			
+			plugin[pnl_bottom].updatepos();
+			plugin[pnl_botleft].updatepos();
+			plugin[pnl_botcenter].updatepos();
+			plugin[pnl_botright].updatepos();
+			plugin[panel_bottom_btn_onoff].updatepos();
+			
+			js(correctHeightsByWidth());
+			
+			set(l_x,0);
+			for(set(i, 0), i LT pnl_top_logos.count, inc(i),
+				txtadd(logoItem, 'logo', get(i) );
+				set(plugin_name,"");
+				set(plugin_name,get(pnl_top_logos[get(i)].plugin));
+<!--
+				set(plugin[get(plugin_name)].url,get(pnl_top_logos[get(i)].img));
+				set(plugin[get(plugin_name)].alturl,get(pnl_top_logos[get(i)].img));
+				set(plugin[get(plugin_name)].width,get(pnl_top_logos[get(i)].width));
+				set(plugin[get(plugin_name)].height,get(pnl_top_logos[get(i)].height));
+				set(plugin[get(plugin_name)].x,get(pnl_top_logos[get(i)].x));
+				set(plugin[get(plugin_name)].y,get(pnl_top_logos[get(i)].y));
+				set(plugin[get(plugin_name)].enabled,true);
+				set(plugin[get(plugin_name)].visible,true);
+	-->			
+				
+				if(pnl_top_logos[get(i)].link != '',
+					//set(plugin[get(plugin_name)].handcursor,true);
+					
+					//txtadd(top_pnl_logo_link_escape,get(pnl_top_logos[get(i)].link),"?lang=",get(lang));
+					//escape(top_pnl_logo_link_escape);
+					//txtadd(top_pnl_logo_action,"unescape(gotoexitlink,\'",get(top_pnl_logo_link_escape),"\');openurl(get(gotoexitlink),",get(pnl_top_logos[get(i)].linkparam),");");
+					//set(plugin[get(plugin_name)].onclick,get(top_pnl_logo_action));
+					
+					//trace(get(plugin_name));
+					//trace(get(l_x));
+					//trace(plugin[get(plugin_name)].x);
+					
+					if(plugin[get(plugin_name)].x GT l_x,
+						calc(l_padding,plugin[get(plugin_name)].x + plugin[get(plugin_name)].width + 10);
+						
+						calc(new_w,area.pixelwidth - l_padding - 60);
+					//	trace('value of new_w');
+						//trace(get(new_w));
+						//trace('value of l_padding');
+						//trace(get(l_padding));
+						
+						set(plugin[pnl_top_text].width,get(new_w));
+						set(plugin[pnl_top_text].x,get(l_padding));
+						
+						set(l_x,get(plugin[get(plugin_name)].x));
+						plugin[pnl_top_text].updatepos();
+						//layer[pnl_top_lb_hall].updatepos();
+						
+						//trace('wide of text');
+						//trace(get(layer[pnl_top_lb_hall].width));
+						
+					);
+				);
+			);		
+	
+			
+			
+		</action>
+		
+	<!-- /GLOBAL EVENTS-->
+		
+	<!-- INTRO instruction devices="flash" devices="desktop"-->
+		<plugin name="intro" 
+			url="intro_ru.png"
+			align="center"
+			alpha="0"   
+			keep="true"
+			onloaded=""     
+			handcursor="false"  
+			enabled="false"
+			visible="false"
+			scalechildren="true"
+			children="true"
+			width="prop" 
+			height="38%"    
+					
+		/>
+
+		<plugin name="intro_btn_off"    
+			url="intro_btn_close.png"
+			parent="intro"
+			align="righttop"
+			alpha="1"       
+			x="14"
+			y="17"  
+			visible="false"
+			enabled="false"
+			onclick="hideintro();"
+			keep="true"
+			
+		/>  
+		
+		<action name="hideintro">
+			tween(plugin[intro].alpha,0,1);
+			set(plugin[intro].enabled, false);
+			set(plugin[intro].visible, false);
+			set(plugin[intro_btn_off].enabled, false);
+			set(plugin[intro_btn_off].visible, false);
+			//set(plugin[pnl_navigate_ctrls2].enabled, false);
+			//set(plugin[pnl_navigate_ctrls2].visible, false);
+			//set(layer[cb_levels].visible, false);
+		</action>   
+		
+		<action name="showintro">
+			tween(plugin[intro].alpha,1,1);
+			set(plugin[intro].enabled, true);
+			set(plugin[intro].visible, true);
+			set(plugin[intro_btn_off].enabled, true);
+			set(plugin[intro_btn_off].visible, true);
+			//set(plugin[pnl_navigate_ctrls2].enabled, true);
+			//set(plugin[pnl_navigate_ctrls2].visible, true);
+			//set(layer[cb_levels].visible, true);
+			
+			
+		</action>          
+	<!-- /INTRO instruction --> 
+		
+	<!-- PANEL TOP -->
+		<plugin name="pnl_top"    
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0xffffff"          
+				bgalpha="0.48"
+				bgborder="1 0x000000 0.09"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="0"            
+				rotate="0"
+				width="100%" 
+				height="42"
+				state="opened"          
+		/>
+		
+			<!--plugin name="pnl_top_logo" parent="pnl_top"    
+					url=""
+					alturl=""
+					keep="true"
+					visible="false"
+					enabled="false"
+					handcursor="false"
+					capture="true"
+					zorder="1"
+					alpha="1.00"
+					blendmode="normal"
+					smoothing="true"
+					align="lefttop"
+					edge="lefttop"
+					x="25" y="7"            
+					rotate="0"
+					width="88" 
+					height="30"    
+					onhover="showtext_lb(get(name), pt_btn_hint);"
+			/-->    
+			
+			<plugin name="pnl_top_logo1" parent="pnl_top"    
+					url=""
+					alturl=""
+					keep="true"
+					type="image"
+					visible="false"
+					enabled="false"
+					handcursor="false"
+					capture="true"
+					zorder="1"
+					alpha="1.00"
+					blendmode="normal"
+					smoothing="true"
+					align="lefttop"
+					edge="lefttop"
+					x="25" y="7"            
+					rotate="0"
+					width="88" 
+					height="30"    
+					onhover="showhint4arr(get(name), pt_btn_hint);"
+			/>  		
+			
+			<plugin name="pnl_top_logo2" parent="pnl_top" 
+					url="" 
+					alturl="" 
+					keep="true" 
+					visible="false" 
+					enabled="false" 
+					handcursor="false" 
+					capture="true" 
+					zorder="1" 
+					alpha="1.00" 
+					blendmode="normal" 
+					smoothing="true" 
+					align="lefttop" 
+					edge="lefttop" 
+					x="125" y="7" 
+					rotate="0" 
+					width="88" 
+					height="30" 
+					onhover="showhint4arr(get(name), pt_btn_hint);"
+			/>		
+
+			<plugin name="pnl_top_logo3" parent="pnl_top" 
+					url="" 
+					alturl="" 
+					keep="true" 
+					visible="false" 
+					enabled="false" 
+					handcursor="false" 
+					capture="true" 
+					zorder="1" 
+					alpha="1.00" 
+					blendmode="normal" 
+					smoothing="true" 
+					align="lefttop" 
+					edge="lefttop" 
+					x="225" y="7" 
+					rotate="0" 
+					width="88" 
+					height="30" 
+					onhover="showhint4arr(get(name), pt_btn_hint);"
+			/>	
+			
+			<plugin name="pnl_top_exit" parent="pnl_top"    
+					url="pnl_top_exit.png"
+					alturl="pnl_top_exit.png"
+					keep="true"
+					visible="true"
+					enabled="true"
+					handcursor="true"
+					capture="true"
+					zorder="1"
+					alpha="1.00"
+					blendmode="normal"
+					smoothing="true"
+					align="righttop"
+					edge="righttop"
+					x="25" y="7"            
+					rotate="0"
+					width="32" 
+					height="32"        
+					crop="0|0|32|32" onovercrop="0|32|32|32" ondowncrop="0|64|32|32"
+					onhover="showhint4arr(get(name), pt_btn_hint);"
+			/>          
+			
+			<plugin name="pnl_top_text" parent="pnl_top"    
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				maskchildren = "true"
+				zorder="1"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="0"            
+				rotate="0"
+				width="100%" 
+				height="100%"       
+			/>
+			
+			<layer name="pnl_top_lb_hall" parent="pnl_top_text"    
+				   url="%SWFPATH%/plugins/textfield.swf"       
+				   html="Loading..."
+				   css="font-family:Verdana; font-size:16px; color:#555555; font-weight:normal;"
+				   autowidth="auto"
+				   autoheight="auto"
+				   vcenter="false"
+				   padding="2"
+				   wordwrap="true"
+				   selectable="false"
+				   embeddedfonts="false"
+				   background="false"
+				   border="false"
+				   roundedge="0"
+				   shadow="0.0"
+				   shadowrange="4.0"
+				   shadowangle="45"
+				   shadowcolor="0x000000"
+				   shadowalpha="1.0"
+				   textshadow="0.0"
+				   textshadowrange="4.0"
+				   textshadowangle="45"
+				   textshadowcolor="0x000000"
+				   textshadowalpha="1.0"
+				   onautosized=""
+				   keep="true"
+				   onclick=""
+				   onover=""
+				   onout=""  
+				   align="center"
+				   edge="center"
+				   x="0" y="0"       
+				   handcursor="false"
+			  
+			/>      
+	<!-- /PANEL TOP -->    
+		
+
+	<!-- PANEL BOTTOM -->
+		<plugin name="pnl_bottom"    
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0x252422"          
+				bgalpha="0.50"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="leftbottom"
+				edge="leftbottom"
+				x="0" y="0"            
+				rotate="0"
+				width="100%" 
+				height="50"
+				state="opened"          
+		/>
+		
+	<!-- BOTTOM LEFT BUTTONS bgborder="1 0xFF0000" -->            
+		<plugin name= "pnl_botleft"
+				parent="pnl_bottom"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0xFFFFFFF"
+				
+				width="191"
+				height="100%"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="0"      
+				rotate="0"          
+		/>
+		
+		
+		<plugin name= "pnl_botleft_btn_previews" parent="pnl_botleft"
+				visible="true"
+				enabled="true"
+				crop="0|32|32|32" onovercrop="0|0|32|32" ondowncrop="0|-1|32|32"
+				x="24"
+				style="bp_btn"
+				onhover="showtext_lb(get(name), pb_btn_hint);"  
+				onclick="pnl_thumbnails_toggle()"
+		/>		
+		
+		<plugin name= "pnl_botleft_btn_powered" parent="pnl_botleft"
+				visible="false"
+				enabled="false"
+				crop="0|32|90|32" onovercrop="0|64|90|32" ondowncrop="0|-1|90|32"
+				x="64"
+				url="vr_tours_cms_mplus.png" alturl="vr_tours_cms_mplus.png" 
+				keep="true" y="11" handcursor="true" capture="true" children="false" 
+				zorder="1" align="lefttop" edge="lefttop" rotate="0"
+				onhover="showtext_lb(get(name), pb_btn_hint);" 
+				onclick="openurl('http://museumplus.ru/',_blank)"
+		/>
+	<!-- /BOTTOM LEFT BUTTONS -->       
+
+		
+	<!-- BOTTOM CENTER BUTTONS bgborder="1 0x00FF00" -->          
+		<plugin name= "pnl_botcenter"
+				parent="pnl_bottom"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0xFFFFFFF"
+				
+				width="566"
+				height="100%"
+				align="center"
+				edge="center"
+				x="0" y="0"
+				ox = "0" oy = "0"           
+				rotate="0"          
+		/>  
+		<!-- Arrows --> 
+		<plugin name= "pnl_botcenter_btn_left" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="32|32|32|32" onovercrop="32|0|32|32" ondowncrop="32|-1|32|32"
+				x="24"
+				ondown="set(hlookat_moveforce,-1);" onup="set(hlookat_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"         
+				style="bp_btn"          
+		/>
+				
+		<plugin name= "pnl_botcenter_btn_right" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="64|32|32|32" onovercrop="64|0|32|32" ondowncrop="64|-1|32|32"
+				x="66"
+				ondown="set(hlookat_moveforce,+1);" onup="set(hlookat_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"
+				style="bp_btn"
+		/>
+		
+		<plugin name= "pnl_botcenter_btn_up" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="96|32|32|32" onovercrop="96|0|32|32" ondowncrop="96|-1|32|32"
+				x="108"
+				ondown="set(vlookat_moveforce,-1);"  onup="set(vlookat_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"
+				style="bp_btn"
+		/>      
+					
+		<plugin name= "pnl_botcenter_btn_down" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="128|32|32|32" onovercrop="128|0|32|32" ondowncrop="128|-1|32|32"
+				x="150"
+				ondown="set(vlookat_moveforce,+1);"  onup="set(vlookat_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"            
+				style="bp_btn"
+		/>          
+		<!-- Scale -->      
+		<plugin name= "pnl_botcenter_btn_zoomin" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="160|32|32|32" onovercrop="160|0|32|32" ondowncrop="160|-1|32|32"
+				x="198"
+				ondown="set(fov_moveforce,-1);" onup="set(fov_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"
+				style="bp_btn"
+		/>  
+
+		<plugin name= "pnl_botcenter_btn_zoomout" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="192|32|32|32" onovercrop="192|0|32|32" ondowncrop="192|-1|32|32"
+				x="240" 
+				ondown="set(fov_moveforce,+1);"  onup="set(fov_moveforce,0);" onhover="showtext_lb(get(name), pb_btn_hint);"
+				style="bp_btn"
+		/>  
+		<!-- Toggle controls -->    
+		<plugin name= "pnl_botcenter_btn_toggle_rotate" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="256|32|32|32" onovercrop="256|0|32|32" ondowncrop="256|-1|32|32"
+				x="288"
+				state="on"
+				onclick="action(togglerotate);" onhover="showtext_adv(get(name), pb_btn_hint);"         
+				style="bp_btn"
+		/>      
+		
+		<plugin name= "pnl_botcenter_btn_toggle_fullscreen" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="288|32|32|32" onovercrop="288|0|32|32" ondowncrop="288|-1|32|32"
+				x="330" 
+				state="off"
+				onclick="action(togglefullscreen);" onhover="showtext_adv(get(name), pb_btn_hint);"
+				style="bp_btn"
+		/>      
+		<!-- Previous / Next -->        
+		<plugin name= "pnl_botcenter_btn_previous"  parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="384|32|32|32" onovercrop="384|0|32|32" ondowncrop="384|-1|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				x="378" 
+				style="bp_btn"
+		/>      
+		
+		<plugin name= "pnl_botcenter_btn_next"  parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="416|32|32|32" onovercrop="416|0|32|32" ondowncrop="416|-1|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				x="420"         
+				style="bp_btn"
+		/>  
+		<!-- Help -->
+		<plugin name= "pnl_botcenter_btn_help" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"          
+				crop="352|32|32|32" onovercrop="352|0|32|32" ondowncrop="352|-1|32|32"
+				x="468"       
+				state="off"
+				onclick="action(toggleinfo);" onhover="showtext_adv(get(name), pb_btn_hint);" 
+				style="bp_btn"
+				devices="desktop"
+		/>      
+		<!-- VR button -->
+		<plugin name= "pnl_botright_btn_vr" parent="pnl_botcenter"
+				visible="true"
+				enabled="true"
+				crop="576|32|32|32" onovercrop="576|0|32|32" onodownrop="576|-1|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				onclick="WebVR.toggleVR();"           
+				x="516"
+				style="bp_btn"
+		/>  
+		
+		
+	<!-- /BOTTOM CENTER BUTTONS -->     
+
+			
+	<!-- BOTTOM RIGHT BUTTONS bgborder="1 0x0000FF" -->       
+		<plugin name= "pnl_botright"
+				parent="pnl_bottom"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0xFFFFFFF"
+				
+				width="217"
+				height="100%"
+				align="righttop"
+				edge="righttop"
+				x="0" y="0"      
+				rotate="0"          
+		/>      
+
+		<plugin name= "pnl_botright_btn_about" parent="pnl_botright"
+				visible="true"
+				enabled="true"
+				crop="448|32|32|32" onovercrop="448|0|32|32" onodownrop="448|-1|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				onclick="show_area_info();"
+				x="34"
+				style="bp_btn"
+		/>
+
+		<plugin name= "pnl_botright_btn_audio" parent="pnl_botright"
+				visible="true"
+				enabled="true"
+				crop="480|32|32|32" onovercrop="480|0|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				onclick="toggleAudioPlayer();"
+				state="off"
+				x="72"
+				style="bp_btn"
+		/>
+
+		<plugin name= "pnl_botright_btn_video" parent="pnl_botright"
+				visible="false"
+				enabled="false"
+				crop="512|32|32|32" onovercrop="512|0|32|32"
+				x="114"
+				style="bp_btn"
+		/>  
+		
+		<plugin name= "pnl_botright_btn_share" parent="pnl_botright"
+				visible="true"
+				enabled="true"
+				crop="544|32|32|32" onovercrop="544|0|32|32" onodownrop="544|-1|32|32"
+				onhover="showtext_lb(get(name), pb_btn_hint);"
+				onclick="js(togglePanelShare());"           
+				x="156"
+				style="bp_btn"
+		/>  
+	<!-- /BOTTOM RIGHT BUTTONS -->          
+		
+	<!-- /PANEL BOTTOM -->    
+		
+		
+		
+		
+	<!-- PANEL BOTTOM (CONTROLS)  devices="flash" -->
+			<plugin name="panel_bottom_btn_onoff" parent="pnl_bottom"
+				url="pnl_bt_onoff.png"            
+				align="center"        
+				edge="center"
+				alpha="1"       
+				x="0"
+				y="-34"       
+				crop="0|18|80|18"
+				visible="true"
+				enabled="true"
+				onclick="panel_bottom_toggle(get(plugin[pnl_bottom].state))"
+				keep="true"
+			/>      
+							
+			<action name="panel_bottom_toggle">    
+				if(area.pixelwidth GE 918,
+					if (%1 == closed,  
+							tween(plugin[pnl_bottom].y,0,0.5);
+							tween(plugin[pnl_navigate].y,75,0.5);
+							tween(plugin[btn_show_pnl_navigate].y,75,0.5);
+							set(plugin[pnl_bottom].state, "opened");
+							set(plugin[panel_bottom_btn_onoff].crop, "0|18|80|18");
+						);
+					if (%1 == opened,  
+							tween(plugin[pnl_bottom].y,-40,0.5);    
+							tween(plugin[pnl_navigate].y,35,0.5);
+							tween(plugin[btn_show_pnl_navigate].y,35,0.5);                  
+							set(plugin[pnl_bottom].state, "closed");
+							set(plugin[panel_bottom_btn_onoff].crop, "0|0|80|18");
+						);
+				,
+					if (%1 == closed,  
+							tween(plugin[pnl_bottom].y,0,0.5);
+							tween(plugin[pnl_navigate].y,115,0.5);
+							tween(plugin[btn_show_pnl_navigate].y,115,0.5);
+							set(plugin[pnl_bottom].state, "opened");
+							set(plugin[panel_bottom_btn_onoff].crop, "0|18|80|18");
+						);
+					if (%1 == opened,  
+							tween(plugin[pnl_bottom].y,-80,0.5);    
+							tween(plugin[pnl_navigate].y,35,0.5);
+							tween(plugin[btn_show_pnl_navigate].y,35,0.5);                  
+							set(plugin[pnl_bottom].state, "closed");
+							set(plugin[panel_bottom_btn_onoff].crop, "0|0|80|18");
+					);          
+				
+				);
+			</action>    
+								   
+			<action name="togglerotate">
+				switch(autorotate.enabled);         
+				if(autorotate.enabled == true,
+					set(plugin[pnl_botcenter_btn_toggle_rotate].state,'on');
+					set(plugin[pnl_botcenter_btn_toggle_rotate].crop,'256|32|32|32');       
+					set(plugin[pnl_botcenter_btn_toggle_rotate].onovercrop,'256|0|32|32');      
+					set(plugin[pnl_botcenter_btn_toggle_rotate].ondowncrop,'256|-1|32|32');     
+					,
+					set(plugin[pnl_botcenter_btn_toggle_rotate].state,'off');
+					set(plugin[pnl_botcenter_btn_toggle_rotate].crop,'224|32|32|32');       
+					set(plugin[pnl_botcenter_btn_toggle_rotate].onovercrop,'224|0|32|32');      
+					set(plugin[pnl_botcenter_btn_toggle_rotate].ondowncrop,'224|-1|32|32');                     
+				);
+			</action>
+		
+			<action name="toggleinfo">          
+				if(plugin[intro].enabled == "true",
+					hideintro();
+					set(plugin[pnl_botcenter_btn_help].state,'off');
+					,
+					showintro();
+					set(plugin[pnl_botcenter_btn_help].state,'on');
+				);
+			</action>   
+
+			<action name="togglefullscreen">
+				switch(fullscreen);
+				if(fullscreen == true,
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].state,'off');
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].crop,'288|32|32|32');       
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].onovercrop,'288|0|32|32');      
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].ondowncrop,'288|-1|32|32');                                   
+					,
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].state,'on');
+                 	set(plugin[pnl_botcenter_btn_toggle_fullscreen].crop,'320|32|32|32');       
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].onovercrop,'320|0|32|32');      
+					set(plugin[pnl_botcenter_btn_toggle_fullscreen].ondowncrop,'320|-1|32|32');
+					                                               
+				);
+			</action>   
+
+			<action name="togglesound">
+				if(plugin[btn_toggle_sound].state == 'on',
+					set(plugin[btn_toggle_sound].state,'off');
+					,
+					set(plugin[btn_toggle_sound].state,'on');           
+				);                
+			</action>       
+			
+			<action name="showtext_adv">        
+				txtadd(label_name,'lb_',%1,'_',get(plugin[%1].state),'_',get(lang));
+				set(label_hint,get(data[get(label_name)].content));
+				if(label_hint != "null",            
+					showtext(get(label_hint), %2);
+				);
+			</action>   
+
+			<action name="showtext_lb">     
+				txtadd(label_name,'lb_',%1,'_',get(lang));
+				set(label_hint,get(data[get(label_name)].content));
+				if(label_hint != "null",            
+					showtext(get(label_hint), %2);
+				);
+			</action>   
+			
+			<action name="showhint4arr">
+				<!-- %1 - plugin|layer name, %2 - name of the style of tooltip -->
+				set(label_hint,get(hints[%1].langs[get(lang)].val));
+				if(label_hint != "null",
+					showtext(get(label_hint), %2);
+				);
+			</action>
+			
+		
+	<!-- /PANEL BOTTOM (CONTROLS) --> 
+
+	<!-- PANEL MAP -->
+		<plugin name= "btn_show_pnl_navigate"
+				url="btn_show_map.png"
+				alturl="btn_show_map.png"
+				keep="true"
+				visible="false"
+				enabled="false"
+				handcursor="true"
+				capture="true"
+				zorder="1"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="rightbottom"
+				edge="rightbottom"
+				x="25" y="75"            
+				rotate="0"
+				width="78" 
+				height="78"
+				onclick="action(pnl_navigate_toggle)"
+				crop="0|0|78|78" onovercrop="0|78|78|78" ondowncrop="0|156|78|78"
+		/>  
+
+		<plugin name= "pnl_navigate"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0x242424"          
+				bgalpha="0.71"
+				bgroundedge="10 10 10 10"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="rightbottom"
+				edge="rightbottom"
+				x="25" y="75"     
+				rotate="0"
+				width="748" 
+				height="462"
+				state = "on"
+		/>
+
+			<plugin name= "pnl_navigate_head" parent="pnl_navigate"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0x3a3a3a"          
+				bgalpha="1.0"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="0"            
+				rotate="0"
+				width="100%" 
+				height="50"
+				
+			/>
+
+				<plugin name= "pnl_navigate_btn_close" parent="pnl_navigate_head"
+					url="navigate_btn_close.png"
+					alturl="navigate_btn_close.png"
+					keep="true"
+					visible="true"
+					enabled="true"
+					handcursor="true"
+					capture="true"
+					zorder="1"
+					bgcolor="0x000000"          
+					bgalpha="0.48"
+					bgborder="1 0x000000 0.09"
+					alpha="1.00"
+					blendmode="normal"
+					smoothing="true"
+					align="righttop"
+					edge="righttop"
+					x="15" y="15"            
+					rotate="0"
+					width="23" 
+					height="23"
+					onclick="action(pnl_navigate_toggle)"
+					crop="0|0|23|23" onovercrop="0|23|23|23" ondowncrop="0|46|23|23"
+				/>      
+			
+				<layer name="pnl_navigate_head_lb_bld" parent="pnl_navigate_head"    
+					   url="%SWFPATH%/plugins/textfield.swf"       
+					   html="Loading..."
+					   css="font-family:Verdana; font-size:13px; color:#9d9d9d; font-weight:normal;"
+					   height="47"
+					   width="420"
+					   vcenter="true"
+					   padding="2"
+					   wordwrap="true"
+					   selectable="false"
+					   embeddedfonts="false"
+					   background="false"
+					   border="false"
+					   roundedge="0"
+					   shadow="0.0"
+					   shadowrange="4.0"
+					   shadowangle="45"
+					   shadowcolor="0x000000"
+					   shadowalpha="1.0"
+					   textshadow="0.0"
+					   textshadowrange="4.0"
+					   textshadowangle="45"
+					   textshadowcolor="0x000000"
+					   textshadowalpha="1.0"
+					   onautosized=""
+					   keep="true"
+					   onclick=""
+					   onover=""
+					   onout=""  
+					   align="lefttop"
+					   edge="lefttop"
+					   x="20" y="3"       
+					   handcursor="false"
+				  
+				/>          
+			
+			<plugin name= "pnl_navigate_ctrls" parent="pnl_navigate"
+				type="container"
+				keep="true"
+				visible="false"
+				enabled="false"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0x333333"          
+				bgalpha="1.0"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="51"            
+				rotate="0"
+				width="100%" 
+				height="40"         
+			/>
+			
+			<plugin name= "pnl_navigate_ctrls2" parent="pnl_navigate"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="2"
+				bgcolor="0x333333"          
+				bgalpha="1.0"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="51"            
+				rotate="0"
+				width="100%" 
+				height="40"         
+			/>
+
+			<!--plugin name="cb_levels" url="%SWFPATH%/plugins/combobox.swf" alturl="%SWFPATH%/plugins/combobox.js"
+					parent="pnl_navigate_ctrls"
+					keep="true"
+					visible="true"
+					enabled="true"      
+					zorder="1"
+					cbfont="Verdana"
+					width="140" height="25"
+					align="lefttop" x="20" y="7"
+					onloaded="fill_cb_levels();"
+			/-->
+			
+			
+			<combobox name="cb_levels" design="default" 
+				parent="pnl_navigate_ctrls2"
+				keep="true"
+				zorder="90"
+				visible="false"
+				enabled="true"     
+				cbfont="Verdana"
+				width="140" height="25"
+				align="lefttop" x="20" y="7"
+				onchange="cb_levels_toggle();"
+				onloaded="cb_levels_fill();"
+			>
+			<!--
+				
+			
+				<item name="item1" caption="Item 1" extraatr="lalala 1" />
+				<item name="item2" caption="Item 2" extraatr="lalala 2" />
+				<item name="item3" caption="Item 3" extraatr="lalala 3" />
+			-->
+			</combobox>
+			
+			<action name="cb_levels_toggle">
+				//trace('CB LEVELS TOGGLE');
+				//trace(layer[cb_levels].selecteditemindex);
+				set(item_n,get(layer[cb_levels].selecteditemindex));
+				//trace(item_n);
+				//trace('toggle level');
+				//trace(layer[cb_levels].item[get(item_n)].caption);
+				//trace(layer[cb_levels].item[get(item_n)].name);
+				//trace(layer[cb_levels].item[get(item_n)].extraatr);
+				
+				//layer[cb_areas].addItem("item 5","trace(item 5);");
+				
+				//trace('cur level num');
+				//trace(get(cur_level_num));
+				txtadd(lev_name,'level',get(cur_level_num));
+				if(lev_name != get(layer[cb_levels].item[get(item_n)].name),
+					//trace('levels equals');
+				,
+					//trace('levels different');
+				);
+				//if(cur_level_num != 'null',
+				//);
+				
+				
+				for(set(f,0),f LT levels.count, inc(f),
+					txtadd(levimg_name,'level',get(f),'_img');
+					//trace(levels[get(f)].name);
+					//trace(layer[cb_levels].item[get(item_n)].name);
+					if(levels[get(f)].name==layer[cb_levels].item[get(item_n)].name,
+						//trace('they are equal');
+						//trace(levels[get(f)].plugin);
+						set(plugin[get(levels[get(f)].plugin)].visible, "true");
+						set(plugin[get(levels[get(f)].plugin)].enabled, "true");
+						<!--
+						txtadd(lev_item_id,'level',get(f));
+						if(cml_ru == 1,
+							plugin[cb_levels_ru].selectIdItem(get(lev_item_id));
+						);
+						if(cml_en == 1,
+							plugin[cb_levels_en].selectIdItem(get(lev_item_id));
+						);
+						-->
+					,
+						//trace('not equal, must be hidden');
+						//trace(levels[get(f)].plugin);
+						set(plugin[get(levels[get(f)].plugin)].visible, "false");
+						set(plugin[get(levels[get(f)].plugin)].enabled, "false");
+					);  
+					
+					plugin[get(levels[get(f)].plugin)].updatepos();
+					
+				);
+				
+				cb_areas_fill();
+							
+			</action>
+			
+			<action name="cb_areas_fill">
+				//trace('CB AREAS FILL');
+			
+				set(item_n,get(layer[cb_levels].selecteditemindex));
+				layer[cb_areas].removeAll();
+				for(set(a,0),a LT areas.count, inc(a),
+					if(areas[get(a)].level == layer[cb_levels].item[get(item_n)].name,
+												
+						set(area_item_name,get(areas[get(a)].name));
+						set(area_item_caption,get(areas[get(a)].txtstr[get(lang)].cb_caption));
+						//trace(get(area_item_name));
+						//trace(get(area_item_caption));
+						
+						layer[cb_areas].addNamedItem(get(area_item_name), get(area_item_caption), "");
+						
+					);
+				);
+				//trace(get(layer[cb_areas].selecteditemindex));	
+
+				//trace('cur point id');
+				//trace(get(cur_point_id));
+				////set(cur_area_num,get(plugin[%1].areanum));
+				//trace('cur area num');
+				//trace(get(cur_area_num));
+				//trace(get(layer[cb_areas].selecteditemindex));
+				//trace('cur point id areanum');
+				//trace(get(plugin[get(cur_point_id)].areanum));
+				txtadd(area_name,'area',get(cur_area_num));
+				
+				//trace('SETTING AREA IN THE CB');
+				if(area_name != 'areanull',
+					//trace('cur area not null');
+					//area_toggle(get(cur_point_id));
+					
+					//if(area_name == 'areanull',
+					//	trace('area name is null');
+					//,
+					//	trace('area name not is null');
+					//);
+					
+					layer[cb_areas].selectItemByName(get(area_name));
+					//trace(get(area_name));
+					//trace('change selected area to');
+					//trace(get(layer[cb_areas].selecteditemindex));
+				,
+					//trace('cur area is null');
+					set(cur_area_num,get(plugin[get(cur_point_id)].areanum));
+					//trace('new cur area num');
+					//trace(get(cur_area_num));
+					txtadd(area_name,'area',get(cur_area_num));
+					layer[cb_areas].selectItemByName(get(area_name));
+					//trace(get(area_name));
+					//trace('change selected area to');
+					//trace(get(layer[cb_areas].selecteditemindex));
+				); 
+				txtadd(area_name,'area',get(cur_area_num));
+				
+				//trace('select area ');
+				//trace(get(area_name));
+				
+				
+				//copy(cb, global.layer[cb_areas]);
+				//set(cb.lastselecteditemindex, 0);
+				//set(cb.selecteditemindex, 0);
+				
+			</action>
+			
+			
+			<action name="cb_levels_fill">
+				//trace('cb levels fill');
+				
+				//trace(get(lang));
+				//trace(levels.count);
+				//trace(get(layer[cb_levels].item.count));
+				//layer[cb_levels].clearAll();
+				for(set(i, 0), i LT levels.count, inc(i),
+					
+					set(lvl_item_name,get(levels[get(i)].name));
+					set(lvl_item_caption,get(levels[get(i)].txtstr[get(lang)].cb_caption));
+					//trace(get(lvl_item_name));
+					//trace(get(lvl_item_caption));
+					
+					layer[cb_levels].addNamedItem(get(lvl_item_name), get(lvl_item_caption), "");
+					//layer[cb_levels].addItem(get(lvl_item_caption), "");
+						
+				);
+				
+				//trace(get(layer[cb_levels].selecteditemindex));
+				//cb_levels_toggle();
+				
+				cb_areas_fill();				
+				
+				//set(layer[cb_levels].onchange,'cb_levels_toggle();');
+				
+				//trace('cur level num');
+				//trace(get(cur_level_num));
+				
+				//trace('selected item number');
+				set(item_n,get(layer[cb_levels].selecteditemindex));
+				//trace(get(item_n));
+				//trace(get(layer[cb_levels].item[get(item_n)].name));
+				
+				if(cur_level_num != 'null',
+					txtadd(lev_name,'level',get(cur_level_num));
+					//trace('level name');
+					//trace(get(lev_name));
+					//trace('SET LEVEL FOR THE FIRST NAME');
+					layer[cb_levels].selectItemByName(get(lev_name));
+					if(layer[cb_levels].item[get(item_n)].name == lev_name,
+						//trace('numbers EQUAL');
+						cb_levels_toggle();
+					,
+						//trace('numbers NOT EQUAL');
+					);
+					
+				);
+				
+				
+				nav_panel_setup();
+				
+				//trace('FILLING LEVELS');
+				
+				
+				
+			<!--
+				set(floor_url,get(plugin[level1_img].url));     
+				if(floor_url != "null",
+					addIdItem(level1, 'Этаж 1', map_level_toggle(1));        
+				);      
+				
+				set(floor_url,get(plugin[level2_img].url));     
+				if(floor_url != "null",
+					addIdItem(level2, 'Этаж 2', map_level_toggle(2));
+				);      
+
+				set(floor_url,get(plugin[level3_img].url));
+				if(floor_url != "null",
+					addIdItem(level3, 'Этаж 3', map_level_toggle(3));      
+				);
+	-->         
+			</action>
+			
+			<action name="cb_levels_lang">
+				//trace('cb levels lang');
+				for(set(i, 0), i LT levels.count, inc(i),
+					
+					set(lvl_item_name,get(levels[get(i)].name));
+					set(lvl_item_caption,get(levels[get(i)].txtstr[get(lang)].cb_caption));
+					//trace(get(lvl_item_name));
+					//trace(get(lvl_item_caption));					
+					
+					//set(layer[cb_levels].item[get(lvl_item_name)].caption, get(lvl_item_caption));
+					calc(itemlayername, 'comboboxitem_' + 'cb_levels' + '_' + lvl_item_name);
+					copy(li, global.layer[get(itemlayername)]);
+					set(itemcaption,get(lvl_item_caption));
+					copy(li.html, itemcaption);
+					//trace('visibility');
+					//trace(li.visible);
+					//trace('wordwrap');
+					//trace(li.wordwrap);
+					//if(i==1,
+					//	if(li.visible == true,
+					//		copy(li.visible,false);
+					//	,
+					//		copy(li.visible,true);
+					//	);
+					//);
+					//layer[cb_levels].addItem(get(lvl_item_caption), "");
+					//trace(layer[cb_levels].item[get(lvl_item_name)].caption);
+						
+				);
+				
+				for(set(i,0), i LT layer[cb_areas].item.count, inc(i),
+					
+					set(area_item_name,get(layer[cb_areas].item[get(i)].name));
+					set(area_item_caption,get(areas[get(area_item_name)].txtstr[get(lang)].cb_caption));
+					
+					calc(itemlayername, 'comboboxitem_' + 'cb_areas' + '_' + area_item_name);
+					copy(li, global.layer[get(itemlayername)]);
+					set(itemcaption,get(area_item_caption));
+					copy(li.html, itemcaption);
+					//copy(li.wordwrap, true);
+					//trace('li height');
+					//trace(li.height);
+					//copy(li.height, 44);
+					
+					
+				);
+				
+	//			calc(itemlayername, 'comboboxitem_' + 'cb_levels' + '_' + 'level1');
+	//			//addlayer(get(itemlayername));
+	//			copy(li, global.layer[get(itemlayername)]);
+	//			//trace('li html');
+	//			//trace(get(li.html));
+	//			set(itemcaption,get(levels[0].txtstr[get(lang)].cb_caption));
+	//			copy(li.html, itemcaption);
+				
+				//trace('li html 2');
+				//trace(get(li.html));
+				
+				//set(layer[cb_levels].visible,false);
+				//set(layer[cb_levels].visible,true);
+				
+				//trace(layer[cb_levels].item);
+				//trace(layer[cb_levels].item[0]);
+				//layer[cb_levels].updatepos();
+			</action>
+			
+			<action name="nav_fix_img_level">
+				//trace('NAV FIX IMG LEVEL');
+				//trace('cur point id');
+				//trace(get(cur_point_id));
+				//trace('scene name');
+				//trace(get(xml.scene));
+				
+				//fix level visibility bug
+				set(item_n,get(layer[cb_levels].selecteditemindex));
+				txtadd(lev_name,'level',get(cur_level_num));
+				if(lev_name != get(layer[cb_levels].item[get(item_n)].name),
+					//trace('levels equals');
+				,
+					//trace('levels different');
+				);
+				//if(cur_level_num != 'null',
+				//);
+				
+				
+				for(set(f,0),f LT levels.count, inc(f),
+					txtadd(levimg_name,'level',get(f),'_img');
+					//trace(levels[get(f)].name);
+					//trace(layer[cb_levels].item[get(item_n)].name);
+					if(levels[get(f)].name==layer[cb_levels].item[get(item_n)].name,
+						//trace('they are equal');
+						//trace(levels[get(f)].plugin);
+						set(plugin[get(levels[get(f)].plugin)].visible, "true");
+						set(plugin[get(levels[get(f)].plugin)].enabled, "true");
+						<!--
+						txtadd(lev_item_id,'level',get(f));
+						if(cml_ru == 1,
+							plugin[cb_levels_ru].selectIdItem(get(lev_item_id));
+						);
+						if(cml_en == 1,
+							plugin[cb_levels_en].selectIdItem(get(lev_item_id));
+						);
+						-->
+					,
+						//trace('not equal, must be hidden');
+						//trace(levels[get(f)].plugin);
+						set(plugin[get(levels[get(f)].plugin)].visible, "false");
+						set(plugin[get(levels[get(f)].plugin)].enabled, "false");
+					);  
+					
+					//plugin[get(levels[get(f)].plugin)].updatepos();
+					
+				);		
+
+				if(xml.scene == 'pano_vr_navigate',
+					//trace('we in the vr menu');
+					txtadd(xml_retscene_path,'%CURRENTXML%/hotspots/',get(cur_point_id),'.xml');
+			<!--    
+				trace(get(xml_retscene_path));
+			-->
+					loadpanoscene(get(xml_retscene_path), get(scene_for_return) ,null, MERGE, BLEND(1));
+				
+					set(scene_for_return,"");
+					set(hotspot[vr_menu_menu].state,"closed");				
+				,
+					//trace('other point');
+				);
+				
+			</action>
+			
+			
+			<combobox name="cb_areas" design="default" 
+				parent="pnl_navigate_ctrls2"
+				keep="true"
+				zorder="90"
+				visible="true"
+				enabled="true"      				
+				cbfont="Verdana"
+				width="255" height="25"
+				align="righttop" x="20" y="7"
+				onchange="cb_areas_toggle();"
+				
+			>
+			<!--
+				
+				
+			
+				<item name="item1" caption="Item 1" onclick="trace('click cb 2 item 1');" />
+				<item name="item2" caption="Item 2" onclick="cb_levels_fill();" />
+				<item name="item3" caption="Item 3" onclick="trace('click cb 2 item 3');" />
+				<item name="item4" caption="Item 4" onclick="trace('click cb 2 item 4');" />
+			-->
+			</combobox>
+			
+			
+			<action name="cb_areas_toggle">
+				//trace('TOGGLE AREA');
+				
+				set(item_n,get(layer[cb_areas].selecteditemindex));
+				//trace('selected item item_n = ');
+				//trace(get(item_n));
+				//trace(get(layer[cb_areas].selecteditemindex));
+				
+				//trace('cur area num');
+				//trace(get(cur_area_num));
+				
+				//trace('cur area of the point');
+				txtadd(cur_area_point,'area',get(plugin[get(cur_point_id)].areanum));
+				//trace('cur area point');
+				//trace(get(cur_area_point));
+				
+				if(item_n != null,
+					//trace('main pano');
+					set(area_name,get(layer[cb_areas].item[get(item_n)].name));
+					//trace('selected area name = ');
+					//trace(get(area_name));
+				
+					if(area_name != cur_area_point,
+						//trace('-- different rooms --');
+					
+						//trace(areas[get(area_name)].mainpano);
+						txtadd(area_point_url,'%CURRENTXML%/point',get(areas[get(area_name)].mainpano),'.xml');
+						txtadd(area_point_name,'pano',get(areas[get(area_name)].mainpano));
+						//trace('area point name');
+						//trace(get(area_point_name));
+						loadpanoscene(get(area_point_url),get(area_point_name),null,MERGE|KEEPVIEW,BLEND(1));
+						
+						//trace('-- open and close cbbox --');
+						//mystic fix for scrolling bug
+						layer[cb_areas].openList(); 
+						//layer[cb_areas].closeList();
+						//trace('-- update pos cb_areas --');
+						//layer[cb_areas].updatepos();
+						//layer[cb_areas].selectItemByName(get(area_name));
+					,
+						//trace('-- rooms are the same --');
+					);
+					
+				,
+					//trace('-- item_n is null --');
+				); 
+				
+				//trace('toggle area END');
+				
+				
+				<!--
+				
+				txtadd(area_item_action,'loadpanoscene(%CURRENTXML%/point',get(area_pano),'.xml,','pano',get(area_pano),',null,MERGE,BLEND(1))');
+					
+				
+				set(cur_area_num,get(plugin[%1].areanum));
+				set(areas_cnt,get(data[areas_count].content));
+				for(set(a,1),a LE areas_cnt, inc(a),
+					if(cur_area_num == a,
+						txtadd(area_item_id,'area',get(a));
+						if(cma_ru == 1,
+							plugin[cb_areas_ru].selectIdItem(get(area_item_id));
+						);
+						if(cma_en == 1,
+							plugin[cb_areas_en].selectIdItem(get(area_item_id));
+						);
+					);
+				);		
+				-->
+			</action>
+			
+			
+			<!-- old comboboxes -->
+			<!--
+			<plugin name="cb_levels_ru" url="%SWFPATH%/plugins/combobox.swf" alturl="%SWFPATH%/plugins/combobox.js"
+					parent="pnl_navigate_ctrls"
+					keep="true"
+					visible="false"
+					enabled="false"     
+					zorder="1"
+					cbfont="Verdana"
+					width="140" height="25"
+					align="lefttop" x="20" y="7"
+					onloaded="fill_cb_levels_ru();"
+			/>      
+			<plugin name="cb_levels_en" url="%SWFPATH%/plugins/combobox.swf" alturl="%SWFPATH%/plugins/combobox.js"
+					parent="pnl_navigate_ctrls"
+					keep="true"
+					visible="false"
+					enabled="false"     
+					zorder="1"
+					cbfont="Verdana"
+					width="140" height="25"
+					align="lefttop" x="20" y="7"
+					onloaded="fill_cb_levels_en();"
+			/>      
+			
+			<plugin name="cb_areas_ru" url="%SWFPATH%/plugins/combobox.swf" alturl="%SWFPATH%/plugins/combobox.js"
+					parent="pnl_navigate_ctrls"
+					keep="true"
+					visible="false"
+					enabled="false"      
+					zorder="1"
+					cbfont="Verdana"
+					width="375" height="25"
+					align="righttop" x="20" y="7"
+					onloaded="fill_cb_areas_ru();"
+			/>             
+			
+			<plugin name="cb_areas_en" url="%SWFPATH%/plugins/combobox.swf" alturl="%SWFPATH%/plugins/combobox.js"
+					parent="pnl_navigate_ctrls"
+					keep="true"
+					visible="false"
+					enabled="false"      
+					zorder="1"
+					cbfont="Verdana"
+					width="375" height="25"
+					align="righttop" x="20" y="7"
+					onloaded="fill_cb_areas_en();"
+			/>  
+			-->
+			<!-- old comboboxes -->
+			
+			
+			<plugin name= "pnl_navigate_map" parent="pnl_navigate"
+				type="container"
+				keep="true"
+				visible="true"
+				enabled="true"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="lefttop"
+				edge="lefttop"
+				x="0" y="92"            
+				rotate="0"
+				width="100%" 
+				height="370"
+			/>
+
+			<action name="pnl_navigate_toggle">
+				if(plugin[pnl_navigate].state=='on',
+					set(plugin[pnl_navigate].visible, false);
+					set(plugin[pnl_navigate].enabled, false);
+					set(plugin[btn_show_pnl_navigate].visible, true);
+					set(plugin[btn_show_pnl_navigate].enabled, true);
+					set(plugin[pnl_navigate].state, "off");
+				,
+					set(plugin[pnl_navigate].visible, true);
+					set(plugin[pnl_navigate].enabled, true);
+					set(plugin[pnl_navigate].capture, true);
+					set(plugin[btn_show_pnl_navigate].visible, false);
+					set(plugin[btn_show_pnl_navigate].enabled, false);          
+					set(plugin[pnl_navigate].state, "on");
+					
+					plugin[pnl_navigate].updatepos();
+				   <!-- 
+					trace(plugin[pnl_navigate_map].capture);
+					trace(plugin[pnl_navigate_map].visible);
+					trace(plugin[pnl_navigate_map].enabled);
+					trace(plugin[pnl_navigate_map].zorder);
+					-->
+				);
+			</action>
+			
+			<action name="map_level_toggle">   
+				
+			
+<!--			
+				for(set(f,1),f LE 8, inc(f),
+					txtadd(levimg_name,'level',get(f),'_img');
+					if(%1==f,
+						set(plugin[get(levimg_name)].visible, "true");
+						set(plugin[get(levimg_name)].enabled, "true");
+						txtadd(lev_item_id,'level',get(f));
+				
+						if(cml_ru == 1,
+							plugin[cb_levels_ru].selectIdItem(get(lev_item_id));
+						);
+						if(cml_en == 1,
+							plugin[cb_levels_en].selectIdItem(get(lev_item_id));
+						);
+						
+					,
+						set(plugin[get(levimg_name)].visible, "false");
+						set(plugin[get(levimg_name)].enabled, "false");
+					);  
+				);
+				-->
+			</action>
+			
+			
+
+			<action name="fill_cb_levels_ru">      
+			<!--
+				for(set(f,1),f LE 8, inc(f),
+					txtadd(levimg_name,'level',get(f),'_img');
+					set(floor_url,get(plugin[get(levimg_name)].url));
+					if(floor_url != 'null',
+						txtadd(lev_item_id,'level',get(f));
+						txtadd(lev_item_name_var,'level',get(f),'_name_ru');
+						set(lev_item_name,get(data[get(lev_item_name_var)].content));
+						txtadd(lev_item_action,'map_level_toggle(',get(f),');');
+						addIdItem(get(lev_item_id), get(lev_item_name), get(lev_item_action));          
+					);  
+				);
+				set(cml_ru,1);
+				if(cur_level_num != 'null',
+					map_level_toggle(get(cur_level_num));
+				);
+				-->	
+			</action>       
+			
+			<action name="fill_cb_levels_en">      
+				<!--
+				for(set(f,1),f LE 8, inc(f),
+					txtadd(levimg_name,'level',get(f),'_img');
+					set(floor_url,get(plugin[get(levimg_name)].url));
+					if(floor_url != 'null',
+						txtadd(lev_item_id,'level',get(f));
+						txtadd(lev_item_name_var,'level',get(f),'_name_en');
+						set(lev_item_name,get(data[get(lev_item_name_var)].content));
+						txtadd(lev_item_action,'map_level_toggle(',get(f),');');
+						addIdItem(get(lev_item_id), get(lev_item_name), get(lev_item_action));              
+					);  
+				);
+				set(cml_en,1);
+				if(cur_level_num != 'null',
+					map_level_toggle(get(cur_level_num));
+				);
+				-->
+			</action>           
+			
+			<action name="fill_cb_areas_ru">  
+				<!--
+				set(areas_cnt,get(data[areas_count].content));
+				for(set(a,1),a LE areas_cnt, inc(a),
+					txtadd(area_item_id,'area',get(a));
+					txtadd(area_name_var,'area',get(a),'_name_ru');
+					set(area_item_name,get(data[get(area_name_var)].content));              
+					txtadd(area_pano_var,'area',get(a),'_mainpano');
+					set(area_pano,get(data[get(area_pano_var)].content));
+					
+					//txtadd(area_item_action,'loadscene(pano',get(area_pano),',null,MERGE,BLEND(1))');
+					
+					txtadd(area_item_action,'loadpanoscene(%CURRENTXML%/point',get(area_pano),'.xml,','pano',get(area_pano),',null,MERGE,BLEND(1))');           
+					addIdItem(get(area_item_id), get(area_item_name), get(area_item_action)); 
+				);
+				set(cma_ru,1);
+				if(cur_point_id != 'null',
+					area_toggle(get(cur_point_id));
+				);  
+				-->
+				<!--addIdItem(area1, '1. ', loadscene(pano1_1,null, MERGE, BLEND(1)));
+				addIdItem(area2, '2. ', loadscene(pano2_2,null, MERGE, BLEND(1)));
+				addIdItem(area3, '3. ', loadscene(pano3_3,null, MERGE, BLEND(1)));
+			-->
+			</action>
+			
+			<action name="fill_cb_areas_en">   
+				<!--
+				set(areas_cnt,get(data[areas_count].content));
+				for(set(a,1),a LE areas_cnt, inc(a),
+					txtadd(area_item_id,'area',get(a));
+					txtadd(area_name_var,'area',get(a),'_name_en');
+					set(area_item_name,get(data[get(area_name_var)].content));              
+					txtadd(area_pano_var,'area',get(a),'_mainpano');
+					set(area_pano,get(data[get(area_pano_var)].content));
+					
+					//txtadd(area_item_action,'loadscene(pano',get(area_pano),',null,MERGE,BLEND(1))');
+					
+					txtadd(area_item_action,'loadpanoscene(%CURRENTXML%/point',get(area_pano),'.xml,','pano',get(area_pano),',null,MERGE,BLEND(1))');
+					addIdItem(get(area_item_id), get(area_item_name), get(area_item_action)); 
+				);
+				set(cma_en,1);
+				if(cur_point_id != 'null',
+					area_toggle(get(cur_point_id));
+				); 
+-->				
+				<!--addIdItem(area1, '1. ', loadscene(pano1_1,null, MERGE, BLEND(1)));
+				addIdItem(area2, '2. ', loadscene(pano2_2,null, MERGE, BLEND(1)));
+				addIdItem(area3, '3. ', loadscene(pano3_3,null, MERGE, BLEND(1)));
+			-->
+			</action>
+			
+			<action name="area_toggle">
+				<!-- загружена может быть не только главная точка, а другие точки тоже -->
+				<!--trace(%1);
+				trace(get(plugin[%1].areanum));-->
+				set(cur_area_num,get(plugin[%1].areanum));
+				set(areas_cnt,get(data[areas_count].content));
+				
+				
+				//trace('cur area is null');
+				set(cur_area_num,get(plugin[get(cur_point_id)].areanum));
+				//trace('new cur area num');
+				//trace(get(cur_area_num));
+				txtadd(area_name,'area',get(cur_area_num));
+				
+				layer[cb_areas].selectItemByName(get(area_name));
+				
+				//trace(get(area_name));
+				//trace('change selected area to');
+				//trace(get(layer[cb_areas].selecteditemindex));
+				<!--
+				for(set(a,1),a LE areas_cnt, inc(a),
+					if(cur_area_num == a,
+						txtadd(area_item_id,'area',get(a));
+						if(cma_ru == 1,
+							plugin[cb_areas_ru].selectIdItem(get(area_item_id));
+						);
+						if(cma_en == 1,
+							plugin[cb_areas_en].selectIdItem(get(area_item_id));
+						);
+					);
+				);
+				-->
+				
+			</action>
+			
+	<!-- /PANEL MAP -->
+	
+	<!-- EXTRA MENU - LIST OF OUTER LINKS -->
+	<combobox name="cb_listscenes" 
+			  design="other_vtours" 
+			  align="leftbottom" 
+			  width="230"
+			  x="25" y="75" 
+			  visible="false"
+			  enabled="false"
+			  onloaded="first_add_listcenes_items();"
+	>
+	</combobox>
+	
+	<action name="first_add_listcenes_items">
+		if(get(scem) == null,
+			add_listscenes_items();
+		,
+			//trace(get(scem));
+		);
+		set(scem,1);
+	</action>
+	
+	<action name="add_listscenes_items">
+		
+		if(data[scene_show_exmenu].content == yes,
+			layer[cb_listscenes].removeAll();
+			for(set(i,0), i LT extlinks.count, inc(i),
+				
+				set(extlnk_caption,get(extlinks[get(i)].txtstr[get(lang)].cb_title));
+				set(extlnk_link,get(extlinks[get(i)].txtstr[get(lang)].cb_link));
+				if(get(extlnk_link) != "",
+					set(extlnk_act,calc('openurl('+get(extlnk_link)+','+ extlinks[get(i)].linkparam +');'));
+				,
+					set(extlnk_act,"");
+				);
+				
+				if(extlinks[get(i)].thumb!="",
+					set(extlnk_thumb,calc('[img src=[dq]' + extlinks[get(i)].thumb +  '[dq] style=[dq]border:1px solid rgba(255,255,255,0.5);width:48px;height:32px;vertical-align:middle;margin-right:8px;float:left;[dq]/]'));
+				,
+					set(extlnk_thumb,"");
+				);
+				layer[cb_listscenes].additem( calc(extlnk_thumb + '[p]'+extlnk_caption+'[/p]'), get(extlnk_act) );
+			);
+			set(layer[cb_listscenes].visible,true);
+			set(layer[cb_listscenes].enabled,true);
+		,
+			layer[cb_listscenes].removeAll();
+			set(layer[cb_listscenes].visible,false);
+			set(layer[cb_listscenes].enabled,false);
+		);
+	</action>	
+	<!-- /EXTRA MENU -->
+
+	<!-- PANEL TUMBNAILS -->
+		<plugin name= "pnl_thumbnails"
+				type="container"
+				keep="true"
+				visible="false"
+				enabled="false"
+				handcursor="false"
+				capture="true"
+				children="true"
+				scalechildren="true"
+				zorder="1"
+				bgcolor="0x242424"          
+				bgalpha="0.71"
+				bgroundedge="10 10 0 0"
+				alpha="1.00"
+				blendmode="normal"
+				smoothing="true"
+				align="leftbottom"
+				edge="leftbottom"
+				x="0" y="50"   
+				ox = "0" oy ="0"
+				rotate="0"
+				width="100%" 
+				height="70"
+				state = "off"
+		/>
+		
+			<action name="pnl_thumbnails_toggle">
+			<!--	
+				pnl_thumbnails_showhide();
+			-->
+				set(pnl_yy,get(plugin[pnl_navigate].y));
+				if(plugin[pnl_thumbnails].state=='on',
+					set(plugin[pnl_thumbnails].visible, false);
+					set(plugin[pnl_thumbnails].enabled, false);             
+	<!--                tween(plugin[pnl_thumbnails].oy,120,0.5); -->
+					sub(pnl_yy,70);
+					tween(plugin[pnl_navigate].y,get(pnl_yy),0.5);
+					tween(plugin[btn_show_pnl_navigate].y,get(pnl_yy),0.5);  
+					tween(layer[cb_listscenes].y,get(pnl_yy),0.5);  
+			
+					set(plugin[panel_bottom_btn_onoff].visible,"true");
+					set(plugin[panel_bottom_btn_onoff].enabled,"true");
+								
+					set(plugin[pnl_thumbnails].state, "off");
+					set(plugin[pnl_botleft_btn_previews].crop,"0|32|32|32");
+				,
+					set(plugin[pnl_thumbnails].visible, true);
+					set(plugin[pnl_thumbnails].enabled, true);          
+	<!--                tween(plugin[pnl_thumbnails].oy,0,0.5); -->
+					add(pnl_yy,70);
+					tween(plugin[pnl_navigate].y,get(pnl_yy),0.5);
+					tween(plugin[btn_show_pnl_navigate].y,get(pnl_yy),0.5);  
+					tween(layer[cb_listscenes].y,get(pnl_yy),0.5);
+					
+					set(plugin[panel_bottom_btn_onoff].visible,"false");
+					set(plugin[panel_bottom_btn_onoff].enabled,"false");    
+					
+					set(plugin[pnl_thumbnails].state, "on");
+					set(plugin[pnl_botleft_btn_previews].crop,"0|0|32|32");             
+				);
+				
+			</action>   
+			
+			<action name="pnl_thumbnails_showhide">
+			<!--
+				set(pnl_yy,get(plugin[pnl_navigate].y));
+				if(plugin[pnl_thumbnails].state=='off',
+
+					set(plugin[pnl_thumbnails].visible, true);
+					set(plugin[pnl_thumbnails].enabled, true);          
+	//                tween(plugin[pnl_thumbnails].oy,0,0.5); 
+					add(pnl_yy,70);
+					tween(plugin[pnl_navigate].y,get(pnl_yy),0.5);
+					tween(plugin[btn_show_pnl_navigate].y,get(pnl_yy),0.5);  
+					tween(layer[cb_listscenes].y,get(pnl_yy),0.5);
+					
+					set(plugin[panel_bottom_btn_onoff].visible,"false");
+					set(plugin[panel_bottom_btn_onoff].enabled,"false");                
+				,  
+					set(plugin[pnl_thumbnails].visible, false);
+					set(plugin[pnl_thumbnails].enabled, false);             
+	//                tween(plugin[pnl_thumbnails].oy,120,0.5);
+					sub(pnl_yy,70);
+					tween(plugin[pnl_navigate].y,get(pnl_yy),0.5);
+					tween(plugin[btn_show_pnl_navigate].y,get(pnl_yy),0.5);  
+					tween(layer[cb_listscenes].y,get(pnl_yy),0.5);  
+			
+					set(plugin[panel_bottom_btn_onoff].visible,"true");
+					set(plugin[panel_bottom_btn_onoff].enabled,"true");
+        
+				);
+				-->
+			</action>   			
+			
+			<action name="hit_tmb">
+				tween(scale, 0.9, 0.1, default, tween(scale, 1.0, 0.1, easeOutBounce));         
+				looktohotspot(%1);
+				wait(0.5);
+				<!--(get(hotspot[%1].ath),get(hotspot[%1].atv));-->
+				open_object(%1);
+			</action>
+	<!-- /PANEL TUMBNAILS -->
+
+	<!-- RADAR -->  
+		<plugin name="radar"
+				url="%SWFPATH%/plugins/radar.swf"
+				alturl="%SWFPATH%/plugins/radar.js"
+				zorder="1"
+				keep="true"
+				heading=""
+				align="lefttop"
+				edge="center"
+				x="" y=""
+				ox="0" oy="0"
+				linecolor="0xd06850"
+				linewidth="1"
+				fillcolor="0xFFFFFF"
+				fillalpha="0.7"
+				scale="0.5"
+				visible="true"
+				parent=""
+				editmode="true"
+				scalechildren="true"
+		/>   
+
+		<action name="set_radar">
+		<!--    trace('radar');
+			trace(%1);-->
+			if(%1 == 1,
+				set(plugin[radar].parent, level1_img); 
+				);      
+			if(%1 == 2,
+				set(plugin[radar].parent, level2_img);
+				);      
+			if(%1 == 3,
+				set(plugin[radar].parent, level3_img);
+				);
+			if(%1 == 4,
+				set(plugin[radar].parent, level4_img);          
+				);      
+			if(%1 == 5,
+				set(plugin[radar].parent, level5_img);
+				);      
+			if(%1 == 6,
+				set(plugin[radar].parent, level6_img);
+				);            
+			if(%1 == 7,
+				set(plugin[radar].parent, level7_img);
+				);      
+			if(%1 == 8,
+				set(plugin[radar].parent, level8_img);
+				);        
+				
+			set(find_parent,get(plugin[%2].parent));
+			if(find_parent != "null",
+				set(plugin[activespot].parent, plugin[%2]);
+				set(plugin[activespot].visible,"true");
+			
+				set(plugin[radar].visible, true);
+				set(plugin[radar].enabled, true);       
+			
+				set(plugin[radar].x, get(plugin[%2].x));
+				set(plugin[radar].y, get(plugin[%2].y));
+				set(plugin[radar].heading, get(plugin[%2].heading));
+				
+			,
+				
+				set(plugin[radar].visible, false);
+				set(plugin[radar].enabled, false);
+				set(plugin[activespot].visible,false);
+			);
+		</action>
+		
+	<!-- /RADAR -->
+		   
+	<!-- -->
+		<!--hotspot name="coordcross_img"
+			url="%SWFPATH%/plugins/coord_finder/images/cross.png" alturl="%SWFPATH%/plugins/coord_finder/images/cross.png" keep="true"
+			ondown="draghotspot();" 
+			enabled="false" 
+			visible="false"
+			scale="0.5" ath="0" atv="0"
+			align="center"
+			edge="center"
+			x="" y=""
+			ox="0" oy="0"       
+		/-->
+
+		<!-- textfield with information about the currently dragged hotspot -->
+		<!--plugin name="hotspot_pos_info"
+				url="%SWFPATH%/plugins/textfield.swf"
+				html="drag the hotspots..."
+				css="font-family:Arial; font-size:14px; color:#000000;"
+				padding="8"
+				align="lefttop" x="50" y="50"
+				width="200"
+				enabled="false"
+		/-->
+
+		<!--
+				visible="false"
+				background="true"
+				backgroundcolor="0xFFFFFF"
+				backgroundalpha="1.0"           
+	--> 
+		
+		
+			<!-- textfield with information about the currently dragged hotspot -->
+		<!--plugin name="hotspot_pos_info"
+				url="%SWFPATH%/plugins/textfield.swf"
+				html="drag the hotspots..."
+				css="font-family:Courier;"
+				padding="8"
+				align="lefttop" x="10" y="10"
+				width="200"
+				enabled="false"
+				/-->
+
+		<!-- the action for dragging the hotspot - call it once in the ondown event -->
+		<!--action name="draghotspot">
+			spheretoscreen(ath, atv, hotspotcenterx, hotspotcentery, 'l');
+			sub(drag_adjustx, mouse.stagex, hotspotcenterx);
+			sub(drag_adjusty, mouse.stagey, hotspotcentery);
+			asyncloop(pressed,
+				sub(dx, mouse.stagex, drag_adjustx);
+				sub(dy, mouse.stagey, drag_adjusty);
+				screentosphere(dx, dy, ath, atv);
+				trace('это текст dx');
+				trace(dx);
+				trace('это текст ath');
+				trace(ath);
+				trace('это текст dy');
+				trace(dy);
+				trace('это текст atv');
+				trace(atv);
+				print_hotspot_pos();
+			  );
+		</action-->
+		
+		<!-- show the xml code of the hotspot position -->
+		<!--action name="print_hotspot_pos">
+			trace('print hotspot pos');
+			copy(print_ath, ath);
+			copy(print_atv, atv);
+			roundval(print_ath, 3);
+			roundval(print_atv, 3);
+			calc(plugin[hotspot_pos_info].html, 'hotspot name="' + name + '"[br]...[br]ath="' + print_ath + '"[br]atv="' + print_atv + '"[br]...[br]');
+			trace(plugin[hotspot_pos_info].html);
+		</action-->
+
+
+
+		<action name="show_coordcross">
+		
+			set(contextmenu.item[coord_finder].enabled,true);
+			set(contextmenu.item[coord_finder].visible,true);
+		<!--
+			trace('show cross');
+			set(hotspot[coordcross_img].enabled,true);
+			set(hotspot[coordcross_img].visible,true);
+			
+			set(plugin[hotspot_pos_info].visible,true);
+			set(plugin[hotspot_pos_info].enabled,true);
+		--> 
+		</action>   
+	<!-- showtext(); -->       
+		   
+	<!-- STYLES -->    
+		
+		
+		<!--style name="bp_btn" url="pnl_bot_sprite.png" alturl="pnl_bot_sprite.png" keep="true" y="12" handcursor="true" capture="true" children="false" zorder="1" align="lefttop" edge="lefttop" rotate="0" /--> <!-- devices="flash" -->
+				
+		<style name="bp_btn" url="pnl_bot_sprite_vr.png" alturl="pnl_bot_sprite_vr.png" keep="true" y="11" handcursor="true" capture="true" children="false" zorder="1" align="lefttop" edge="lefttop" rotate="0" /> <!-- devices="flash" -->                                     
+		<textstyle name="pb_btn_hint" font="Verdana" fontsize="12" background="true" border="true" bordercolor="0xFFFFFF" backgroundcolor="0xFFFFFF" alpha="0.8" textcolor="0x000000" yoffset="-32" textalign="center" bold="false" noclip="true"  />
+		<textstyle name="pt_btn_hint" font="Verdana" fontsize="12" background="true" border="true" bordercolor="0xFFFFFF" backgroundcolor="0xFFFFFF" alpha="0.8" textcolor="0x000000" yoffset="32" textalign="center" bold="false" noclip="true"  />
+		
+		<style name="hs_point" zoom="true" scale="0.6" url="point.png" onhover="show_hotspot_hint(get(name));" crop="0|0|43|48" onovercrop="0|49|43|48" />
+		<style name="hs_point_3d" zoom="true" scale="0.5" url="3d_point.png" onhover="show_hotspot_hint(get(name));" crop="0|0|99|99" onovercrop="0|99|99|99" />
+		<textstyle name="hs_hint" font="Verdana" fontsize="12" background="true" border="true" bordercolor="0xFFFFFF" backgroundcolor="0xFFFFFF" alpha="0.8" textcolor="0x000000" yoffset="-32" textalign="center" bold="false" noclip="true" />
+			
+		<style name="hs_poi" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
+		<style name="hs_poi_3d" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" />
+		<style name="hs_poi_war" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" />
+
+		<style name="hs_poi_snd" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" crop2="0|24|24|24" />
+		<style name="hs_poi_3d_snd" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" crop2="0|39|40|40" />
+		<style name="hs_poi_war_snd" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" crop2="0|40|40|40" />
+
+		<style name="hs_poi_nos" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
+				
+		<style name="map_spot_a" url="poi_map.png" keep="true" align="lefttop" edge="lefttop" zorder="3" crop="0|0|18|18" onovercrop="0|0|18|18" />
+		<style name="map_spot" ox="-9" oy="-9" scalechildren="true" url="poi_map.png" keep="true"  align="lefttop" edge="lefttop"  zorder="2" crop="0|18|18|18" onovercrop="0|0|18|18"/>            
+		
+		<combobox_design name="other_vtours" margin="4" open_close_speed="0.25">
+			<!-- almost default vtourskin.xml design -->
+			<style name="combobox_container_style" bgalpha="0.8" bgcolor="0x2F2F2F" bgborder="0" bgroundedge="1" bgshadow="0 4 10 0x000000 0.3" />
+			<style name="combobox_marker_style" css="color:#FFFFFF;" bg="false" txtshadow="0 0 2 0x000000 1" />
+			<style name="combobox_item_style" css="color:#FFFFFF;word-wrap:break-word;" padding="4 4" bg="false" bgcolor="0xFFFFFF" bgalpha="0.5" bgroundedge="0" txtshadow="0 0 2 0x000000 1" />
+		</combobox_design>
+		
+		
+		<!--textstyle name="pb_btn_hint" font="Arial" fontsize="10" border="false" background="false" textcolor="0xFFFFFF" effect="glow(0x000000,0.7,4,2);dropshadow(2,45,0x000000,3,1);" />
+		
+		alpha="0.6"  onover="tween(alpha,1);" onout="tween(alpha,0.6);"
+		
+		<style name="hs_point" zoom="true" scale="0.6" alpha="0.6"  onover="tween(alpha,1);" onout="tween(alpha,0.6);" url="point.png" onhover="show_hotspot_hint(get(name));" />
+		<textstyle name="hs_hint" font="Arial" fontsize="10" border="false" background="false" textcolor="0xFFFFFF" effect="glow(0x000000,0.7,4,2);dropshadow(2,45,0x000000,3,1);" />
+		
+		<style name="hs_poi" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" /-->
+		
+	<!-- /STYLES -->         
+
+	</krpano>      

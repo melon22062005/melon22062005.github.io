@@ -1,0 +1,261 @@
+<krpano version="1.20.6">
+<navi_settings hide_combos="false" hide_layers="false" width_layers="140" />	
+<!-- MAP (NAVIGATION PANEL) -->
+    <plugin name="level1_img"
+        parent="pnl_navigate_map"
+        url="%SWFPATH%/../tsvetaevamok/170_level1_img.png"       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level2_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level3_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level4_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level5_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level6_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level7_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level8_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+    
+<!-- /MAP (NAVIGATION PANEL) -->
+<!-- MAP POINTS -->
+    <plugin name="activespot" style="map_spot_a" ox="" oy="" visible="false" parent="" x="0" y="0" />
+    <!-- LEVEL 1 -->
+    <plugin parent="level1_img" name="point1" x="106" y="268" heading="90" areanum="veranda1" onclick="loadpanoscene('%CURRENTXML%/point1.xml', pano1,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point2" x="169" y="264" heading="0" areanum="corridor" onclick="loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point3" x="169" y="309" heading="90" areanum="kitchen" onclick="loadpanoscene('%CURRENTXML%/point3.xml', pano3,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point4" x="169" y="224" heading="-90" areanum="tsvetaeva_room" onclick="loadpanoscene('%CURRENTXML%/point4.xml', pano4,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point5" x="229" y="224" heading="-30" areanum="efron_room" onclick="loadpanoscene('%CURRENTXML%/point5.xml', pano5,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point6" x="241" y="304" heading="90" areanum="guestroom" onclick="loadpanoscene('%CURRENTXML%/point6.xml', pano6,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point7" x="307" y="304" heading="90" areanum="guestroom" onclick="loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point8" x="374" y="264" heading="0" areanum="corridor" onclick="loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point9" x="374" y="221" heading="180" areanum="klepinini_room" onclick="loadpanoscene('%CURRENTXML%/point9.xml', pano9,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point10" x="458" y="270" heading="-90" areanum="ariadna_room" onclick="loadpanoscene('%CURRENTXML%/point10.xml', pano10,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point11" x="227" y="28" heading="90" areanum="kalitka" onclick="loadpanoscene('%CURRENTXML%/point11.xml', pano11,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point12" x="227" y="85" heading="0" areanum="kalitka" onclick="loadpanoscene('%CURRENTXML%/point12.xml', pano12,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point13" x="227" y="147" heading="30" areanum="bush" onclick="loadpanoscene('%CURRENTXML%/point13.xml', pano13,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point14" x="40" y="174" heading="0" areanum="sosna" onclick="loadpanoscene('%CURRENTXML%/point14.xml', pano14,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point15" x="40" y="405" heading="-90" areanum="sosna" onclick="loadpanoscene('%CURRENTXML%/point15.xml', pano15,null, MERGE, BLEND(1));" style="map_spot"/>
+
+    <!-- LEVEL 2 -->
+
+    <!-- LEVEL 3 -->
+
+    <!-- LEVEL 4 -->
+
+    <!-- LEVEL 5 -->
+
+    <!-- LEVEL 6 -->
+
+    <!-- LEVEL 7 -->
+
+    <!-- LEVEL 8 -->
+    
+<!-- /MAP POINTS-->
+<!-- DATA -->
+    <data name="pnl_map_width">500</data>    
+    <data name="pnl_map_height">437</data>
+    <data name="bld_title_ru">Дом-Музей Марины Цветаевой в Болшеве</data>
+    <data name="bld_title_en"></data>
+    <data name="level1_name_ru">Первый этаж</data>
+    <data name="level1_name_en">First floor</data>
+    <data name="area1_mainpano">1</data>
+    <data name="area1_name_ru">Веранда Цветаевых-Эфрон</data>
+    <data name="area1_name_en">Tsvetaeva's terrace</data>
+    <data name="area2_mainpano">3</data>
+    <data name="area2_name_ru">Кухня</data>
+    <data name="area2_name_en">Kitchen</data>
+    <data name="area3_mainpano">4</data>
+    <data name="area3_name_ru">Комната Марины Цветаевой</data>
+    <data name="area3_name_en">Marina Tsvetaeva's room</data>
+    <data name="area4_mainpano">5</data>
+    <data name="area4_name_ru">Комната Сергея Эфрона</data>
+    <data name="area4_name_en">Sergei Efron's room</data>
+    <data name="area5_mainpano">6</data>
+    <data name="area5_name_ru">Гостиная</data>
+    <data name="area5_name_en">Living room</data>
+    <data name="area6_mainpano">9</data>
+    <data name="area6_name_ru">Комната Клепининых</data>
+    <data name="area6_name_en">The Klepinins room</data>
+    <data name="area7_mainpano">10</data>
+    <data name="area7_name_ru">Веранда Клепининых. Комната Ариадны Эфрон</data>
+    <data name="area7_name_en">Klepinins’ terrace. Ariadna Efron's room</data>
+    <data name="area8_mainpano">11</data>
+    <data name="area8_name_ru">Калитка</data>
+    <data name="area8_name_en">Wicket gate</data>
+    <data name="area9_mainpano">13</data>
+    <data name="area9_name_ru">Куст</data>
+    <data name="area9_name_en">The Bush</data>
+    <data name="area10_mainpano">14</data>
+    <data name="area10_name_ru">Сосна</data>
+    <data name="area10_name_en">The Pine</data>
+    <data name="area11_mainpano">2</data>
+    <data name="area11_name_ru">Коридор</data>
+    <data name="area11_name_en">Corridor</data>
+    <data name="areas_count">11</data>
+<!-- /DATA -->
+<!-- ARRAYS --><levels name="level1" img="%SWFPATH%/../tsvetaevamok/170_level1_img.png" plugin="level1_img" mainpano="1" mainarea="veranda1">
+
+						<txtstr name="ru" cb_caption= "Первый этаж" />
+
+						<txtstr name="en" cb_caption= "First floor" />
+
+</levels>
+<areas name="areaveranda1" mainpano="1" level="level1">
+
+						<txtstr name="ru" cb_caption= "Веранда Цветаевых-Эфрон" />
+
+						<txtstr name="en" cb_caption= "Tsvetaeva's terrace" />
+
+</areas><areas name="areakitchen" mainpano="3" level="level1">
+
+						<txtstr name="ru" cb_caption= "Кухня" />
+
+						<txtstr name="en" cb_caption= "Kitchen" />
+
+</areas><areas name="areatsvetaeva_room" mainpano="4" level="level1">
+
+						<txtstr name="ru" cb_caption= "Комната Марины Цветаевой" />
+
+						<txtstr name="en" cb_caption= "Marina Tsvetaeva's room" />
+
+</areas><areas name="areaefron_room" mainpano="5" level="level1">
+
+						<txtstr name="ru" cb_caption= "Комната Сергея Эфрона" />
+
+						<txtstr name="en" cb_caption= "Sergei Efron's room" />
+
+</areas><areas name="areaguestroom" mainpano="6" level="level1">
+
+						<txtstr name="ru" cb_caption= "Гостиная" />
+
+						<txtstr name="en" cb_caption= "Living room" />
+
+</areas><areas name="areaklepinini_room" mainpano="9" level="level1">
+
+						<txtstr name="ru" cb_caption= "Комната Клепининых" />
+
+						<txtstr name="en" cb_caption= "The Klepinins room" />
+
+</areas><areas name="areaariadna_room" mainpano="10" level="level1">
+
+						<txtstr name="ru" cb_caption= "Веранда Клепининых. Комната Ариадны Эфрон" />
+
+						<txtstr name="en" cb_caption= "Klepinins’ terrace. Ariadna Efron's room" />
+
+</areas><areas name="areakalitka" mainpano="11" level="level1">
+
+						<txtstr name="ru" cb_caption= "Калитка" />
+
+						<txtstr name="en" cb_caption= "Wicket gate" />
+
+</areas><areas name="areabush" mainpano="13" level="level1">
+
+						<txtstr name="ru" cb_caption= "Куст" />
+
+						<txtstr name="en" cb_caption= "The Bush" />
+
+</areas><areas name="areasosna" mainpano="14" level="level1">
+
+						<txtstr name="ru" cb_caption= "Сосна" />
+
+						<txtstr name="en" cb_caption= "The Pine" />
+
+</areas><areas name="areacorridor" mainpano="2" level="level1">
+
+						<txtstr name="ru" cb_caption= "Коридор" />
+
+						<txtstr name="en" cb_caption= "Corridor" />
+
+</areas>
+<!-- /ARRAYS -->
+
+</krpano><!---->

@@ -1,0 +1,82 @@
+<krpano version="1.20.6">
+<!-- RU -->
+<!-- PANEL BOTTOM BUTTONS HINTS -->     
+    <data name="lb_pnl_botcenter_btn_zoomin_ru"> Приблизить сцену </data>
+    <data name="lb_pnl_botcenter_btn_zoomout_ru">Отдалить сцену</data>
+
+    <data name="lb_pnl_botcenter_btn_left_ru">Развернуться налево</data>
+    <data name="lb_pnl_botcenter_btn_right_ru">Развернуться направо</data>
+    <data name="lb_pnl_botcenter_btn_up_ru">Посмотреть вверх</data>
+    <data name="lb_pnl_botcenter_btn_down_ru">Посмотреть вниз</data>
+
+    <data name="lb_pnl_botcenter_btn_toggle_rotate_on_ru">Остановить вращение</data>
+    <data name="lb_pnl_botcenter_btn_toggle_rotate_off_ru">Включить вращение</data>
+
+    <data name="lb_pnl_botcenter_btn_help_on_ru">Закрыть инструкцию</data>
+    <data name="lb_pnl_botcenter_btn_help_off_ru">Показать инструкцию</data>
+
+    <data name="lb_pnl_botcenter_btn_toggle_fullscreen_on_ru">Вернуться в оконный режим</data>
+    <data name="lb_pnl_botcenter_btn_toggle_fullscreen_off_ru">Перейти в полноэкранный режим</data>
+    
+    <data name="lb_pnl_botcenter_btn_previous_ru">Вернуться к предыдущей точке</data>
+    <data name="lb_pnl_botcenter_btn_next_ru">Перейти к следующей точке</data>
+
+    <data name="lb_pnl_botright_btn_about_ru">Описание</data>
+    <data name="lb_pnl_botleft_btn_previews_ru">Предметы точки</data>
+    <data name="lb_pnl_botleft_btn_powered_ru">Разработано в системе управления контентом виртуальных туров Музей Плюс</data>
+	
+    <data name="lb_btn_toggle_sound_on_ru">Убрать звук</data>
+    <data name="lb_btn_toggle_sound_off_ru">Включить звук</data>     
+	<data name="lb_pnl_botright_btn_audio_ru">Показать/убрать аудио плеер</data>
+	
+    <data name="lb_pnl_botright_btn_share_ru">Поделиться</data>
+
+	<data name="lb_pnl_botright_btn_vr_ru">Перейти в режим просмотра панорамы VR</data>
+	
+<!-- PANEL TOP BUTTONS HINTS --> 
+    <data name="lb_pnl_top_exit_ru">Выход</data>
+
+<!-- EN -->
+<!-- PANEL BOTTOM BUTTONS HINTS --> 
+    <data name="lb_pnl_botcenter_btn_zoomin_en">Zoom In</data>
+    <data name="lb_pnl_botcenter_btn_zoomout_en">Zoom Out</data>
+
+    <data name="lb_pnl_botcenter_btn_left_en">Turn Left</data>
+    <data name="lb_pnl_botcenter_btn_right_en">Turn Right</data>
+    <data name="lb_pnl_botcenter_btn_up_en">Look Up</data>
+    <data name="lb_pnl_botcenter_btn_down_en">Look Down</data>
+
+    <data name="lb_pnl_botcenter_btn_toggle_rotate_on_en">Autorotate OFF</data>
+    <data name="lb_pnl_botcenter_btn_toggle_rotate_off_en">Autorotate ON</data>
+
+    <data name="lb_pnl_botcenter_btn_help_on_en">Hide Info</data>
+    <data name="lb_pnl_botcenter_btn_help_off_en">Show Info</data>
+
+    <data name="lb_pnl_botcenter_btn_toggle_fullscreen_on_en">Window Mode</data>
+    <data name="lb_pnl_botcenter_btn_toggle_fullscreen_off_en">Fullscreen Mode</data>
+
+    <data name="lb_pnl_botcenter_btn_previous_en">Go to the Previous Point</data>
+    <data name="lb_pnl_botcenter_btn_next_en">Go to the Next Point</data>   
+
+    <data name="lb_pnl_botright_btn_about_en">About</data>
+    <data name="lb_pnl_botleft_btn_previews_en">Items</data>
+	<data name="lb_pnl_botleft_btn_powered_en">Developed on Content Management System for Virtual Tours Museum Plus</data>
+    
+    <data name="lb_btn_toggle_sound_on_en">Mute</data>
+    <data name="lb_btn_toggle_sound_off_en">Enable Sound</data>
+	<data name="lb_pnl_botright_btn_audio_en">Toggle audio player</data>
+	
+    <data name="lb_pnl_botright_btn_share_en">Share</data>
+    
+	<data name="lb_pnl_botright_btn_vr_en">Switch to VR mode</data>
+    
+<!-- PANEL TOP BUTTONS HINTS -->    
+    <data name="lb_pnl_top_exit_en">Exit</data>
+    
+    <!--
+    <data name=""></data>
+    <data name=""></data>
+    <data name=""></data>
+    <data name=""></data>
+    -->
+</krpano>

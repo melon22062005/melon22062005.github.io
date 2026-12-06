@@ -1,0 +1,67 @@
+<krpano version="1.20.6">
+
+    <scene name="pano_vr_navigate" onstart="pano_vr_show_nav();">
+        <!--preview type="grid();" /--> 
+        <!--view hlookat="0" vlookat="0" maxpixelzoom="1.0" fovmax="150" limitview="auto" /-->
+        	<view hlookat="0" vlookat="0" maxpixelzoom="1.0" fovmax="150" limitview="auto" />
+	<preview url="%CURRENTXML%/whitebox.tiles/preview.jpg" />
+	<image type="CUBE" multires="true" tilesize="512">
+		<level tiledimagewidth="5184" tiledimageheight="5184">
+			<cube url="%CURRENTXML%/whitebox.tiles/mres_%s/l4/%v/l4_%s_%v_%h.jpg" />
+		</level>
+		<level tiledimagewidth="2624" tiledimageheight="2624">
+			<cube url="%CURRENTXML%/whitebox.tiles/mres_%s/l3/%v/l3_%s_%v_%h.jpg" />
+		</level>
+		<level tiledimagewidth="1280" tiledimageheight="1280">
+			<cube url="%CURRENTXML%/whitebox.tiles/mres_%s/l2/%v/l2_%s_%v_%h.jpg" />
+		</level>
+		<level tiledimagewidth="640" tiledimageheight="640">
+			<cube url="%CURRENTXML%/whitebox.tiles/mres_%s/l1/%v/l1_%s_%v_%h.jpg" />
+		</level>
+
+		<mobile>
+			<cube url="%CURRENTXML%/whitebox.tiles/mobile_%s.jpg" />
+		</mobile>
+	</image>
+        
+        <hotspot name="vrm_point_active" ath="0" atv="0" ox="0" oy="0" scale="0.7" onclick="" style="vr_map_spot_a"/>      
+        <!-- panels -->
+        
+<!-- vr panel 1-->
+        
+                    <hotspot name="vr_pan1" style="panel" ath="0" atv="0" ox="6" oy="6"/>
+                        <hotspot name="vrp1_map1" style="thumb" zorder="3" ath="0" atv="0" url="%SWFPATH%/../tsvetaevamok/170_level1_img.png" scale="0.7" ox="6" oy="6"/>
+                    
+                                <hotspot name="vrm_point1" ath="0" atv="0" ox="-78.4" oy="53.9" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point1.xml', pano1,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point2" ath="0" atv="0" ox="-34.3" oy="51.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point2.xml', pano2,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point3" ath="0" atv="0" ox="-34.3" oy="82.6" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point3.xml', pano3,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point4" ath="0" atv="0" ox="-34.3" oy="23.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point4.xml', pano4,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point5" ath="0" atv="0" ox="7.7" oy="23.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point5.xml', pano5,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point6" ath="0" atv="0" ox="16.1" oy="79.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point6.xml', pano6,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point7" ath="0" atv="0" ox="62.3" oy="79.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point7.xml', pano7,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point8" ath="0" atv="0" ox="109.2" oy="51.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point8.xml', pano8,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point9" ath="0" atv="0" ox="109.2" oy="21" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point9.xml', pano9,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point10" ath="0" atv="0" ox="168" oy="55.3" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point10.xml', pano10,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point11" ath="0" atv="0" ox="6.3" oy="-114.1" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point11.xml', pano11,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point12" ath="0" atv="0" ox="6.3" oy="-74.2" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point12.xml', pano12,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point13" ath="0" atv="0" ox="6.3" oy="-30.8" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point13.xml', pano13,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point14" ath="0" atv="0" ox="-124.6" oy="-11.9" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point14.xml', pano14,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                            
+                                <hotspot name="vrm_point15" ath="0" atv="0" ox="-124.6" oy="149.8" scale="0.7" onclick="vr_close_menu();loadpanoscene('%CURRENTXML%/hotspots/point15.xml', pano15,null, MERGE, BLEND(1));" style="vr_map_spot"/>
+                                  
+    </scene>
+
+</krpano>

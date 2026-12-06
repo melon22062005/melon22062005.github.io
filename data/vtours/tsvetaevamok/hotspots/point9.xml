@@ -1,0 +1,85 @@
+<krpano version="1.20.6">
+    <scene name="pano9" onstart="startscene(1,point9);">
+        <view hlookat="0" vlookat="0" maxpixelzoom="1.0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_cvetaeva_p9.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p9.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p9.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1536" tiledimageheight="1536">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p9.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p9.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_cvetaeva_p9.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point9</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/tsvetaevamok/levels/floor_1/klepinini_room/index.php</data>
+    <data name="scene_sndid_ru"></data>                   
+    <data name="scene_sound_ru"></data>
+    <data name="scene_sndname_ru"></data>
+    <data name="scene_sndid_en"></data>                   
+    <data name="scene_sound_en"></data>
+    <data name="scene_sndname_en"></data>
+    <data name="scene_name_ru">Комната Клепининых</data>
+    <data name="scene_name_en">The Klepinins room</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot8" ath="-92.1" atv="36.8" onclick="set(prev_point_look_ath,27.1);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru"></data>
+    <data name="spot8_hint_en"></data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_252" style="hs_poi" ath="13.3" atv="7.8" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb042.sofa/index.php" sndlangs=""/>
+    <data name="poi_252_hint_ru">[font size=&quot;+1&quot;]Диван мягкий с изогнутой спинкой[/font][br]Конец XIX в. [br]Дерево, ткань, столярная работа</data>
+    <data name="poi_252_hint_en">[font size=&quot;+1&quot;]Soft sofa with the curved back[/font][br]Late 19th century[br]Wood, fabric, joinery</data>
+    <hotspot name="poi_253" style="hs_poi" ath="20.3" atv="21.7" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb048.icon/index.php" sndlangs=""/>
+    <data name="poi_253_hint_ru">[font size=&quot;+1&quot;]Икона «Св. Николай Чудотворец и св. мученик Павел»[/font][br]А.Н. Клепинина[br]Начало ХХ в. (до 1920 г.)[br]Дерево, масло, ручная роспись</data>
+    <data name="poi_253_hint_en">[font size=&quot;+1&quot;]Icon &quot;St. Nicholas the Wonderworker and St. martyr Paul[/font][br]A.N. Klepinina[br]The beginning of the 20th century (before 1920s)[br]Wood, oil, hand painting</data>
+    <hotspot name="poi_254" style="hs_poi" ath="34.8" atv="20.9" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb040.coffee_shop/index.php" sndlangs=""/>
+    <data name="poi_254_hint_ru">[font size=&quot;+1&quot;]Чашка[/font][br]1820-е гг.[br]Фарфор, заводское производство</data>
+    <data name="poi_254_hint_en">[font size=&quot;+1&quot;]Teacup[/font][br]1820s[br]Porcelain, factory production</data>
+    <hotspot name="poi_255" style="hs_poi" ath="34.1" atv="24.5" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb038.le_decameron/index.php" sndlangs=""/>
+    <data name="poi_255_hint_ru">[font size=&quot;+1&quot;]Книга «Le Decameron». Boccace J. [/font][br]Дж. Боккаччо[br]1844[br]Бумага, типографская печать.</data>
+    <data name="poi_255_hint_en">[font size=&quot;+1&quot;]The book «Le Decameron». Boccace J.[/font][br]Giovanni Boccaccio[br]1844[br]Paper, typographical printing</data>
+    <hotspot name="poi_256" style="hs_poi" ath="211.8" atv="29.1" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb037.geography_of_america_/index.php" sndlangs=""/>
+    <data name="poi_256_hint_ru">[font size=&quot;+1&quot;]Книга «География Америки и Австралии»[/font][br]1934[br]Бумага, переплет, типографская печать</data>
+    <data name="poi_256_hint_en">[font size=&quot;+1&quot;]The Book &quot;Geography of America and Australia&quot;[/font][br]1934[br]Paper, binding, typographical printing</data>
+    <hotspot name="poi_257" style="hs_poi" ath="-141.7" atv="6.1" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb019.murs_jacket_/index.php" sndlangs=""/>
+    <data name="poi_257_hint_ru">[font size=&quot;+1&quot;]Куртка Мура (Г.С. Эфрона) с металлической молнией[/font][br]1930-е гг.[br]Молескин </data>
+    <data name="poi_257_hint_en">[font size=&quot;+1&quot;]Mur’s Jacket (owned by G. Efron) with metal zipper[/font][br]1930s[br]Moleskin</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="511" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_252" url="/data/vtours/tsvetaevamok/items/mcb042.sofa/252_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_252);" capture="true" zorder="3" />
+            <layer name="tmb_253" url="/data/vtours/tsvetaevamok/items/mcb048.icon/253_foto_1_01.jpg" align="left" edge="left" x="128"  onclick="hit_tmb(poi_253);" capture="true" zorder="3" />
+            <layer name="tmb_254" url="/data/vtours/tsvetaevamok/items/mcb040.coffee_shop/254_foto_1_01.jpg" align="left" edge="left" x="174"  onclick="hit_tmb(poi_254);" capture="true" zorder="3" />
+            <layer name="tmb_255" url="/data/vtours/tsvetaevamok/items/mcb038.le_decameron/255_foto_1_01.jpg" align="left" edge="left" x="287"  onclick="hit_tmb(poi_255);" capture="true" zorder="3" />
+            <layer name="tmb_256" url="/data/vtours/tsvetaevamok/items/mcb037.geography_of_america_/256_foto_1_01.jpg" align="left" edge="left" x="400"  onclick="hit_tmb(poi_256);" capture="true" zorder="3" />
+            <layer name="tmb_257" url="/data/vtours/tsvetaevamok/items/mcb019.murs_jacket_/257_foto_1_01.jpg" align="left" edge="left" x="446"  onclick="hit_tmb(poi_257);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">6</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano8</data>
+        <data name="next_pano">pano10</data>    
+    </scene>
+</krpano>

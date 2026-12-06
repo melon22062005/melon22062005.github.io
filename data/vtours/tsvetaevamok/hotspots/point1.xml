@@ -1,0 +1,90 @@
+<krpano version="1.20.6">
+    <scene name="pano1" onstart="startscene(1,point1);">
+        <view hlookat="181" vlookat="0" maxpixelzoom="1.0" fov="44.9" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_cvetaeva_p1.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p1.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p1.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1536" tiledimageheight="1536">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p1.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p1.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_cvetaeva_p1.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point1</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/tsvetaevamok/levels/floor_1/veranda_cvetaevih_efron/index.php</data>
+    <data name="scene_sndid_ru"></data>                   
+    <data name="scene_sound_ru"></data>
+    <data name="scene_sndname_ru"></data>
+    <data name="scene_sndid_en"></data>                   
+    <data name="scene_sound_en"></data>
+    <data name="scene_sndname_en"></data>
+    <data name="scene_name_ru">Веранда Цветаевых-Эфрон</data>
+    <data name="scene_name_en">Tsvetaeva's terrace</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot2" ath="-99.9" atv="22.2" onclick="set(prev_point_look_ath,2.9);loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot2_hint_ru">Переход на точку в Коридоре</data>
+    <data name="spot2_hint_en"></data>
+<hotspot name="spot6" ath="265.3" atv="8.8" onclick="set(prev_point_look_ath,-57.8);loadpanoscene('%CURRENTXML%/point6.xml', pano6,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot6_hint_ru">Переход к точке в Гостиной</data>
+    <data name="spot6_hint_en"></data>
+<hotspot name="spot8" ath="261.7" atv="5.3" onclick="set(prev_point_look_ath,5.7);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru"></data>
+    <data name="spot8_hint_en"></data>
+<hotspot name="spot15" ath="10.9" atv="20.2" onclick="set(prev_point_look_ath,-88.6);loadpanoscene('%CURRENTXML%/point15.xml', pano15,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot15_hint_ru">Переход к точке в саду у крыльца</data>
+    <data name="spot15_hint_en"></data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_208" style="hs_poi" ath="203.8" atv="8" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb030/index.php" sndlangs=""/>
+    <data name="poi_208_hint_ru">[font size=&quot;+1&quot;]Буфет с зеркалом[/font][br]1-я четверть ХХ в. [br]Дерево, металл. Сборка. Резьба. </data>
+    <data name="poi_208_hint_en">[font size=&quot;+1&quot;]Sideboard with a mirror[/font][br]First quarter of 20th century[br]Wood, metal. Fitting. Carving</data>
+    <hotspot name="poi_209" style="hs_poi" ath="196.5" atv="14.2" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb029/index.php" sndlangs=""/>
+    <data name="poi_209_hint_ru">[font size=&quot;+1&quot;]Стол деревянный раздвижной, на 4 ножках[/font][br]1-я четверть ХХ в.[br]Дерево, металл. Сборка. Резьба</data>
+    <data name="poi_209_hint_en">[font size=&quot;+1&quot;]Four-legged wooden extension table[/font][br]First quarter of 20th century[br]Wood, metal. Fitting. Carving</data>
+    <hotspot name="poi_210" style="hs_poi" ath="222.7" atv="19.6" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb028/index.php" sndlangs=""/>
+    <data name="poi_210_hint_ru">[font size=&quot;+1&quot;]Сундук из сосны, обитый железом[/font][br]1-я треть ХХ в.</data>
+    <data name="poi_210_hint_en">[font size=&quot;+1&quot;]Iron-shot pine trunk [/font][br]First third of 20th century</data>
+    <hotspot name="poi_211" style="hs_poi" ath="183.9" atv="16.8" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb031/index.php" sndlangs=""/>
+    <data name="poi_211_hint_ru">[font size=&quot;+1&quot;]Фарфоровая посуда на столе[/font]</data>
+    <data name="poi_211_hint_en">[font size=&quot;+1&quot;]Porcelain ware on a table[/font]</data>
+    <hotspot name="poi_212" style="hs_poi" ath="154.8" atv="4.5" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/byust_m._cvetaevoy/index.php" sndlangs=""/>
+    <data name="poi_212_hint_ru">[font size=&quot;+1&quot;]Бюст М. Цветаевой[/font][br]Данел Вартанович Ширинян (1924–2001)[br]1991[br]Бронза, литьё</data>
+    <data name="poi_212_hint_en">[font size=&quot;+1&quot;]M. Tsevaeva’s Bust[/font][br]Daniel Vartanovich Shirinyan (1924–2001)[br]1991[br]Bronze, casting
+</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="400" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_208" url="/data/vtours/tsvetaevamok/items/mcb030/208_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_208);" capture="true" zorder="3" />
+            <layer name="tmb_209" url="/data/vtours/tsvetaevamok/items/mcb029/209_foto_1_01.jpg" align="left" edge="left" x="61"  onclick="hit_tmb(poi_209);" capture="true" zorder="3" />
+            <layer name="tmb_210" url="/data/vtours/tsvetaevamok/items/mcb028/210_foto_1_01.jpg" align="left" edge="left" x="174"  onclick="hit_tmb(poi_210);" capture="true" zorder="3" />
+            <layer name="tmb_211" url="/data/vtours/tsvetaevamok/items/mcb031/211_foto_1_01.jpg" align="left" edge="left" x="287"  onclick="hit_tmb(poi_211);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">4</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano15</data>
+        <data name="next_pano">pano2</data>    
+    </scene>
+</krpano>

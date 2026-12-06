@@ -1,0 +1,83 @@
+<krpano>
+	<contextmenu fullscreen="false">
+		<item	name="coord_finder" 
+				caption="Coordinates finder - ON" 	
+				onclick="action(run_hs_editor); " 
+				/>
+	</contextmenu>
+	
+	<action name="run_hs_editor">
+	
+	copy(Back_onviewchange,events.onviewchange);
+	copy(Back_onclick,events.onclick);
+	  	
+    if(Back_onclick === undefined, set(Back_onclick,null));
+	
+	set(events.onviewchange,action(buildtext););
+	set(events.onclick,js(krpanodbclick(movetoscreentosphere())););	
+	
+	addplugin(hs_editor);
+			set(plugin[hs_editor].url,%SWFPATH%/plugins/coord_finder/images/cross.png);
+			set(plugin[hs_editor].zorder,5);
+			set(plugin[hs_editor].align,center);
+			set(plugin[hs_editor].handcursor,false);
+			set(plugin[hs_editor].keep,true);	
+			
+	addplugin(click);
+			set(plugin[click].url,%SWFPATH%/plugins/coord_finder/images/click.png);
+			set(plugin[click].zorder,10);
+			set(plugin[click].align,center);
+			set(plugin[click].keep,true);	
+			set(plugin[click].edge,topleft);	
+			set(plugin[click].x,20);
+			set(plugin[click].y,10);
+			set(plugin[click].onclick,action(close_hs_editor););
+
+	set(contextmenu.item[coord_finder].caption,Coordinates finder - OFF);
+	set(contextmenu.item[coord_finder].onclick,action(close_hs_editor));
+	
+	action(buildtext);
+	
+	</action>
+	
+	<action name="close_hs_editor">
+	
+	set(events.onviewchange,get(Back_onviewchange));
+	set(events.onclick,get(Back_onclick));
+	
+	removeplugin(hs_editor);				
+	removeplugin(click);	
+	removeplugin(hs_coordinates);
+
+	set(contextmenu.item[coord_finder].caption,Coordinates finder - ON);
+	set(contextmenu.item[coord_finder].onclick,action(run_hs_editor));
+	
+	</action>
+
+	<data name="coordinates"></data>
+	
+	<action name="buildtext">
+		
+		mod(hdistance,get(view.hlookat),360);
+		roundval(hdistance,1);
+		set(vdistance,get(view.vlookat));
+		roundval(vdistance,1);
+		set(fovdistance,get(view.fov));
+		roundval(fovdistance,1);
+
+		txtadd(data[coordinates].content, get(hdistance), ' <br/> ', get(vdistance), ' <br/> ', get(fovdistance) );
+
+		addplugin(hs_coordinates);
+			set(plugin[hs_coordinates].url,%SWFPATH%/plugins/coord_finder/textfield.swf);
+			set(plugin[hs_coordinates].html,data:coordinates);
+			set(plugin[hs_coordinates].css,p{font-family:Arial;font-weight:bold;font-size:14;text-align:center;});
+			set(plugin[hs_coordinates].width,40);
+			set(plugin[hs_coordinates].height,50);
+			set(plugin[hs_coordinates].zorder,11);
+			set(plugin[hs_coordinates].background,false);
+			set(plugin[hs_coordinates].align,center);
+			set(plugin[hs_coordinates].x,70);
+			set(plugin[hs_coordinates].y,51);
+			set(plugin[hs_coordinates].keep,true);
+	</action>
+</krpano>

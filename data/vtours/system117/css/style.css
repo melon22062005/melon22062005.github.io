@@ -1,0 +1,50 @@
+html { height:100%; }
+body { height:100%; overflow:hidden; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; font-size:16px; color:#FFFFFF; background-color:#000000; }
+
+.panel_share {display:none;position:absolute;width:310px;height:160px;margin:0px;padding:0px;bottom:55px;right:15px;z-index:9999999999;background-color:#FFFFFF;
+    -moz-border-radius: 2px; /* ƒл¤ Firefox 3 */
+    -webkit-border-radius: 2px; /* ƒл¤ Safari 4 и Chrome */
+    -o-border-radius: 2px; /* ƒл¤ Opera */
+    -khtml-border-radius: 2px; 
+    border-radius: 2px; /* ƒл¤ современных браузеров */
+}
+/*
+.panel_share:before{content: ' ';position: absolute;width: 0; height: 0;border-style:solid;border-width:6px 20px 6px 20px;border-color:transparent;border-top-color: #FFFFFF;right: 35px; top: 100%;margin-left: -20px;}
+*/
+.panel_share:after{content:' ';position: absolute;width: 0; height: 0;border-style:solid;border-width:14px 12px 14px 12px;border-color: transparent;border-top-color:#FFFFFF;right:19px; top:100%;/*margin-left:0px;*/}
+.panel_share.apretado:after{border-top-color:transparent;}
+
+.panel_share h4 {font-size:16px;font-weight:normal;margin:0px;padding:22px 25px 17px 25px;color:#000000;}
+.panel_share .yashare-auto-init {width:100%;margin:0px;padding:0px 20px 5px 20px;}
+.panel_share h5 {font-size:14px;font-weight:normal;margin:0px;padding:0px 25px 12px 25px;color:#666666;}
+.panel_share .share_url {color:#999999;width:260px;margin:0px 25px 0px 25px;padding:0p;font-size:14px;font-family:Verdana;height:25px;}
+
+
+.panel_audio {display:none;position:absolute;width:422px;height:42px;margin:0px;padding:0px;bottom:55px;right:15px;z-index:9999999999;background-color:#818181;
+    border:1px solid #818181;
+    -moz-border-radius: 2px; /* ƒл¤ Firefox 3 */
+    -webkit-border-radius: 2px; /* ƒл¤ Safari 4 и Chrome */
+    -o-border-radius: 2px; /* ƒл¤ Opera */
+    -khtml-border-radius: 2px; 
+    border-radius: 2px; /* ƒл¤ современных браузеров */
+}
+
+@media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+	.panel_audio { 	width:100%; right:0px; }
+}
+
+.panel_audio:after{content:' ';position: absolute;width: 0; height: 0;border-style:solid;border-width:14px 12px 14px 12px;border-color: transparent;border-top-color:#818181;right:102px; top:100%;/*margin-left:0px;*/}
+.panel_audio.apretado:after{border-top-color:transparent;}
+
+.sm2-bar-ui {
+ font-size: 16px;
+}
+.sm2-bar-ui .sm2-main-controls,
+.sm2-bar-ui .sm2-playlist-drawer {
+ background-color: #3f3f3f;
+}
+.sm2-bar-ui .sm2-inline-texture {
+ background: transparent;
+}
+
+    

@@ -1,0 +1,224 @@
+<krpano version="1.20.6" onstart="if(device.mobile, set(stagescale,0.5));beginning();" stagescale="1"  logkey="true" showerrors="true" debugmode="false">
+<main_settings default_lang="ru" default_lp="1" point_style="hs_point" poi_style="hs_poi" hide_entervr="false" scene_prefix="pano" xmlfile_scene_prefix="point" hotspots_path="%CURRENTXML%/hotspots/" poi_prefix="poi_" autorotate="true" />
+<contextmenu fullscreen="false" versioninfo="false" touch="true">
+	<item name="ln_ru" caption="ru" onclick="action(switch_lang,ru); "/>
+<item name="ln_en" caption="en" onclick="action(switch_lang,en); "/>
+
+</contextmenu>
+
+<!-- DATA -->
+<langs name="ru" cxmenuid="ln_ru" cxmenuname="ru" />
+<langs name="en" cxmenuid="ln_en" cxmenuname="en" />
+
+<pnl_top_btns name="btn1" plugin="pnl_top_exit" link="/">
+<txstr name="ru" hint="Выход"/>
+<txstr name="en" hint="Exit"/>
+</pnl_top_btns><!-- -->
+<!-- /DATA -->
+
+<!-- LOAD INTERFACE --> 
+    <include url="%CURRENTXML%/map117.xml" />
+    <include url="%SWFPATH%/interface/variables.xml" />
+    <include url="%SWFPATH%/interface/grayskin/interface.xml" />
+    
+<!-- GLOBAL ACTIONS -->
+    <action name="beginning">
+		trace('Разработано на основе Virtual Reality Tours Content Managment System MUSEUM PLUS version 1.1.7 © OOO "Музей Плюс"');	
+     <!--   panel_left_floor_setup();-->               
+        set(def_lp,"1");
+        if(lp == null,
+            txtadd(scene_id,"pano",get(def_lp));
+            txtadd(scene_xml,'%CURRENTXML%/hotspots/point',get(def_lp),".xml");
+        ,
+            txtadd(scene_id,"pano",get(lp));
+            txtadd(scene_xml,'%CURRENTXML%/hotspots/point',get(lp),".xml");
+        );            
+        <!--trace(get(scene_id));
+        trace(get(lp));-->
+        <!-- txtadd(scene_id,"pano",get(lp));            -->
+       <!-- if(scene_id === "panonull",-->
+        if(lp == null,
+            txtadd(scene_id,"pano",get(def_lp));       
+            txtadd(scene_xml,'%CURRENTXML%/hotspots/point',get(def_lp),".xml");          
+            js(replaceURLAfterLoadingWithoutParams(get(def_lp)));
+            <!--trace(2);-->
+        );
+        
+        loadpanoscene(get(scene_xml),get(scene_id));
+        txtadd(lookforpoi,"poi_",get(oo_poi));
+        set(lookforpoi_url,get(hotspot[get(lookforpoi)].itpage));
+        if(lookforpoi != "poi_null", 
+            if(lookforpoi_url != null,hit_tmb(get(lookforpoi)));
+        ,
+            if(sa_info != null,show_area_info());
+        );      
+                
+        if(vr == on,
+            vr_auto_turn_on();
+        );
+		
+		
+		
+		
+			set(plugin[pnl_botleft_btn_powered].visible,"true");
+			set(plugin[pnl_botleft_btn_powered].enabled,"true");
+		
+		
+<!--        
+        if(coordcross == show,
+            show_coordcross();
+        )
+        -->
+    </action>   
+    
+    
+    <action name="vr_change_plug_visibility">           
+        
+    </action>       
+        
+    
+    <action name="vr_change_plug2_visibility">           
+        
+    </action>       
+        
+    
+	<action name="top_panel_setup">
+	//	trace(pnl_top_logos.count);
+	//	trace(get(pnl_top_logos[logo1].img));
+		
+	//	trace(get(pnl_top_logos[logo1].txstr[ru].hint));
+	//	trace(pnl_top_logos[logo1].txstr[en].hint);
+	//	trace(get(pnl_top_logos[logo2].plugin));
+	//	trace("go to inside cycle");
+		
+		set(l_x,0);
+		
+		for(set(i, 0), i LT pnl_top_logos.count, inc(i),
+			//set(top_pnl_logo_url,'');
+			txtadd(logoItem, 'logo', get(i) );
+			// trace(get(logoItem));			
+			// trace(pnl_top_logos[get(i)].img);
+			
+			set(plugin_name,"");
+			set(plugin_name,get(pnl_top_logos[get(i)].plugin));
+			// trace(get(plugin_name));
+			
+			// trace("plugin params before setting");
+			// trace("url = ",get(plugin[get(plugin_name)].url));
+			// trace("alturl= ",get(plugin[get(plugin_name)].alturl));
+			// trace("width = ",get(plugin[get(plugin_name)].width));
+			// trace("height = ",get(plugin[get(plugin_name)].height));
+			// trace("x = ",get(plugin[get(plugin_name)].x));
+			// trace("y = ",get(plugin[get(plugin_name)].y));			
+			
+			set(plugin[get(plugin_name)].url,get(pnl_top_logos[get(i)].img));
+			set(plugin[get(plugin_name)].alturl,get(pnl_top_logos[get(i)].img));
+			set(plugin[get(plugin_name)].width,get(pnl_top_logos[get(i)].width));
+			set(plugin[get(plugin_name)].height,get(pnl_top_logos[get(i)].height));
+			set(plugin[get(plugin_name)].x,get(pnl_top_logos[get(i)].x));
+			set(plugin[get(plugin_name)].y,get(pnl_top_logos[get(i)].y));
+			
+			// trace("plugin params after setting");
+			// trace("url = ",plugin[get(plugin_name)].url);
+			// trace("alturl= ",plugin[get(plugin_name)].alturl);
+			// trace("width = ",plugin[get(plugin_name)].width);
+			// trace("height = ",plugin[get(plugin_name)].height);
+			// trace("x = ",plugin[get(plugin_name)].x);
+			// trace("y = ",plugin[get(plugin_name)].y);
+			
+			set(plugin[get(plugin_name)].enabled,true);
+			set(plugin[get(plugin_name)].visible,true);
+			
+			if(pnl_top_logos[get(i)].link != '',
+				set(plugin[get(plugin_name)].handcursor,true);
+				
+				txtadd(top_pnl_logo_link_escape,get(pnl_top_logos[get(i)].link),"?lang=",get(lang));
+                escape(top_pnl_logo_link_escape);
+                txtadd(top_pnl_logo_action,"unescape(gotoexitlink,'",get(top_pnl_logo_link_escape),"');openurl(get(gotoexitlink),",get(pnl_top_logos[get(i)].linkparam),");");
+                set(plugin[get(plugin_name)].onclick,get(top_pnl_logo_action));
+				//trace(get(plugin_name));
+				//trace(get(l_x));
+				//trace(plugin[get(plugin_name)].x);
+				if(plugin[get(plugin_name)].x GT l_x,
+					calc(l_padding,plugin[get(plugin_name)].x + plugin[get(plugin_name)].width + 10);
+					//set(str_padding,"");
+					//txtadd(str_padding,"2 35 2 ",get(l_padding));
+					//trace(get(str_padding));
+					
+					calc(new_w,area.pixelwidth - l_padding - 60);
+					
+					set(plugin[pnl_top_text].width,get(new_w));
+					set(plugin[pnl_top_text].x,get(l_padding));
+					
+					set(l_x,get(plugin[get(plugin_name)].x));
+					plugin[pnl_top_text].updatepos();
+				);
+				
+			,
+				set(plugin[get(plugin_name)].handcursor,false);
+				set(plugin[get(plugin_name)].onclick,'');
+			);
+			
+			//trace(pnl_top_logos[get(i)].txstr.count);
+			for(set(l, 0), l LT pnl_top_logos[get(i)].txstr.count, inc(l),
+				//trace(get(pnl_top_logos[get(i)].txstr[get(l)].name));
+				//trace(get(pnl_top_logos[get(i)].txstr[get(l)].hint));
+				set(hints[get(plugin_name)].langs[get(pnl_top_logos[get(i)].txstr[get(l)].name)].val,get(pnl_top_logos[get(i)].txstr[get(l)].hint));
+			);
+			
+			//trace(pnl_top_logos[i].img);
+			//trace(get(pnl_top_logos[get(i)].img));
+			//trace(get(pnl_top_logos[i].img));
+			
+			//trace(pnl_top_logos[get(logoItem)].img);
+			// trace("i am still inside cycle, right?");
+			
+		);
+		
+		// trace("end of cycle");
+		
+		
+		for(set(i, 0), i LT pnl_top_btns.count, inc(i),
+			set(plugin_name,"");
+			set(plugin_name,get(pnl_top_btns[get(i)].plugin));
+			
+			// set(plugin[get(plugin_name)].url,get(pnl_top_btns[get(i)].img));
+			// set(plugin[get(plugin_name)].alturl,get(pnl_top_btns[get(i)].img));
+			// set(plugin[get(plugin_name)].width,get(pnl_top_btns[get(i)].width));
+			// set(plugin[get(plugin_name)].height,get(pnl_top_btns[get(i)].height));
+			// set(plugin[get(plugin_name)].x,get(pnl_top_btns[get(i)].x));
+			// set(plugin[get(plugin_name)].y,get(pnl_top_btns[get(i)].y));
+									
+			if(pnl_top_btns[get(i)].link != '',
+				set(plugin[get(plugin_name)].handcursor,true);
+				set(plugin[get(plugin_name)].enabled,true);
+				set(plugin[get(plugin_name)].visible,true);
+
+				txtadd(top_pnl_logo_link_escape,get(pnl_top_btns[get(i)].link),"?lang=",get(lang));
+                escape(top_pnl_logo_link_escape);
+                txtadd(top_pnl_logo_action,"unescape(gotoexitlink,'",get(top_pnl_logo_link_escape),"');openurl(get(gotoexitlink),_top);");
+                set(plugin[get(plugin_name)].onclick,get(top_pnl_logo_action));
+			,
+				set(plugin[get(plugin_name)].handcursor,false);
+				set(plugin[get(plugin_name)].enabled,false);
+				set(plugin[get(plugin_name)].visible,false);
+
+				set(plugin[get(plugin_name)].onclick,'');
+			);
+			
+			for(set(l, 0), l LT pnl_top_btns[get(i)].txstr.count, inc(l),
+				set(hints[get(plugin_name)].langs[get(pnl_top_btns[get(i)].txstr[get(l)].name)].val,get(pnl_top_btns[get(i)].txstr[get(l)].hint));
+			);
+			
+		);
+		
+	</action>
+	
+	
+<!-- /GLOBAL ACTIONS -->    
+    
+<!-- SCENES -->
+
+<!-- /SCENES -->    
+
+</krpano>

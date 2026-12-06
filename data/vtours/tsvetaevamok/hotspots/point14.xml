@@ -1,0 +1,65 @@
+<krpano version="1.20.6">
+    <scene name="pano14" onstart="startscene(1,point14);">
+        <view hlookat="-27" vlookat="0" maxpixelzoom="1.0" fov="44.9" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_cvetaeva_p14.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p14.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p14.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1536" tiledimageheight="1536">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p14.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p14.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_cvetaeva_p14.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point14</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/tsvetaevamok/levels/floor_1/sosna/index.php</data>
+    <data name="scene_sndid_ru"></data>                   
+    <data name="scene_sound_ru"></data>
+    <data name="scene_sndname_ru"></data>
+    <data name="scene_sndid_en"></data>                   
+    <data name="scene_sound_en"></data>
+    <data name="scene_sndname_en"></data>
+    <data name="scene_name_ru">В саду</data>
+    <data name="scene_name_en">The Pine</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot12" ath="-61.9" atv="2" onclick="set(prev_point_look_ath,-1.4);loadpanoscene('%CURRENTXML%/point12.xml', pano12,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot12_hint_ru"></data>
+    <data name="spot12_hint_en"></data>
+<hotspot name="spot13" ath="-26.9" atv="8.4" onclick="set(prev_point_look_ath,-86.4);loadpanoscene('%CURRENTXML%/point13.xml', pano13,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot13_hint_ru">Переход к точке в Саду</data>
+    <data name="spot13_hint_en"></data>
+<hotspot name="spot15" ath="89.6" atv="7.8" onclick="set(prev_point_look_ath,185);loadpanoscene('%CURRENTXML%/point15.xml', pano15,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot15_hint_ru">Переход к точке в саду у крыльца</data>
+    <data name="spot15_hint_en"></data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <data name="tmb_cnt">0</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano13</data>
+        <data name="next_pano">pano15</data>    
+    </scene>
+</krpano>

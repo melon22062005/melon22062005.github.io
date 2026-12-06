@@ -1,0 +1,122 @@
+<krpano version="1.20.6">
+    <scene name="pano6" onstart="startscene(1,point6);">
+        <view hlookat="0" vlookat="0" maxpixelzoom="1.0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_cvetaeva_p6.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p6.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p6.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1536" tiledimageheight="1536">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p6.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_cvetaeva_p6.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_cvetaeva_p6.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point6</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/tsvetaevamok/levels/floor_1/guestroom/index.php</data>
+    <data name="scene_sndid_ru"></data>                   
+    <data name="scene_sound_ru"></data>
+    <data name="scene_sndname_ru"></data>
+    <data name="scene_sndid_en"></data>                   
+    <data name="scene_sound_en"></data>
+    <data name="scene_sndname_en"></data>
+    <data name="scene_name_ru">Гостиная</data>
+    <data name="scene_name_en">Living room</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot1" ath="95.8" atv="10.7" onclick="set(prev_point_look_ath,133.3);loadpanoscene('%CURRENTXML%/point1.xml', pano1,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot1_hint_ru">Переход на точку на Веранде Цветаевых-Эфрон</data>
+    <data name="spot1_hint_en"></data>
+<hotspot name="spot2" ath="97.9" atv="19.8" onclick="set(prev_point_look_ath,188.3);loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot2_hint_ru">Переход на точку в Коридоре</data>
+    <data name="spot2_hint_en"></data>
+<hotspot name="spot7" ath="-70.8" atv="23.3" onclick="set(prev_point_look_ath,-11.5);loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot7_hint_ru">Переход к точке в Гостиной</data>
+    <data name="spot7_hint_en"></data>
+<hotspot name="spot8" ath="-91.6" atv="13.2" onclick="set(prev_point_look_ath,7.6);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru"></data>
+    <data name="spot8_hint_en"></data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_249" style="hs_poi" ath="84" atv="18" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb034.piano/index.php" sndlangs=""/>
+    <data name="poi_249_hint_ru">[font size=&quot;+1&quot;]Пианино.  Zimmermann № 16703 с гнутыми ножками. [/font][br] Середина ХХ в. [br]Дерево (твердые породы дерева), металл, пластмасса. Монтаж, крашение</data>
+    <data name="poi_249_hint_en">[font size=&quot;+1&quot;]Piano Zimmermann № 16703 with curved legs. [/font][br]Middle of the 20th century[br]Wood (hardwoods), metal, plastic. Fitting, painting</data>
+    <hotspot name="poi_250" style="hs_poi" ath="-13.7" atv="10.9" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb035.dress.france/index.php" sndlangs=""/>
+    <data name="poi_250_hint_ru">[font size=&quot;+1&quot;]Платье из черной ткани[/font][br]1930-е гг.</data>
+    <data name="poi_250_hint_en">[font size=&quot;+1&quot;]Dress from the black fabric[/font][br]1930s.</data>
+    <hotspot name="poi_248" style="hs_poi" ath="44.9" atv="10.4" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb045.jacket/index.php" sndlangs=""/>
+    <data name="poi_248_hint_ru">[font size=&quot;+1&quot;]Пиджак светло-кремового цвета[/font][br]1980-е гг.[br]Пиджак с отложным воротником, с застежкой на 2 пуговицы. 
+Ткань синтетическая. Шитьё
+</data>
+    <data name="poi_248_hint_en">[font size=&quot;+1&quot;]The jacket in light cream color[/font][br]1980s.[br]Jacket with a turn-down collar, with a fastener on 2 buttons.
+
+Synthetic fabric. Sewing.</data>
+    <hotspot name="poi_195" style="hs_poi" ath="-54.7" atv="12.4" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb051/index.php" sndlangs=""/>
+    <data name="poi_195_hint_ru">[font size=&quot;+1&quot;]Марина Цветаева. Скульптурный бронзовый портрет[/font][br]Автор – Юрий Самуилович Динес (1926–2017), широко известный скульптор[br]1990[br]Бронза</data>
+    <data name="poi_195_hint_en">[font size=&quot;+1&quot;]Sculptural portrait of M. I. Tsvetaeva[/font][br]Author – Yury Samuilovich Dines (1926–2017), famous sculptor[br]1990[br]Bronze</data>
+    <hotspot name="poi_221" style="hs_poi" ath="280.2" atv="1.1" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb049/index.php" sndlangs=""/>
+    <data name="poi_221_hint_ru">[font size=&quot;+1&quot;]Часы настенные с маятником[/font][br]1937 г.[br]Дерево, металл, стекло, сборка</data>
+    <data name="poi_221_hint_en">[font size=&quot;+1&quot;]Wall clock with a pendulum[/font][br]1937[br]Wood, metal, glass, fitting</data>
+    <hotspot name="poi_222" style="hs_poi" ath="14.4" atv="20.5" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb024/index.php" sndlangs=""/>
+    <data name="poi_222_hint_ru">[font size=&quot;+1&quot;]Лорнет, принадлежавший Марине Цветаевой[/font][br]1930-е гг. [br]Кость, стекла</data>
+    <data name="poi_222_hint_en">[font size=&quot;+1&quot;]Lorgnette[/font][br]1930s.[br]Bone, glasses</data>
+    <hotspot name="poi_223" style="hs_poi" ath="17.5" atv="18.7" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb013/index.php" sndlangs=""/>
+    <data name="poi_223_hint_ru">[font size=&quot;+1&quot;]Бусы М. Цветаевой из голубого кварца[/font][br]1938 г. </data>
+    <data name="poi_223_hint_en">[font size=&quot;+1&quot;]M.Tsvetaeva’s beads of blue quartz[/font][br]1938</data>
+    <hotspot name="poi_224" style="hs_poi" ath="13.8" atv="18.1" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb053/index.php" sndlangs=""/>
+    <data name="poi_224_hint_ru">[font size=&quot;+1&quot;]Записная книжка М. Цветаевой на 1938 г.[/font][br]1937 г.[br]Кожа, бумага, типографская печать</data>
+    <data name="poi_224_hint_en">[font size=&quot;+1&quot;]M. Tsvetaeva’s notebook for 1938.[/font][br]1937[br]Leather, paper, typographical printing</data>
+    <hotspot name="poi_225" style="hs_poi" ath="7.4" atv="18.3" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb052/index.php" sndlangs=""/>
+    <data name="poi_225_hint_ru">[font size=&quot;+1&quot;]Столовый прибор для подачи салата[/font][br]1920-30-е гг. [br]Панцырь черепахи. Ручная работа</data>
+    <data name="poi_225_hint_en">[font size=&quot;+1&quot;]Cutlery for salad[/font][br]1920-30s.[br]Turtle shell. Handmade</data>
+    <hotspot name="poi_226" style="hs_poi" ath="9.9" atv="19.6" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb018/index.php" sndlangs=""/>
+    <data name="poi_226_hint_ru">[font size=&quot;+1&quot;]Нож столовый[/font][br]1930-е гг. [br]Металл, дерево, сборка</data>
+    <data name="poi_226_hint_en">[font size=&quot;+1&quot;]Knife[/font][br]1930s.[br]Metal, wood, fitting</data>
+    <hotspot name="poi_227" style="hs_poi" ath="22.5" atv="19.6" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb026/index.php" sndlangs=""/>
+    <data name="poi_227_hint_ru">[font size=&quot;+1&quot;]Кожаные пояса[/font]</data>
+    <data name="poi_227_hint_en">[font size=&quot;+1&quot;]Leather belts[/font]</data>
+    <hotspot name="poi_251" style="hs_poi" ath="-49" atv="13" onclick="open_object(get(name));" itpage="/data/vtours/tsvetaevamok/items/mcb008.book_moliere/index.php" sndlangs=""/>
+    <data name="poi_251_hint_ru">[font size=&quot;+1&quot;]Книга «Moliere CEuvres completes. De la vie de Moliere Par Voltaire. Paris. Furne et C/ Editeurs»[/font][br]1854 г.</data>
+    <data name="poi_251_hint_en">[font size=&quot;+1&quot;]The book &quot;Moliere CEuvres completes. De la vie de Moliere Par Voltaire. Paris. Furne et C/ Editeurs&quot;[/font][br]1854</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="904" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_249" url="/data/vtours/tsvetaevamok/items/mcb034.piano/249_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_249);" capture="true" zorder="3" />
+            <layer name="tmb_250" url="/data/vtours/tsvetaevamok/items/mcb035.dress.france/250_foto_1_01.jpg" align="left" edge="left" x="128"  onclick="hit_tmb(poi_250);" capture="true" zorder="3" />
+            <layer name="tmb_248" url="/data/vtours/tsvetaevamok/items/mcb045.jacket/248_foto_1_01.jpg" align="left" edge="left" x="174"  onclick="hit_tmb(poi_248);" capture="true" zorder="3" />
+            <layer name="tmb_195" url="/data/vtours/tsvetaevamok/items/mcb051/195_foto_1_01.jpg" align="left" edge="left" x="220"  onclick="hit_tmb(poi_195);" capture="true" zorder="3" />
+            <layer name="tmb_221" url="/data/vtours/tsvetaevamok/items/mcb049/221_foto_1_01.jpg" align="left" edge="left" x="266"  onclick="hit_tmb(poi_221);" capture="true" zorder="3" />
+            <layer name="tmb_222" url="/data/vtours/tsvetaevamok/items/mcb024/222_foto_1_01.jpg" align="left" edge="left" x="312"  onclick="hit_tmb(poi_222);" capture="true" zorder="3" />
+            <layer name="tmb_223" url="/data/vtours/tsvetaevamok/items/mcb013/223_foto_1_01.jpg" align="left" edge="left" x="410"  onclick="hit_tmb(poi_223);" capture="true" zorder="3" />
+            <layer name="tmb_224" url="/data/vtours/tsvetaevamok/items/mcb053/224_foto_1_01.jpg" align="left" edge="left" x="523"  onclick="hit_tmb(poi_224);" capture="true" zorder="3" />
+            <layer name="tmb_225" url="/data/vtours/tsvetaevamok/items/mcb052/225_foto_1_01.jpg" align="left" edge="left" x="569"  onclick="hit_tmb(poi_225);" capture="true" zorder="3" />
+            <layer name="tmb_226" url="/data/vtours/tsvetaevamok/items/mcb018/226_foto_1_01.jpg" align="left" edge="left" x="682"  onclick="hit_tmb(poi_226);" capture="true" zorder="3" />
+            <layer name="tmb_227" url="/data/vtours/tsvetaevamok/items/mcb026/227_foto_1_01.jpg" align="left" edge="left" x="770"  onclick="hit_tmb(poi_227);" capture="true" zorder="3" />
+            <layer name="tmb_251" url="/data/vtours/tsvetaevamok/items/mcb008.book_moliere/251_foto_1_01.jpg" align="left" edge="left" x="858"  onclick="hit_tmb(poi_251);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">12</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano5</data>
+        <data name="next_pano">pano7</data>    
+    </scene>
+</krpano>
