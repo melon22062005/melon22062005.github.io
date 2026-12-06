@@ -3004,15 +3004,15 @@
 		<style name="hs_point_3d" zoom="true" scale="0.5" url="3d_point.png" onhover="show_hotspot_hint(get(name));" crop="0|0|99|99" onovercrop="0|99|99|99" />
 		<textstyle name="hs_hint" font="Verdana" fontsize="12" background="true" border="true" bordercolor="0xFFFFFF" backgroundcolor="0xFFFFFF" alpha="0.8" textcolor="0x000000" yoffset="-32" textalign="center" bold="false" noclip="true" />
 			
-		<style name="hs_poi" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
-		<style name="hs_poi_3d" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" />
-		<style name="hs_poi_war" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" />
+		<style name="hs_poi" visible="false" enabled="false" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
+		<style name="hs_poi_3d" visible="false" enabled="false" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" />
+		<style name="hs_poi_war" visible="false" enabled="false" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" />
 
-		<style name="hs_poi_snd" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" crop2="0|24|24|24" />
-		<style name="hs_poi_3d_snd" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" crop2="0|39|40|40" />
-		<style name="hs_poi_war_snd" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" crop2="0|40|40|40" />
+		<style name="hs_poi_snd" visible="false" enabled="false" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" crop2="0|24|24|24" />
+		<style name="hs_poi_3d_snd" visible="false" enabled="false" url="3d_info.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|39|40|40" onovercrop="0|0|40|40" crop2="0|39|40|40" />
+		<style name="hs_poi_war_snd" visible="false" enabled="false" url="stars_button.png" ox="0" oy="0" zoom="false" scale="0.8" alpha="0.9" onover="tween(alpha,1);" onout="tween(alpha,0.9);" crop="0|40|40|40" onovercrop="0|0|40|40" crop2="0|40|40|40" />
 
-		<style name="hs_poi_nos" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
+		<style name="hs_poi_nos" visible="false" enabled="false" url="poi.png" ox="0" oy="0" zoom="false" scale="1" alpha="0.5" onover="tween(alpha,1);" onout="tween(alpha,0.5);" crop="0|24|24|24" onovercrop="0|0|24|24" />
 				
 		<style name="map_spot_a" url="poi_map.png" keep="true" align="lefttop" edge="lefttop" zorder="3" crop="0|0|18|18" onovercrop="0|0|18|18" />
 		<style name="map_spot" ox="-9" oy="-9" scalechildren="true" url="poi_map.png" keep="true"  align="lefttop" edge="lefttop"  zorder="2" crop="0|18|18|18" onovercrop="0|0|18|18"/>            
