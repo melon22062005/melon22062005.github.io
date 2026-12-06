@@ -1817,9 +1817,9 @@
 				alpha="1.00"
 				blendmode="normal"
 				smoothing="true"
-				align="right"
-				edge="right"
-				x="25" y="0"     
+				align="righttop"
+				edge="righttop"
+				x="25" y="55"     
 				rotate="0"
 				width="748" 
 				height="370"
@@ -1909,6 +1909,8 @@
 					   edge="lefttop"
 					   x="20" y="3"       
 					   handcursor="false"
+                                           alpha="0" 
+                                           scale="0"
 				  
 				/>          
 			
