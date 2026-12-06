@@ -1,4 +1,4 @@
-<krpano version="1.20.6" onstart="if(device.mobile, set(stagescale,0.5));beginning();" stagescale="1"  logkey="true" showerrors="true" debugmode="false">
+<krpano version="1.20.6" onstart="if(device.mobile, set(stagescale,0.5));beginning();" stagescale="1"  logkey="false" showerrors="false" debugmode="false">
 <main_settings default_lang="ru" default_lp="1" point_style="hs_point" poi_style="hs_poi" hide_entervr="false" scene_prefix="pano" xmlfile_scene_prefix="point" hotspots_path="%CURRENTXML%/hotspots/" poi_prefix="poi_" autorotate="true" />
 <contextmenu fullscreen="false" versioninfo="false" touch="true">
 	<item name="ln_ru" caption="ru" onclick="action(switch_lang,ru); "/>
