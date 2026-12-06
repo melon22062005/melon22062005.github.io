@@ -720,9 +720,9 @@
 				//trace('hide combos');
 			,
 				//trace('show combos');
-				set(pnl_nav_height,90);
+				set(pnl_nav_height,25);
 				set(plugin[pnl_navigate_ctrls2].visible, true);
-				set(plugin[pnl_navigate_map].y,92);
+				set(plugin[pnl_navigate_map].y,25);
 				
 				if(navi_settings.hide_layers == 'true',
 					set(layer[cb_levels].visible, false);
@@ -757,8 +757,11 @@
 			//sub(cb_areas_w,get(map_width),200);
 			//set(plugin[cb_areas_ru].width,get(cb_areas_w));
 			//set(plugin[cb_areas_en].width,get(cb_areas_w));
+                        			set(plugin[pnl_navigate].y, 20);
+			plugin[pnl_navigate].updatepos();
+
 			
-			plugin[pnl_navigate].updatepos();		
+					
 		
 		</action>
 		
