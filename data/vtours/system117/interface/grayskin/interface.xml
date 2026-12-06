@@ -1606,15 +1606,16 @@
 				rotate="0"          
 		/>      
 
-		<plugin name= "pnl_botright_btn_about" parent="pnl_botright"
-				visible="true"
-				enabled="true"
+				<plugin name= "pnl_botright_btn_about" parent="pnl_botright"
+				visible="false"
+				enabled="false"
 				crop="448|32|32|32" onovercrop="448|0|32|32" onodownrop="448|-1|32|32"
 				onhover="showtext_lb(get(name), pb_btn_hint);"
 				onclick="show_area_info();"
 				x="34"
 				style="bp_btn"
 		/>
+
 
 		<plugin name= "pnl_botright_btn_audio" parent="pnl_botright"
 				visible="true"
