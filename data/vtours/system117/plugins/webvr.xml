@@ -302,7 +302,7 @@
 	<layer name="webvr_enterbutton" keep="true" vr="true"
 	       style="webvr_button_style"
 	       html="Enter VR"
-	       align="top" y="24"
+	       align="top" y="-500"
 	       autoalpha="false" alpha="0.0"
 	       visible="false" enabled="false" scale="0"
 	       onclick="webvr.enterVR();"
