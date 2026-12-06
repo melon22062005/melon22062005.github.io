@@ -1801,7 +1801,7 @@
 				crop="0|0|78|78" onovercrop="0|78|78|78" ondowncrop="0|156|78|78"
 		/>  
 
-		<plugin name= "pnl_navigate"
+				<plugin name= "pnl_navigate"
 				type="container"
 				keep="true"
 				visible="true"
@@ -1817,27 +1817,28 @@
 				alpha="1.00"
 				blendmode="normal"
 				smoothing="true"
-				align="rightbottom"
-				edge="rightbottom"
-				x="25" y="75"     
+				align="right"
+				edge="right"
+				x="25" y="0"     
 				rotate="0"
 				width="748" 
-				height="462"
+				height="370"
 				state = "on"
 		/>
 
-			<plugin name= "pnl_navigate_head" parent="pnl_navigate"
+
+						<plugin name= "pnl_navigate_head" parent="pnl_navigate"
 				type="container"
 				keep="true"
 				visible="true"
 				enabled="true"
 				handcursor="false"
-				capture="true"
+				capture="false"
 				children="true"
 				scalechildren="true"
-				zorder="1"
+				zorder="10"
 				bgcolor="0x3a3a3a"          
-				bgalpha="1.0"
+				bgalpha="0.0"
 				alpha="1.00"
 				blendmode="normal"
 				smoothing="true"
@@ -1847,8 +1848,8 @@
 				rotate="0"
 				width="100%" 
 				height="50"
-				
 			/>
+
 
 				<plugin name= "pnl_navigate_btn_close" parent="pnl_navigate_head"
 					url="navigate_btn_close.png"
@@ -1875,7 +1876,7 @@
 					crop="0|0|23|23" onovercrop="0|23|23|23" ondowncrop="0|46|23|23"
 				/>      
 			
-				<layer name="pnl_navigate_head_lb_bld" parent="pnl_navigate_head"    
+				<layer name="pnl_navigate_head_lb_bld" visible="false" parent="pnl_navigate_head"    
 					   url="%SWFPATH%/plugins/textfield.swf"       
 					   html="Loading..."
 					   css="font-family:Verdana; font-size:13px; color:#9d9d9d; font-weight:normal;"
@@ -1937,8 +1938,8 @@
 			<plugin name= "pnl_navigate_ctrls2" parent="pnl_navigate"
 				type="container"
 				keep="true"
-				visible="true"
-				enabled="true"
+				visible="false"
+				enabled="false"
 				handcursor="false"
 				capture="true"
 				children="true"
@@ -2484,7 +2485,7 @@
 				smoothing="true"
 				align="lefttop"
 				edge="lefttop"
-				x="0" y="92"            
+				x="0" y="0"            
 				rotate="0"
 				width="100%" 
 				height="370"
