@@ -1,0 +1,72 @@
+<krpano version="1.20.6">
+    <scene name="pano11" onstart="startscene(1,point11);">
+        <view hlookat="13.5" vlookat="-0.6" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p11.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p11.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p11.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p11.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p11.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p11.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point11</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/11/index.php</data>
+    <data name="scene_sndid_ru">311_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/311_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Станция Болшево</data>
+    <data name="scene_name_ru">Станция Болшево. Современный адрес: ул. Марины Цветаевой, 3а (пешеходный мост через железнодорожные пути)
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot10" ath="254.7" atv="2.1" onclick="set(prev_point_look_ath,93.1);loadpanoscene('%CURRENTXML%/point10.xml', pano10,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot10_hint_ru">Переход к медсанчасти</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_284" style="hs_poi" ath="-10.9" atv="0" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino41/index.html" sndlangs=""/>
+    <data name="poi_284_hint_ru">[font size=&quot;+1&quot;]Железная дорога у станции Болшево[/font][br]С. Струнников[br]1931</data>
+    <hotspot name="poi_285" style="hs_poi_snd" ath="17.9" atv="7.6" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino42/index.html" sndlangs="ru"/>
+    <data name="poi_285_hint_ru">[font size=&quot;+1&quot;]Станция Болшево[/font][br]Cередина 1930-х</data>
+    <data name="poi_285_sndid_ru">312_ru</data>
+    <data name="poi_285_snd_ru">/data/vtours/kommuna/audio/312_sound_ru.mp3</data>
+    <data name="poi_285_sndn_ru">Эпилог</data>
+    <hotspot name="poi_310" style="hs_poi_3d_snd" ath="-13.3" atv="-4.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino12.1/index.html" sndlangs="ru"/>
+    <data name="poi_310_hint_ru">[font size=&quot;+1&quot;]Станция Болшево[/font]</data>
+    <data name="poi_310_sndid_ru">311_ru</data>
+    <data name="poi_310_snd_ru">/data/vtours/kommuna/audio/311_sound_ru.mp3</data>
+    <data name="poi_310_sndn_ru">Станция Болшево</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="413" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_284" url="/data/vtours/kommuna/items/kostino41/284_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_284);" capture="true" zorder="3" />
+            <layer name="tmb_285" url="/data/vtours/kommuna/items/kostino42/285_foto_1_01.jpg" align="left" edge="left" x="225"  onclick="hit_tmb(poi_285);" capture="true" zorder="3" />
+            <layer name="tmb_310" url="/data/vtours/kommuna/items/kostino12.1/310_foto_1_01.jpg" align="left" edge="left" x="320"  onclick="hit_tmb(poi_310);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">3</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano10</data>
+        <data name="next_pano">pano1</data>    
+    </scene>
+</krpano>

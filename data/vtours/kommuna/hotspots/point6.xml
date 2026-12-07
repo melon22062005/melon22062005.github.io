@@ -1,0 +1,73 @@
+<krpano version="1.20.6">
+    <scene name="pano6" onstart="startscene(1,point6);">
+        <view hlookat="23" vlookat="-6.8" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p6.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p6.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p6.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p6.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p6.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p6.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point6</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/06/index.php</data>
+    <data name="scene_sndid_ru">301_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/301_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Учебный комбинат</data>
+    <data name="scene_name_ru">Улица Стадионная, 1 (Учебный комбинат). Современный адрес: ул. Стадионная, д.1</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot5" ath="192" atv="5" onclick="set(prev_point_look_ath,-3.1);loadpanoscene('%CURRENTXML%/point5.xml', pano5,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot5_hint_ru">Переход к стадиону Болшевской трудовой коммуны</data>
+<hotspot name="spot7" ath="209.7" atv="5" onclick="set(prev_point_look_ath,-140);loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot7_hint_ru">Переход к универмагу Болшевской трудовой коммуны</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_266" style="hs_poi" ath="15.1" atv="-3.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino23/index.html" sndlangs=""/>
+    <data name="poi_266_hint_ru">[font size=&quot;+1&quot;]Учебный комбинат, 1933[/font]</data>
+    <hotspot name="poi_267" style="hs_poi" ath="-19.8" atv="-11.8" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino24/index.html" sndlangs=""/>
+    <data name="poi_267_hint_ru">[font size=&quot;+1&quot;]Спортивный зал учебного комбината[/font][br]С. Фридлянд, журнал «СССР на стройке»[br]1934</data>
+    <hotspot name="poi_300" style="hs_poi_3d_snd" ath="6.1" atv="-16.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino6.1/index.html" sndlangs="ru"/>
+    <data name="poi_300_hint_ru">[font size=&quot;+1&quot;]Учебный комбинат. Улица Стадионная, 1[/font]</data>
+    <data name="poi_300_sndid_ru">301_ru</data>
+    <data name="poi_300_snd_ru">/data/vtours/kommuna/audio/301_sound_ru.mp3</data>
+    <data name="poi_300_sndn_ru">Учебный комбинат</data>
+    <hotspot name="poi_268" style="hs_poi" ath="10" atv="-15.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino25/index.html" sndlangs=""/>
+    <data name="poi_268_hint_ru">[font size=&quot;+1&quot;]Росписи в аудитории учебного комбината[/font][br]Книга «Болшевцы»[br]Cередина 1930-х годов </data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="352" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_266" url="/data/vtours/kommuna/items/kostino23/266_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_266);" capture="true" zorder="3" />
+            <layer name="tmb_267" url="/data/vtours/kommuna/items/kostino24/267_foto_1_01.jpg" align="left" edge="left" x="69"  onclick="hit_tmb(poi_267);" capture="true" zorder="3" />
+            <layer name="tmb_300" url="/data/vtours/kommuna/items/kostino6.1/300_foto_1_01.jpg" align="left" edge="left" x="159"  onclick="hit_tmb(poi_300);" capture="true" zorder="3" />
+            <layer name="tmb_268" url="/data/vtours/kommuna/items/kostino25/268_foto_1_01.jpg" align="left" edge="left" x="252"  onclick="hit_tmb(poi_268);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">4</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano5</data>
+        <data name="next_pano">pano7</data>    
+    </scene>
+</krpano>

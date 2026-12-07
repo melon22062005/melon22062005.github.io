@@ -1,0 +1,78 @@
+<krpano version="1.20.6">
+    <scene name="pano7" onstart="startscene(1,point7);">
+        <view hlookat="20.6" vlookat="-3.2" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p7.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p7.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p7.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p7.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p7.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p7.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point7</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/07/index.php</data>
+    <data name="scene_sndid_ru">303_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/303_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Универмаг</data>
+    <data name="scene_name_ru">Улица Дзержинского, 23/2 (Универмаг). 
+Современный адрес: ул. Дзержинского, д. 23/2. Универмаг (торговый центр), 1930-е гг.
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot2" ath="51.5" atv="1.8" onclick="set(prev_point_look_ath,126.8);loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot2_hint_ru">Переход на улицу Ильича</data>
+<hotspot name="spot8" ath="-128" atv="1" onclick="set(prev_point_look_ath,219);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru">Переход к общежитиям </data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_269" style="hs_poi" ath="-0.6" atv="-3.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino26/index.html" sndlangs=""/>
+    <data name="poi_269_hint_ru">[font size=&quot;+1&quot;]Библиотека в здании универмага[/font][br]Газета «Коммунар»[br]1936</data>
+    <hotspot name="poi_270" style="hs_poi" ath="25.5" atv="-3.4" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino27/index.html" sndlangs=""/>
+    <data name="poi_270_hint_ru">[font size=&quot;+1&quot;]Универмаг[/font][br]1930-е </data>
+    <hotspot name="poi_271" style="hs_poi" ath="30.8" atv="-1.6" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino28/index.html" sndlangs=""/>
+    <data name="poi_271_hint_ru">[font size=&quot;+1&quot;]Кафе в универмаге коммуны[/font][br]Газета «Коммунар»</data>
+    <hotspot name="poi_273" style="hs_poi" ath="34.4" atv="-2.7" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino30/index.html" sndlangs=""/>
+    <data name="poi_273_hint_ru">[font size=&quot;+1&quot;]Универмаг коммуны. Отдел культтоваров[/font][br]Газета «Коммунар»[br]1935</data>
+    <hotspot name="poi_302" style="hs_poi_3d_snd" ath="29.2" atv="-11.5" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino7.1/index.html" sndlangs="ru"/>
+    <data name="poi_302_hint_ru">[font size=&quot;+1&quot;]Универмаг. Улица Дзержинского, 23/2 [/font]</data>
+    <data name="poi_302_sndid_ru">303_ru</data>
+    <data name="poi_302_snd_ru">/data/vtours/kommuna/audio/303_sound_ru.mp3</data>
+    <data name="poi_302_sndn_ru">Универмаг</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="493" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_269" url="/data/vtours/kommuna/items/kostino26/269_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_269);" capture="true" zorder="3" />
+            <layer name="tmb_270" url="/data/vtours/kommuna/items/kostino27/270_foto_1_01.jpeg" align="left" edge="left" x="110"  onclick="hit_tmb(poi_270);" capture="true" zorder="3" />
+            <layer name="tmb_271" url="/data/vtours/kommuna/items/kostino28/271_foto_1_01.jpg" align="left" edge="left" x="216"  onclick="hit_tmb(poi_271);" capture="true" zorder="3" />
+            <layer name="tmb_273" url="/data/vtours/kommuna/items/kostino30/273_foto_1_01.jpg" align="left" edge="left" x="315"  onclick="hit_tmb(poi_273);" capture="true" zorder="3" />
+            <layer name="tmb_302" url="/data/vtours/kommuna/items/kostino7.1/302_foto_1_01.jpg" align="left" edge="left" x="400"  onclick="hit_tmb(poi_302);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">5</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano6</data>
+        <data name="next_pano">pano8</data>    
+    </scene>
+</krpano>

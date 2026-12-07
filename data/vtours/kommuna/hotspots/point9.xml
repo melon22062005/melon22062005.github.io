@@ -1,0 +1,75 @@
+<krpano version="1.20.6">
+    <scene name="pano9" onstart="startscene(1,point9);">
+        <view hlookat="-20" vlookat="-0.2" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p9.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p9.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p9.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p9.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p9.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p9.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point9</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/09/index.php</data>
+    <data name="scene_sndid_ru">307_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/307_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Детский сад</data>
+    <data name="scene_name_ru">Проезд Макаренко, 4 (Детский сад). 
+Современный адрес: пр-д Макаренко, д. 4
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot8" ath="-291.8" atv="3.4" onclick="set(prev_point_look_ath,138.5);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru">Переход к общежитиям </data>
+<hotspot name="spot10" ath="-259.2" atv="1.8" onclick="set(prev_point_look_ath,-141.7);loadpanoscene('%CURRENTXML%/point10.xml', pano10,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot10_hint_ru">Переход к медсанчасти</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_277" style="hs_poi" ath="-20.6" atv="-2.3" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino34/index.html" sndlangs=""/>
+    <data name="poi_277_hint_ru">[font size=&quot;+1&quot;]Детский сад[/font][br]1934</data>
+    <hotspot name="poi_278" style="hs_poi" ath="-7.4" atv="5.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino35/index.html" sndlangs=""/>
+    <data name="poi_278_hint_ru">[font size=&quot;+1&quot;]В детском саду Болшевской трудовой коммуны[/font][br]С. Фридлянд[br]1936[br]Фотоколлаж</data>
+    <hotspot name="poi_279" style="hs_poi" ath="64.4" atv="4.8" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino36/index.html" sndlangs=""/>
+    <data name="poi_279_hint_ru">[font size=&quot;+1&quot;]На улицах коммуны[/font][br]С. Фридлянд[br]1934</data>
+    <hotspot name="poi_306" style="hs_poi_3d_snd" ath="-23.9" atv="-2.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino9.1/index.html" sndlangs="ru"/>
+    <data name="poi_306_hint_ru">[font size=&quot;+1&quot;]Детский сад. Проезд Макаренко, 4[/font]</data>
+    <data name="poi_306_sndid_ru">307_ru</data>
+    <data name="poi_306_snd_ru">/data/vtours/kommuna/audio/307_sound_ru.mp3</data>
+    <data name="poi_306_sndn_ru">Детский сад</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="334" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_277" url="/data/vtours/kommuna/items/kostino34/277_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_277);" capture="true" zorder="3" />
+            <layer name="tmb_278" url="/data/vtours/kommuna/items/kostino35/278_foto_1_01.jpg" align="left" edge="left" x="134"  onclick="hit_tmb(poi_278);" capture="true" zorder="3" />
+            <layer name="tmb_279" url="/data/vtours/kommuna/items/kostino36/279_foto_1_01.jpg" align="left" edge="left" x="188"  onclick="hit_tmb(poi_279);" capture="true" zorder="3" />
+            <layer name="tmb_306" url="/data/vtours/kommuna/items/kostino9.1/306_foto_1_01.jpg" align="left" edge="left" x="241"  onclick="hit_tmb(poi_306);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">4</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano8</data>
+        <data name="next_pano">pano10</data>    
+    </scene>
+</krpano>

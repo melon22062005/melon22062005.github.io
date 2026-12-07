@@ -1,0 +1,85 @@
+<krpano version="1.20.6">
+    <scene name="pano5" onstart="startscene(1,point5);">
+        <view hlookat="-83.3" vlookat="-3.4" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p5.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p5.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p5.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p5.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p5.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p5.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point5</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/05/index.php</data>
+    <data name="scene_sndid_ru">299_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/299_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Улица Труда</data>
+    <data name="scene_name_ru">Улица Орджоникидзе, 2/34 (Улица Труда)
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot4" ath="-1.7" atv="1.5" onclick="set(prev_point_look_ath,-305);loadpanoscene('%CURRENTXML%/point4.xml', pano4,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot4_hint_ru">Переход к парку усадьбы Костино</data>
+<hotspot name="spot6" ath="214.6" atv="5.6" onclick="set(prev_point_look_ath,null);loadpanoscene('%CURRENTXML%/point6.xml', pano6,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot6_hint_ru">Переход к ул. Стадионной</data>
+<hotspot name="spot7" ath="82.9" atv="2.4" onclick="set(prev_point_look_ath,-134.1);loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot7_hint_ru">Переход к универмагу Болшевской трудовой коммуны</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_260" style="hs_poi" ath="57.3" atv="-4.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino17/index.html" sndlangs=""/>
+    <data name="poi_260_hint_ru">[font size=&quot;+1&quot;]Дом Стройбюро[/font][br]А.Я. Лангман[br]1928-1930 годы</data>
+    <hotspot name="poi_261" style="hs_poi" ath="103.7" atv="-4.5" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino18/index.html" sndlangs=""/>
+    <data name="poi_261_hint_ru">[font size=&quot;+1&quot;]Фабрика-кухня, начало 1930-х годов[/font]</data>
+    <hotspot name="poi_262" style="hs_poi" ath="-141.9" atv="5.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino19/index.html" sndlangs=""/>
+    <data name="poi_262_hint_ru">[font size=&quot;+1&quot;]Дорога от фабрики-кухни к учебному комбинату[/font][br]1930-е годы 
+</data>
+    <hotspot name="poi_263" style="hs_poi" ath="-74.2" atv="-8.3" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino20/index.html" sndlangs=""/>
+    <data name="poi_263_hint_ru">[font size=&quot;+1&quot;]Стадион Болшевской трудовой коммуны (в настоящее время «Металлист»)[/font]</data>
+    <hotspot name="poi_264" style="hs_poi" ath="-3.9" atv="0" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino21/index.html" sndlangs=""/>
+    <data name="poi_264_hint_ru">[font size=&quot;+1&quot;]Улица Орджоникидзе (с 1941 года)[/font]</data>
+    <hotspot name="poi_265" style="hs_poi" ath="-7.8" atv="2.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino22/index.html" sndlangs=""/>
+    <data name="poi_265_hint_ru">[font size=&quot;+1&quot;]Улица Труда: вид на бараки из окна дома Стройбюро[/font][br]С. Фридлянд, журнал «СССР на стройке»</data>
+    <hotspot name="poi_298" style="hs_poi_3d_snd" ath="-81.6" atv="-10.6" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/vvodnaya_5_tochka/index.html" sndlangs="ru"/>
+    <data name="poi_298_hint_ru">[font size=&quot;+1&quot;]Улица Труда. Улица Орджоникидзе, 2/34[/font]</data>
+    <data name="poi_298_sndid_ru">299_ru</data>
+    <data name="poi_298_snd_ru">/data/vtours/kommuna/audio/299_sound_ru.mp3</data>
+    <data name="poi_298_sndn_ru">Улица Труда</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="547" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_260" url="/data/vtours/kommuna/items/kostino17/260_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_260);" capture="true" zorder="3" />
+            <layer name="tmb_261" url="/data/vtours/kommuna/items/kostino18/261_foto_1_01.jpg" align="left" edge="left" x="103"  onclick="hit_tmb(poi_261);" capture="true" zorder="3" />
+            <layer name="tmb_262" url="/data/vtours/kommuna/items/kostino19/262_foto_1_01.jpg" align="left" edge="left" x="200"  onclick="hit_tmb(poi_262);" capture="true" zorder="3" />
+            <layer name="tmb_263" url="/data/vtours/kommuna/items/kostino20/263_foto_1_01.jpg" align="left" edge="left" x="295"  onclick="hit_tmb(poi_263);" capture="true" zorder="3" />
+            <layer name="tmb_265" url="/data/vtours/kommuna/items/kostino22/265_foto_1_01.jpg" align="left" edge="left" x="403"  onclick="hit_tmb(poi_265);" capture="true" zorder="3" />
+            <layer name="tmb_298" url="/data/vtours/kommuna/items/vvodnaya_5_tochka/298_foto_1_01.jpg" align="left" edge="left" x="454"  onclick="hit_tmb(poi_298);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">6</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano4</data>
+        <data name="next_pano">pano6</data>    
+    </scene>
+</krpano>

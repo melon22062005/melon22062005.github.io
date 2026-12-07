@@ -1,0 +1,78 @@
+<krpano version="1.20.6">
+    <scene name="pano8" onstart="startscene(1,point8);">
+        <view hlookat="1.2" vlookat="-3.7" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p8.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p8.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p8.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p8.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p8.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p8.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point8</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/08/index.php</data>
+    <data name="scene_sndid_ru">305_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/305_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Общежития</data>
+    <data name="scene_name_ru">Улица Дзержинского, 13/2 (Общежития).
+Современный адрес: ул. Дзержинского, д.13/2</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot7" ath="27.1" atv="3.9" onclick="set(prev_point_look_ath,56.1);loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot7_hint_ru">Переход к универмагу Болшевской трудовой коммуны</data>
+<hotspot name="spot9" ath="-55.7" atv="1.7" onclick="set(prev_point_look_ath,-112.1);loadpanoscene('%CURRENTXML%/point9.xml', pano9,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot9_hint_ru">Переход к детскому саду</data>
+<hotspot name="spot10" ath="213.4" atv="2.4" onclick="set(prev_point_look_ath,-131.6);loadpanoscene('%CURRENTXML%/point10.xml', pano10,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot10_hint_ru">Переход к медсанчасти</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_272" style="hs_poi" ath="164.5" atv="-11.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino29/index.html" sndlangs=""/>
+    <data name="poi_272_hint_ru">[font size=&quot;+1&quot;]Общежитие «Чикаго»[/font][br]Л.З. Чериковер[br]1931</data>
+    <hotspot name="poi_274" style="hs_poi" ath="338.9" atv="0.7" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino31/index.html" sndlangs=""/>
+    <data name="poi_274_hint_ru">[font size=&quot;+1&quot;]В одной из квартир Дома-общежития для семейных членов коммуны[/font][br]С. Фридлянд</data>
+    <hotspot name="poi_275" style="hs_poi" ath="29.1" atv="-4.7" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino32/index.html" sndlangs=""/>
+    <data name="poi_275_hint_ru">[font size=&quot;+1&quot;] Во дворе дома-общежития для семейных членов коммуны[/font][br]Я. Халип[br]1934</data>
+    <hotspot name="poi_276" style="hs_poi" ath="106.7" atv="1.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino33/index.html" sndlangs=""/>
+    <data name="poi_276_hint_ru">[font size=&quot;+1&quot;]«Незастроенный участок леса»[/font]</data>
+    <hotspot name="poi_304" style="hs_poi_3d_snd" ath="7.4" atv="-20.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino8.1/index.html" sndlangs="ru"/>
+    <data name="poi_304_hint_ru">[font size=&quot;+1&quot;]Общежития. Улица Дзержинского, 13/2[/font]</data>
+    <data name="poi_304_sndid_ru">305_ru</data>
+    <data name="poi_304_snd_ru">/data/vtours/kommuna/audio/305_sound_ru.mp3</data>
+    <data name="poi_304_sndn_ru">Общежития</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="322" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_272" url="/data/vtours/kommuna/items/kostino29/272_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_272);" capture="true" zorder="3" />
+            <layer name="tmb_274" url="/data/vtours/kommuna/items/kostino31/274_foto_1_01.jpg" align="left" edge="left" x="66"  onclick="hit_tmb(poi_274);" capture="true" zorder="3" />
+            <layer name="tmb_275" url="/data/vtours/kommuna/items/kostino32/275_foto_1_01.jpg" align="left" edge="left" x="118"  onclick="hit_tmb(poi_275);" capture="true" zorder="3" />
+            <layer name="tmb_304" url="/data/vtours/kommuna/items/kostino8.1/304_foto_1_01.jpg" align="left" edge="left" x="229"  onclick="hit_tmb(poi_304);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">4</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano7</data>
+        <data name="next_pano">pano9</data>    
+    </scene>
+</krpano>

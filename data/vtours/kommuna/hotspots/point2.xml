@@ -1,0 +1,74 @@
+<krpano version="1.20.6">
+    <scene name="pano2" onstart="startscene(1,point2);">
+        <view hlookat="348.7" vlookat="-1.4" maxpixelzoom="0" fov="43" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p2.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p2.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p2.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p2.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p2.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p2.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point2</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/02/index.php</data>
+    <data name="scene_sndid_ru">292_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/292_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Дом В.И. Ленина </data>
+    <data name="scene_name_ru">Улица Ильича, 1 (Дом В.И. Ленина). 
+Современный адрес: ул. Ильича, д.1
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot1" ath="331" atv="5.5" onclick="set(prev_point_look_ath,214.1);loadpanoscene('%CURRENTXML%/point1.xml', pano1,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot1_hint_ru">Переход на территорию усадьбы Костино</data>
+<hotspot name="spot3" ath="142.9" atv="1.9" onclick="set(prev_point_look_ath,-239.9);loadpanoscene('%CURRENTXML%/point3.xml', pano3,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot3_hint_ru">Переход к Площади Коммуны </data>
+<hotspot name="spot7" ath="323.2" atv="1.8" onclick="set(prev_point_look_ath,-108.5);loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot7_hint_ru">Переход к универмагу Болшевской трудовой коммуны</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_291" style="hs_poi_3d_snd" ath="335.4" atv="-9.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino2.1/index.html" sndlangs="ru"/>
+    <data name="poi_291_hint_ru">[font size=&quot;+1&quot;]Дом В.И. Ленина. Улица Ильича, 1[/font]</data>
+    <data name="poi_291_sndid_ru">292_ru</data>
+    <data name="poi_291_snd_ru">/data/vtours/kommuna/audio/292_sound_ru.mp3</data>
+    <data name="poi_291_sndn_ru">Дом В.И. Ленина </data>
+    <hotspot name="poi_248" style="hs_poi" ath="338.1" atv="-5.3" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino5/index.html" sndlangs=""/>
+    <data name="poi_248_hint_ru">[font size=&quot;+1&quot;]Гостевой дом усадьбы Костино[/font][br](Мемориальный дом В.И. Ленина)</data>
+    <hotspot name="poi_249" style="hs_poi" ath="233.5" atv="-8.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino6/index.html" sndlangs=""/>
+    <data name="poi_249_hint_ru">[font size=&quot;+1&quot;]Главный дом усадьбы Костино[/font]</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="305" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_291" url="/data/vtours/kommuna/items/kostino2.1/291_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_291);" capture="true" zorder="3" />
+            <layer name="tmb_248" url="/data/vtours/kommuna/items/kostino5/248_foto_1_01.jpg" align="left" edge="left" x="108"  onclick="hit_tmb(poi_248);" capture="true" zorder="3" />
+            <layer name="tmb_249" url="/data/vtours/kommuna/items/kostino6/249_foto_1_01.jpg" align="left" edge="left" x="207"  onclick="hit_tmb(poi_249);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">3</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano1</data>
+        <data name="next_pano">pano3</data>    
+    </scene>
+</krpano>

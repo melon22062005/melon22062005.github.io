@@ -1,0 +1,85 @@
+<krpano version="1.20.6">
+    <scene name="pano3" onstart="startscene(1,point3);">
+        <view hlookat="11.4" vlookat="-2.8" maxpixelzoom="0" fov="43" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p3.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p3.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p3.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p3.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p3.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p3.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point3</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/03/index.php</data>
+    <data name="scene_sndid_ru">294_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/294_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Болшевская трудовая коммуна </data>
+    <data name="scene_name_ru">Улица Ильича, 7 (Площадь Коммуны).
+Современный адрес: ул. Ильича, 7
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot2" ath="-63.4" atv="1.4" onclick="set(prev_point_look_ath,323.1);loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot2_hint_ru">Переход на улицу Ильича</data>
+<hotspot name="spot4" ath="34.2" atv="2.8" onclick="set(prev_point_look_ath,-97.6);loadpanoscene('%CURRENTXML%/point4.xml', pano4,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot4_hint_ru">Переход к парку усадьбы Костино</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_293" style="hs_poi_3d_snd" ath="84.5" atv="-12.8" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino3.1/index.html" sndlangs="ru"/>
+    <data name="poi_293_hint_ru">[font size=&quot;+1&quot;]Площадь Коммуны. Улица Ильича, 7[/font]</data>
+    <data name="poi_293_sndid_ru">294_ru</data>
+    <data name="poi_293_snd_ru">/data/vtours/kommuna/audio/294_sound_ru.mp3</data>
+    <data name="poi_293_sndn_ru">Болшевская трудовая коммуна </data>
+    <hotspot name="poi_250" style="hs_poi" ath="-287.2" atv="-6.4" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino7/index.html" sndlangs=""/>
+    <data name="poi_250_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: прачечная[/font]</data>
+    <hotspot name="poi_251" style="hs_poi" ath="-243.4" atv="-0.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino8/index.html" sndlangs=""/>
+    <data name="poi_251_hint_ru">[font size=&quot;+1&quot;]Квасзавод[/font]</data>
+    <hotspot name="poi_252" style="hs_poi" ath="-197.8" atv="-6.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino9/index.html" sndlangs=""/>
+    <data name="poi_252_hint_ru">[font size=&quot;+1&quot;]Церковь Рождества Пресвятой Богородицы[/font]</data>
+    <hotspot name="poi_253" style="hs_poi" ath="-191.5" atv="-9.4" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino10/index.html" sndlangs=""/>
+    <data name="poi_253_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: дом управляющего
+[/font]</data>
+    <hotspot name="poi_254" style="hs_poi" ath="-126.1" atv="2.4" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino11/index.html" sndlangs=""/>
+    <data name="poi_254_hint_ru">[font size=&quot;+1&quot;]Обелиск «Павшим за Родину в 1941-1945 гг.» 
+[/font]</data>
+    <hotspot name="poi_255" style="hs_poi" ath="-75.4" atv="-2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino12/index.html" sndlangs=""/>
+    <data name="poi_255_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: главный дом [/font]</data>
+    <hotspot name="poi_256" style="hs_poi" ath="343.4" atv="-4.7" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino13/index.html" sndlangs=""/>
+    <data name="poi_256_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: птичник[/font]</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="384" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_293" url="/data/vtours/kommuna/items/kostino3.1/293_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_293);" capture="true" zorder="3" />
+            <layer name="tmb_250" url="/data/vtours/kommuna/items/kostino7/250_foto_1_01.jpg" align="left" edge="left" x="108"  onclick="hit_tmb(poi_250);" capture="true" zorder="3" />
+            <layer name="tmb_252" url="/data/vtours/kommuna/items/kostino9/252_foto_1_01.jpg" align="left" edge="left" x="199"  onclick="hit_tmb(poi_252);" capture="true" zorder="3" />
+            <layer name="tmb_256" url="/data/vtours/kommuna/items/kostino13/256_foto_1_01.jpg" align="left" edge="left" x="289"  onclick="hit_tmb(poi_256);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">4</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano2</data>
+        <data name="next_pano">pano4</data>    
+    </scene>
+</krpano>

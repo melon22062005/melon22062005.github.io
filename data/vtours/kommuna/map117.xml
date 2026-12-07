@@ -1,0 +1,221 @@
+<krpano version="1.20.6">
+<navi_settings hide_combos="false" hide_layers="false" width_layers="140" />	
+<!-- MAP (NAVIGATION PANEL) -->
+    <plugin name="level1_img"
+        parent="pnl_navigate_map"
+        url="%SWFPATH%/../kommuna/136_level1_img.png"       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level2_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level3_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level4_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level5_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level6_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level7_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+
+    <plugin name="level8_img"
+        parent="pnl_navigate_map"
+        url=""       
+        align="center"
+        x="0"
+        y="0"             
+        alpha="1"   
+        keep="true"     
+        scalechildren="true"
+        visible="false"     
+        enabled="false"     
+    />          
+    
+<!-- /MAP (NAVIGATION PANEL) -->
+<!-- MAP POINTS -->
+    <plugin name="activespot" style="map_spot_a" ox="" oy="" visible="false" parent="" x="0" y="0" />
+    <!-- LEVEL 1 -->
+    <plugin parent="level1_img" name="point1" x="114" y="372" heading="90" areanum="1" onclick="loadpanoscene('%CURRENTXML%/point1.xml', pano1,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point3" x="65" y="360" heading="60" areanum="3" onclick="loadpanoscene('%CURRENTXML%/point3.xml', pano3,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point2" x="89" y="360" heading="20" areanum="2" onclick="loadpanoscene('%CURRENTXML%/point2.xml', pano2,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point4" x="88" y="391" heading="-170" areanum="4" onclick="loadpanoscene('%CURRENTXML%/point4.xml', pano4,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point5" x="124" y="434" heading="-140" areanum="5" onclick="loadpanoscene('%CURRENTXML%/point5.xml', pano5,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point6" x="161" y="435" heading="-10" areanum="6" onclick="loadpanoscene('%CURRENTXML%/point6.xml', pano6,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point7" x="127" y="287" heading="40" areanum="7" onclick="loadpanoscene('%CURRENTXML%/point7.xml', pano7,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point8" x="141" y="214" heading="50" areanum="8" onclick="loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point9" x="175" y="214" heading="100" areanum="9" onclick="loadpanoscene('%CURRENTXML%/point9.xml', pano9,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point10" x="153" y="147" heading="40" areanum="10" onclick="loadpanoscene('%CURRENTXML%/point10.xml', pano10,null, MERGE, BLEND(1));" style="map_spot"/>
+    <plugin parent="level1_img" name="point11" x="212" y="44" heading="-140" areanum="11" onclick="loadpanoscene('%CURRENTXML%/point11.xml', pano11,null, MERGE, BLEND(1));" style="map_spot"/>
+
+    <!-- LEVEL 2 -->
+
+    <!-- LEVEL 3 -->
+
+    <!-- LEVEL 4 -->
+
+    <!-- LEVEL 5 -->
+
+    <!-- LEVEL 6 -->
+
+    <!-- LEVEL 7 -->
+
+    <!-- LEVEL 8 -->
+    
+<!-- /MAP POINTS-->
+<!-- DATA -->
+    <data name="pnl_map_width">500</data>    
+    <data name="pnl_map_height">437</data>
+    <data name="bld_title_ru">Болшевская коммуна</data>
+    <data name="bld_title_en"></data>
+    <data name="level1_name_ru">Улица</data>
+    <data name="area1_mainpano">1</data>
+    <data name="area1_name_ru">Усадьба Костино</data>
+    <data name="area2_mainpano">2</data>
+    <data name="area2_name_ru">Улица Ильича</data>
+    <data name="area3_mainpano">3</data>
+    <data name="area3_name_ru">Площадь коммуны</data>
+    <data name="area4_mainpano">4</data>
+    <data name="area4_name_ru">Парк усадьбы Костино</data>
+    <data name="area5_mainpano">5</data>
+    <data name="area5_name_ru">Орджоникидзе</data>
+    <data name="area6_mainpano">6</data>
+    <data name="area6_name_ru">Учебный комбинат</data>
+    <data name="area7_mainpano">7</data>
+    <data name="area7_name_ru">Универмаг</data>
+    <data name="area8_mainpano">8</data>
+    <data name="area8_name_ru">Общежития</data>
+    <data name="area9_mainpano">9</data>
+    <data name="area9_name_ru">Детский сад</data>
+    <data name="area10_mainpano">10</data>
+    <data name="area10_name_ru">Медсанчасть</data>
+    <data name="area11_mainpano">11</data>
+    <data name="area11_name_ru">Станция Болшево</data>
+    <data name="areas_count">11</data>
+<!-- /DATA -->
+<!-- ARRAYS --><levels name="level1" img="%SWFPATH%/../kommuna/136_level1_img.png" plugin="level1_img" mainpano="1" mainarea="1">
+
+						<txtstr name="ru" cb_caption= "Улица" />
+
+</levels>
+<areas name="area1" mainpano="1" level="level1">
+
+						<txtstr name="ru" cb_caption= "Усадьба Костино" />
+
+</areas><areas name="area2" mainpano="2" level="level1">
+
+						<txtstr name="ru" cb_caption= "Улица Ильича" />
+
+</areas><areas name="area3" mainpano="3" level="level1">
+
+						<txtstr name="ru" cb_caption= "Площадь коммуны" />
+
+</areas><areas name="area4" mainpano="4" level="level1">
+
+						<txtstr name="ru" cb_caption= "Парк усадьбы Костино" />
+
+</areas><areas name="area5" mainpano="5" level="level1">
+
+						<txtstr name="ru" cb_caption= "Орджоникидзе" />
+
+</areas><areas name="area6" mainpano="6" level="level1">
+
+						<txtstr name="ru" cb_caption= "Учебный комбинат" />
+
+</areas><areas name="area7" mainpano="7" level="level1">
+
+						<txtstr name="ru" cb_caption= "Универмаг" />
+
+</areas><areas name="area8" mainpano="8" level="level1">
+
+						<txtstr name="ru" cb_caption= "Общежития" />
+
+</areas><areas name="area9" mainpano="9" level="level1">
+
+						<txtstr name="ru" cb_caption= "Детский сад" />
+
+</areas><areas name="area10" mainpano="10" level="level1">
+
+						<txtstr name="ru" cb_caption= "Медсанчасть" />
+
+</areas><areas name="area11" mainpano="11" level="level1">
+
+						<txtstr name="ru" cb_caption= "Станция Болшево" />
+
+</areas>
+<!-- /ARRAYS -->
+
+</krpano><!---->

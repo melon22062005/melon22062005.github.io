@@ -1,0 +1,83 @@
+<krpano version="1.20.6">
+    <scene name="pano4" onstart="startscene(1,point4);">
+        <view hlookat="52.7" vlookat="-0.6" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p4.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p4.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p4.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p4.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p4.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p4.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point4</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/04/index.php</data>
+    <data name="scene_sndid_ru">296_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/296_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Парк усадьбы Костино
+</data>
+    <data name="scene_name_ru">Парк усадьбы Костино.
+Современный адрес: 30 м к югу от ул. Илича, д. 5 (восточный берег пруда)
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot3" ath="77.3" atv="0.5" onclick="set(prev_point_look_ath,204.4);loadpanoscene('%CURRENTXML%/point3.xml', pano3,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot3_hint_ru">Переход к Площади Коммуны </data>
+<hotspot name="spot5" ath="212" atv="2.8" onclick="set(prev_point_look_ath,-148);loadpanoscene('%CURRENTXML%/point5.xml', pano5,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot5_hint_ru">Переход к стадиону Болшевской трудовой коммуны</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_297" style="hs_poi_3d_snd" ath="54.2" atv="-7.9" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino4.1/index.html" sndlangs="ru"/>
+    <data name="poi_297_hint_ru">[font size=&quot;+1&quot;]Парк усадьбы Костино[/font]</data>
+    <data name="poi_297_sndid_ru">296_ru</data>
+    <data name="poi_297_snd_ru">/data/vtours/kommuna/audio/296_sound_ru.mp3</data>
+    <data name="poi_297_sndn_ru">Парк усадьбы Костино
+</data>
+    <hotspot name="poi_252" style="hs_poi" ath="60.4" atv="-7.4" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino9/index.html" sndlangs=""/>
+    <data name="poi_252_hint_ru">[font size=&quot;+1&quot;]Церковь Рождества Пресвятой Богородицы[/font]</data>
+    <hotspot name="poi_256" style="hs_poi" ath="68.6" atv="-0.7" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino13/index.html" sndlangs=""/>
+    <data name="poi_256_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: птичник[/font]</data>
+    <hotspot name="poi_257" style="hs_poi" ath="-73.3" atv="-1.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino14/index.html" sndlangs=""/>
+    <data name="poi_257_hint_ru">[font size=&quot;+1&quot;]Фабрики и завод по производству спортивного инвентаря[/font]</data>
+    <hotspot name="poi_258" style="hs_poi" ath="53.9" atv="-3.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino15/index.html" sndlangs=""/>
+    <data name="poi_258_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: прачечная
+[/font]</data>
+    <hotspot name="poi_259" style="hs_poi" ath="69.9" atv="3.6" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino16/index.html" sndlangs=""/>
+    <data name="poi_259_hint_ru">[font size=&quot;+1&quot;]Усадьба Костино: парк с прудом[/font]</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="549" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_297" url="/data/vtours/kommuna/items/kostino4.1/297_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_297);" capture="true" zorder="3" />
+            <layer name="tmb_252" url="/data/vtours/kommuna/items/kostino9/252_foto_1_01.jpg" align="left" edge="left" x="108"  onclick="hit_tmb(poi_252);" capture="true" zorder="3" />
+            <layer name="tmb_256" url="/data/vtours/kommuna/items/kostino13/256_foto_1_01.jpg" align="left" edge="left" x="198"  onclick="hit_tmb(poi_256);" capture="true" zorder="3" />
+            <layer name="tmb_257" url="/data/vtours/kommuna/items/kostino14/257_foto_1_01.jpg" align="left" edge="left" x="293"  onclick="hit_tmb(poi_257);" capture="true" zorder="3" />
+            <layer name="tmb_259" url="/data/vtours/kommuna/items/kostino16/259_foto_1_01.jpg" align="left" edge="left" x="460"  onclick="hit_tmb(poi_259);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">5</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano3</data>
+        <data name="next_pano">pano5</data>    
+    </scene>
+</krpano>

@@ -1,0 +1,77 @@
+<krpano version="1.20.6">
+    <scene name="pano10" onstart="startscene(1,point10);">
+        <view hlookat="2.4" vlookat="-7.2" maxpixelzoom="0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <display details="22" />
+        <preview url="%CURRENTXML%/sc_kommuna_p10.tiles/preview.jpg" />
+         <image type="CUBE" multires="true" tilesize="512" progressive="false">
+            <level tiledimagewidth="6400" tiledimageheight="6400">
+                <cube url="%CURRENTXML%/sc_kommuna_p10.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="3200" tiledimageheight="3200">
+                <cube url="%CURRENTXML%/sc_kommuna_p10.tiles/%s/l3/%0v/l3_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="1664" tiledimageheight="1664">
+                <cube url="%CURRENTXML%/sc_kommuna_p10.tiles/%s/l2/%0v/l2_%s_%0v_%0h.jpg" />
+            </level>
+            <level tiledimagewidth="768" tiledimageheight="768">
+                <cube url="%CURRENTXML%/sc_kommuna_p10.tiles/%s/l1/%0v/l1_%s_%0v_%0h.jpg" />
+            </level>			
+            
+			<mobile>
+                <cube url="%CURRENTXML%/sc_kommuna_p10.tiles/mobile_%s.jpg" />
+            </mobile>
+
+        </image>
+   
+        
+    <data name="point_id">point10</data>
+    <data name="hide_plug">no</data>
+    <data name="hide_plug2">no</data>
+
+<!-- DATA -->
+    <data name="scene_url">/data/vtours/kommuna/levels/level1/10/index.php</data>
+    <data name="scene_sndid_ru">309_ru</data>
+    <data name="scene_sound_ru">/data/vtours/kommuna/audio/309_sound_ru.mp3</data>
+    <data name="scene_sndname_ru">Медсанчасть</data>
+    <data name="scene_name_ru">Улица Дзержинского, 11 (Медсанчасть). Современный адрес: ул. Дзержинского, д. 11
+</data>
+<!-- /DATA -->
+<!-- HOTSPOTS -->
+<hotspot name="spot8" ath="92.8" atv="5.5" onclick="set(prev_point_look_ath,50.7);loadpanoscene('%CURRENTXML%/point8.xml', pano8,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot8_hint_ru">Переход к общежитиям </data>
+<hotspot name="spot11" ath="-123" atv="2.8" onclick="set(prev_point_look_ath,null);loadpanoscene('%CURRENTXML%/point11.xml', pano11,null, MERGE, BLEND(1));" style="hs_point"/>
+    <data name="spot11_hint_ru">Переход к станция Болшево</data>
+
+<!-- /HOTSPOTS -->
+<!-- POI (OBJECTS) -->
+    <hotspot name="poi_280" style="hs_poi" ath="-5.2" atv="-3.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino37/index.html" sndlangs=""/>
+    <data name="poi_280_hint_ru">[font size=&quot;+1&quot;]Медсанчасть[/font][br]Л.З. Чериковер[br]1932</data>
+    <hotspot name="poi_281" style="hs_poi" ath="17.6" atv="-0.1" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino38/index.html" sndlangs=""/>
+    <data name="poi_281_hint_ru">[font size=&quot;+1&quot;]В больнице коммуны[/font][br]С. Фридлянд[br]1934</data>
+    <hotspot name="poi_282" style="hs_poi" ath="47.8" atv="-1.6" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino39/index.html" sndlangs=""/>
+    <data name="poi_282_hint_ru">[font size=&quot;+1&quot;]Коммунарки с детьми в поликлинике[/font][br]Cередина 1930-х</data>
+    <hotspot name="poi_283" style="hs_poi" ath="104.7" atv="-11.2" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino40/index.html" sndlangs=""/>
+    <data name="poi_283_hint_ru">[font size=&quot;+1&quot;]Жилой дом[/font][br]1938</data>
+    <hotspot name="poi_308" style="hs_poi_3d_snd" ath="2" atv="-5.5" onclick="open_object(get(name));" itpage="/data/vtours/kommuna/items/kostino10.1/index.html" sndlangs="ru"/>
+    <data name="poi_308_hint_ru">[font size=&quot;+1&quot;]Медсанчасть. Улица Дзержинского, 11[/font]</data>
+    <data name="poi_308_sndid_ru">309_ru</data>
+    <data name="poi_308_snd_ru">/data/vtours/kommuna/audio/309_sound_ru.mp3</data>
+    <data name="poi_308_sndn_ru">Медсанчасть</data>
+<!-- /POI (OBJECTS) --> 
+<!-- THUMBNAILS -->
+        <layer name="scrollarea" url="%SWFPATH%/plugins/scrollarea.swf" alturl="%SWFPATH%/plugins/scrollarea.js" parent="pnl_thumbnails" align="center" width="343" height="100%" zorder="2" direction="h" onloaded="setcenter(0,0);" capture="true">
+            <layer name="tmb_280" url="/data/vtours/kommuna/items/kostino37/280_foto_1_01.jpg" align="left" edge="left" x="15"  onclick="hit_tmb(poi_280);" capture="true" zorder="3" />
+            <layer name="tmb_281" url="/data/vtours/kommuna/items/kostino38/281_foto_1_01.jpg" align="left" edge="left" x="70"  onclick="hit_tmb(poi_281);" capture="true" zorder="3" />
+            <layer name="tmb_282" url="/data/vtours/kommuna/items/kostino39/282_foto_1_01.jpg" align="left" edge="left" x="125"  onclick="hit_tmb(poi_282);" capture="true" zorder="3" />
+            <layer name="tmb_283" url="/data/vtours/kommuna/items/kostino40/283_foto_1_01.jpg" align="left" edge="left" x="201"  onclick="hit_tmb(poi_283);" capture="true" zorder="3" />
+            <layer name="tmb_308" url="/data/vtours/kommuna/items/kostino10.1/308_foto_1_01.jpg" align="left" edge="left" x="250"  onclick="hit_tmb(poi_308);" capture="true" zorder="3" />
+        </layer>
+        <data name="tmb_cnt">5</data>
+<!-- /THUMBNAILS -->
+<!-- ACTIONS --><data name="scene_show_exmenu">no</data>
+<!-- /ACTIONS -->
+
+        <data name="prev_pano">pano9</data>
+        <data name="next_pano">pano11</data>    
+    </scene>
+</krpano>
