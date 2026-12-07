@@ -1,6 +1,6 @@
 <krpano version="1.20.6">
     <scene name="pano3" onstart="startscene(1,point3);">
-        <view hlookat="0" vlookat="0" maxpixelzoom="1.0" fov="50.6" fovmax="50.6" limitview="fullrange" />
+        <view hlookat="0" vlookat="0" maxpixelzoom="1.0" fov="75" fovmax="110" limitview="fullrange" />
         <display details="22" />
         <preview url="%CURRENTXML%/sc_cvetaeva_p3.tiles/preview.jpg" />
          <image type="CUBE" multires="true" tilesize="512" progressive="false">
