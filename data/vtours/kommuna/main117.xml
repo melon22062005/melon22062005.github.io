@@ -216,6 +216,14 @@
     
 <!-- SCENES -->
 
-<!-- /SCENES -->    
+<!-- /SCENES -->  
+
+<style name="hs_poi" visible="true" enabled="true" alpha="0.9" />
+<style name="hs_poi_3d" visible="true" enabled="true" alpha="0.9" />
+<style name="hs_poi_war" visible="true" enabled="true" alpha="0.9" />
+<style name="hs_poi_snd" visible="true" enabled="true" alpha="0.9" />
+<style name="hs_poi_3d_snd" visible="true" enabled="true" alpha="0.9" />
+<style name="hs_poi_war_snd" visible="true" enabled="true" alpha="0.9" />
+  
 
 </krpano>
